@@ -1,33 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- build:head -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Submersivity: submarine → AI → AR pipeline · mcgale.dev</title>
   <meta name="description" content="An ESP-DIVE-based submarine with YOLOv8 debris detection, COLMAP + ArUco basin localization, and a live XR HUD on Vuzix Smart Swim goggles. Published at IEEE ICMA.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/projects/submersivity.html">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="Submersivity: submarine → AI → AR pipeline · mcgale.dev">
+  <meta property="og:description" content="An ESP-DIVE-based submarine with YOLOv8 debris detection, COLMAP + ArUco basin localization, and a live XR HUD on Vuzix Smart Swim goggles. Published at IEEE ICMA.">
+  <meta property="og:url" content="https://mcgale.dev/projects/submersivity.html">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/submersivity.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Submersivity: submarine → AI → AR pipeline · mcgale.dev">
+  <meta name="twitter:description" content="An ESP-DIVE-based submarine with YOLOv8 debris detection, COLMAP + ArUco basin localization, and a live XR HUD on Vuzix Smart Swim goggles. Published at IEEE ICMA.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/submersivity.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <script src="../main.js"></script>
+  <!-- /build:head -->
 </head>
 <body>
 <div class="page">
 
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <a href="../index.html#projects">projects</a>
-      <a href="../index.html#contact">contact</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+      <a href="../about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
     </nav>
   </header>
+  <!-- /build:header -->
 
-  <p class="crumb"><a href="../index.html">index</a> / 01</p>
+  <main id="main">
+
+  <!-- build:crumb -->
+  <p class="crumb"><a href="../index.html#projects">index</a> / 04</p>
+  <!-- /build:crumb -->
 
   <div class="project-head">
-    <span class="card-index">01 / FLAGSHIP · PUBLISHED · IEEE ICMA</span>
+    <span class="card-index">04 / FLAGSHIP · PUBLISHED · IEEE ICMA</span>
     <h1>Submersivity</h1>
     <p class="subtitle">
       A system that runs from vehicle hardware to augmented reality. A
@@ -83,12 +109,12 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/sub-hero-group.jpg" alt="Three team members in front of the Submersivity poster: Chris holding the submarine, a teammate wearing the Smart Swim goggles" loading="lazy">
+      <img src="../assets/img/sub-hero-group.webp" alt="Three team members in front of the Submersivity poster: Chris holding the submarine, a teammate wearing the Smart Swim goggles" loading="lazy" width="1400" height="1867" decoding="async">
       <figcaption><span class="fig-no">FIG 1</span>The team with the vehicle, the goggles, and the poster: XR Goggles and RC Submarine for Peter Street Basin Cleanup.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/sub-basin-swan.jpg" alt="Close view of dark basin water covered in floating plastic, paper and sticks, with a white swan in profile, its orange beak visible, swimming among the debris" loading="lazy">
+      <img src="../assets/img/sub-basin-swan.webp" alt="Close view of dark basin water covered in floating plastic, paper and sticks, with a white swan in profile, its orange beak visible, swimming among the debris" loading="lazy" width="1600" height="1200" decoding="async">
       <figcaption><span class="fig-no">FIG 2</span>Floating and submerged litter in Peter Street Basin on a survey day (March 2026). The white bird is a swan swimming among the debris.</figcaption>
     </figure>
 
@@ -102,12 +128,12 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/sub-internals.jpg" alt="The submarine opened on the bench: tail cone with propeller shroud and fins, hull tube, internal electronics sled with ballast syringes, camera dome, and WiFi antenna" loading="lazy">
+      <img src="../assets/img/sub-internals.jpg" alt="The submarine opened on the bench: tail cone with propeller shroud and fins, hull tube, internal electronics sled with ballast syringes, camera dome, and WiFi antenna" loading="lazy" width="1400" height="1050" decoding="async">
       <figcaption><span class="fig-no">FIG 3</span>The vehicle, opened: tail and propeller shroud, ballast syringes, electronics sled, camera dome, and the topside antenna link.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/sub-esp-dive-pcb.jpg" alt="Round blue ESP-DIVE 1.0 PCB held in a hand, motor driver module soldered on and camera ribbon attached" loading="lazy">
+      <img src="../assets/img/sub-esp-dive-pcb.jpg" alt="Round blue ESP-DIVE 1.0 PCB held in a hand, motor driver module soldered on and camera ribbon attached" loading="lazy" width="1400" height="1867" decoding="async">
       <figcaption><span class="fig-no">FIG 4</span>The ESP-DIVE 1.0 board mid-assembly: motor driver on, servo headers and charge/boost pads populated by hand.</figcaption>
     </figure>
 
@@ -122,7 +148,7 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/sub-detection.jpg" alt="Murky underwater frame from the submarine with a detected piece of garbage highlighted in an inset" loading="lazy">
+      <img src="../assets/img/sub-detection.webp" alt="Murky underwater frame from the submarine with a detected piece of garbage highlighted in an inset" loading="lazy" width="1600" height="1400" decoding="async">
       <figcaption><span class="fig-no">FIG 5</span>Live detection in basin conditions: submerged food packaging flagged from the sub's camera feed.</figcaption>
     </figure>
 
@@ -137,17 +163,17 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/sub-aruco-basin.jpg" alt="An ArUco marker sheet zip-tied to the dock railing above the basin water" loading="lazy">
+      <img src="../assets/img/sub-aruco-basin.webp" alt="An ArUco marker sheet zip-tied to the dock railing above the basin water" loading="lazy" width="1400" height="1867" decoding="async">
       <figcaption><span class="fig-no">FIG 6</span>Registration in the field: an ArUco marker deployed on the dock railing ties the reconstruction to the world.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/sub-colmap.jpg" alt="Photogrammetric reconstruction of Peter Street Basin showing the dock wall and surrounding buildings" loading="lazy">
+      <img src="../assets/img/sub-colmap.jpg" alt="Photogrammetric reconstruction of Peter Street Basin showing the dock wall and surrounding buildings" loading="lazy" width="1400" height="788" decoding="async">
       <figcaption><span class="fig-no">FIG 7</span>Photogrammetric reconstruction of Peter Street Basin.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/sub-survey-map.png" alt="Survey map of Peter Street Basin with the camera path and 130 accumulated garbage detections in basin coordinates" loading="lazy">
+      <img src="../assets/img/sub-survey-map.png" alt="Survey map of Peter Street Basin with the camera path and 130 accumulated garbage detections in basin coordinates" loading="lazy" width="1500" height="1071" decoding="async">
       <figcaption><span class="fig-no">FIG 8</span>Survey output: camera path and 130 garbage detections registered in basin coordinates.</figcaption>
     </figure>
 
@@ -163,17 +189,17 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/sub-hud-through-lens.jpg" alt="Through the Smart Swim eyepiece: the HUD showing a compass arrow, 10.3 m to the nearest target, and the basin mini-map" loading="lazy">
+      <img src="../assets/img/sub-hud-through-lens.jpg" alt="Through the Smart Swim eyepiece: the HUD showing a compass arrow, 10.3 m to the nearest target, and the basin mini-map" loading="lazy" width="1400" height="1867" decoding="async">
       <figcaption><span class="fig-no">FIG 9</span>Through the eyepiece: the live HUD as seen by the diver, 10.3&nbsp;m to the nearest target.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/sub-hud.png" alt="ESP-DIVE HUD screen showing a compass arrow, 4.1 m distance to the nearest target of class OTHER, and a mini-map of Peter St Basin" loading="lazy">
+      <img src="../assets/img/sub-hud.png" alt="ESP-DIVE HUD screen showing a compass arrow, 4.1 m distance to the nearest target of class OTHER, and a mini-map of Peter St Basin" loading="lazy" width="432" height="244" decoding="async">
       <figcaption><span class="fig-no">FIG 10</span>The HUD layout: nearest-target bearing and distance, plus the accumulated basin map.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/sub-goggles-selfie.jpg" alt="Chris in the lab wearing the swim goggles with the display pod fitted" loading="lazy">
+      <img src="../assets/img/sub-goggles-selfie.webp" alt="Chris in the lab wearing the swim goggles with the display pod fitted" loading="lazy" width="1400" height="1866" decoding="async">
       <figcaption><span class="fig-no">FIG 11</span>Fitting the goggles in the lab.</figcaption>
     </figure>
 
@@ -190,17 +216,19 @@
 
   </article>
 
-  <nav class="project-nav">
-    <a href="rinnegan.html">02 · Rinnegan →</a>
+  <!-- build:nav -->
+  <nav class="project-nav" aria-label="Projects">
+    <a href="pursuit-evasion.html">← 03 · BT defender/attacker sim</a>
+    <a href="seven-inch-quad.html">05 · 7-inch quad →</a>
   </nav>
+  <!-- /build:nav -->
 
-  <footer class="site-footer">
+  <!-- build:footer -->
+  <footer class="site-footer" id="contact">
     <span>© 2026 Chris McGale</span>
-    <span class="links">
-      <a href="https://github.com/chrismcgale">github</a>
-      <a href="mailto:chrismcgale@gmail.com">email</a>
-    </span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
   </footer>
+  <!-- /build:footer -->
 
 </div>
 </body>

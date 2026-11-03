@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- build:head -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7-inch autonomous quad: ArduPilot, Raspberry Pi 5, OAK-D · mcgale.dev</title>
+  <meta name="description" content="A 7-inch 6S autonomous quadrotor running ArduPilot, with a Raspberry Pi 5 companion computer and an OAK-D stereo camera. Built as the flight platform for Rinnegan&#x27;s visual-inertial state estimation. Build in progress.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/projects/seven-inch-quad.html">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="7-inch autonomous quad: ArduPilot, Raspberry Pi 5, OAK-D · mcgale.dev">
+  <meta property="og:description" content="A 7-inch 6S autonomous quadrotor running ArduPilot, with a Raspberry Pi 5 companion computer and an OAK-D stereo camera. Built as the flight platform for Rinnegan&#x27;s visual-inertial state estimation. Build in progress.">
+  <meta property="og:url" content="https://mcgale.dev/projects/seven-inch-quad.html">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/seven-inch-quad.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="7-inch autonomous quad: ArduPilot, Raspberry Pi 5, OAK-D · mcgale.dev">
+  <meta name="twitter:description" content="A 7-inch 6S autonomous quadrotor running ArduPilot, with a Raspberry Pi 5 companion computer and an OAK-D stereo camera. Built as the flight platform for Rinnegan&#x27;s visual-inertial state estimation. Build in progress.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/seven-inch-quad.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../main.js"></script>
+  <!-- /build:head -->
+</head>
+<body>
+<div class="page">
+
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#projects">projects</a>
+      <a href="../about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
+    </nav>
+  </header>
+  <!-- /build:header -->
+
+  <main id="main">
+
+  <!-- build:crumb -->
+  <p class="crumb"><a href="../index.html#projects">index</a> / 05</p>
+  <!-- /build:crumb -->
+
+  <div class="project-head">
+    <span class="card-index">05 / UAV · HARDWARE · BUILD IN PROGRESS</span>
+    <h1>7-inch autonomous quad</h1>
+    <p class="subtitle">
+      A 7-inch 6S quadrotor running ArduPilot, with a Raspberry Pi 5
+      companion computer and an OAK-D stereo camera. It is the flight
+      platform for <a href="rinnegan.html">Rinnegan</a>, and later for
+      <a href="rook-flight-controller.html">Rook</a>, my own flight
+      controller.
+    </p>
+
+    <dl class="meta-block">
+      <div><dt>Status</dt><dd><span class="todo-inline">TODO</span></dd></div>
+      <div><dt>Airframe</dt><dd>7-inch · 6S</dd></div>
+      <div><dt>Autopilot</dt><dd>ArduPilot</dd></div>
+      <div><dt>Companion</dt><dd>Raspberry Pi 5</dd></div>
+      <div><dt>Perception</dt><dd>Luxonis OAK-D</dd></div>
+      <div><dt>Flight controller</dt><dd><span class="todo-inline">TODO: which board until Rook is built</span></dd></div>
+    </dl>
+  </div>
+
+  <article class="article prose">
+
+    <h2 id="problem"><span class="sec-no">1.</span>Problem</h2>
+    <p>
+      Rinnegan's state estimation has so far run on datasets and in
+      simulation. This vehicle carries the sensors and compute to run it in
+      flight.
+    </p>
+    <div class="todo-block" role="note">
+      <p>State the mission or test you want this quad to fly (for example: GPS-denied hover and waypoint flight on VIO; payload, endurance and size targets). Why 7-inch and 6S?</p>
+    </div>
+
+    <h2 id="role"><span class="sec-no">2.</span>My role</h2>
+    <div class="todo-block" role="note">
+      <p>Solo build? List what you did: frame and parts selection, build and wiring, ArduPilot setup and tuning, companion software, mounting and vibration isolation for the OAK-D.</p>
+    </div>
+
+    <h2 id="architecture"><span class="sec-no">3.</span>Architecture</h2>
+
+    <figure class="arch" aria-labelledby="arch-cap">
+      <div class="arch-lanes">
+        <section class="arch-lane">
+          <h3>Perception and autonomy</h3>
+          <ol class="arch-flow">
+            <li><strong>OAK-D</strong><span>stereo + IMU</span></li>
+            <li class="arch-key"><strong>Raspberry Pi 5</strong><span>companion computer</span></li>
+            <li class="arch-todo"><strong>Software</strong><span>TODO: VIO / Rinnegan, planner</span></li>
+          </ol>
+        </section>
+        <p class="arch-link"><span class="todo-inline">TODO: link and protocol, e.g. MAVLink over UART</span></p>
+        <section class="arch-lane">
+          <h3>Flight</h3>
+          <ol class="arch-flow">
+            <li class="arch-key"><strong>ArduPilot</strong><span>on <span class="todo-inline">TODO: FC</span></span></li>
+            <li class="arch-todo"><strong>4-in-1 ESC</strong><span>TODO: model; own AM32 design in phase 2</span></li>
+            <li class="arch-todo"><strong>Motors + 7" props</strong><span>TODO: models</span></li>
+          </ol>
+        </section>
+      </div>
+      <figcaption id="arch-cap" class="arch-caption"><span class="fig-no">FIG 1</span>Planned system. Dashed blocks are not yet specified.</figcaption>
+    </figure>
+
+    <div class="todo-block" role="note">
+      <p>Parts table: frame, motors, props, ESC, battery, flight controller, radio, telemetry, weight, thrust-to-weight.</p>
+    </div>
+
+    <h2 id="decisions"><span class="sec-no">4.</span>Key technical decisions</h2>
+    <ul>
+      <li><strong>ArduPilot</strong> as the autopilot. <span class="todo-inline">TODO: why over PX4 or Betaflight</span></li>
+      <li><strong>Raspberry Pi 5</strong> as companion computer. <span class="todo-inline">TODO: why over a Jetson</span></li>
+      <li><strong>OAK-D</strong> for stereo and IMU. <span class="todo-inline">TODO: why</span></li>
+      <li>
+        <strong>Phased hardware.</strong> Phase 1 uses off-the-shelf parts. A
+        later phase moves to <a href="rook-flight-controller.html">Rook</a> and
+        an AM32 4-in-1 ESC of my own design.
+      </li>
+    </ul>
+
+    <h2 id="results"><span class="sec-no">5.</span>Results</h2>
+    <div class="todo-block" role="note">
+      <p>Add only measured data: first hover, flight time, hover throttle, vibration levels at the OAK-D, VIO drift against a reference, logs or video. Link the tightlyCoupled video if there is one.</p>
+    </div>
+
+    <figure class="fig fig--todo">
+      <div class="fig-frame">
+        <span class="todo-stamp">ASSET PENDING</span>
+        <span class="todo-desc">Bench photo of the quad with the Pi 5 and OAK-D visible</span>
+      </div>
+      <figcaption><span class="fig-no">FIG 2</span>The vehicle.</figcaption>
+    </figure>
+
+    <h2 id="next"><span class="sec-no">6.</span>What I'd do next</h2>
+    <div class="todo-block" role="note">
+      <p>Next steps once it flies: Rinnegan onboard, Rook swap-in, own ESC.</p>
+    </div>
+
+  </article>
+
+  <!-- build:nav -->
+  <nav class="project-nav" aria-label="Projects">
+    <a href="submersivity.html">← 04 · Submersivity</a>
+    <a href="carpark.html">06 · CarPark →</a>
+  </nav>
+  <!-- /build:nav -->
+
+  <!-- build:footer -->
+  <footer class="site-footer" id="contact">
+    <span>© 2026 Chris McGale</span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
+  </footer>
+  <!-- /build:footer -->
+
+</div>
+</body>
+</html>

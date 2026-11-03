@@ -1,33 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- build:head -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rinnegan: GPS-denied cooperative perception · mcgale.dev</title>
-  <meta name="description" content="GPS-denied cooperative perception: multi-agent VIO with inter-agent loop closures, robust pose-graph optimization, and pixel-level relay of one agent's detections into another's view.">
+  <meta name="description" content="GPS-denied cooperative perception: multi-agent VIO with inter-agent loop closures, robust pose-graph optimization, and pixel-level relay of one agent&#x27;s detections into another&#x27;s view.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/projects/rinnegan.html">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="Rinnegan: GPS-denied cooperative perception · mcgale.dev">
+  <meta property="og:description" content="GPS-denied cooperative perception: multi-agent VIO with inter-agent loop closures, robust pose-graph optimization, and pixel-level relay of one agent&#x27;s detections into another&#x27;s view.">
+  <meta property="og:url" content="https://mcgale.dev/projects/rinnegan.html">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/rinnegan.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rinnegan: GPS-denied cooperative perception · mcgale.dev">
+  <meta name="twitter:description" content="GPS-denied cooperative perception: multi-agent VIO with inter-agent loop closures, robust pose-graph optimization, and pixel-level relay of one agent&#x27;s detections into another&#x27;s view.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/rinnegan.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <script src="../main.js"></script>
+  <!-- /build:head -->
 </head>
 <body>
 <div class="page">
 
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <a href="../index.html#projects">projects</a>
-      <a href="../index.html#contact">contact</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+      <a href="../about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
     </nav>
   </header>
+  <!-- /build:header -->
 
-  <p class="crumb"><a href="../index.html">index</a> / 02</p>
+  <main id="main">
+
+  <!-- build:crumb -->
+  <p class="crumb"><a href="../index.html#projects">index</a> / 01</p>
+  <!-- /build:crumb -->
 
   <div class="project-head">
-    <span class="card-index">02 / ACTIVE RESEARCH</span>
+    <span class="card-index">01 / SLAM · STATE ESTIMATION · ACTIVE</span>
     <h1>Rinnegan</h1>
     <p class="subtitle">
       GPS-denied cooperative perception for drone and wearable platforms. Each
@@ -70,56 +96,119 @@
       <div><dt>Dense mapping</dt><dd>Voxel-hash TSDF, C++/CUDA · 43 FPS HUD</dd></div>
       <div><dt>Data</dt><dd>EuRoC · RealSense D455 · Isaac Sim</dd></div>
       <div><dt>Comms</dt><dd>ROS 2 / FastDDS, degraded-comms tolerant</dd></div>
-      <div><dt>Hardware target</dt><dd>7-inch 6S FPV quad · OAK-D · Jetson</dd></div>
+      <div><dt>Hardware target</dt><dd>7-inch 6S quad · OAK-D (compute: TODO)</dd></div>
     </dl>
   </div>
 
   <article class="article prose">
 
-    <h2><span class="sec-no">1.</span>Evaluation metric: relay accuracy</h2>
+    <h2 id="problem"><span class="sec-no">1.</span>Problem</h2>
+    <p>
+      A team of drones or wearable devices without GPS needs to share what
+      each one sees: a detection made by one agent should appear in the right
+      place in every other agent's view, including through walls. That needs
+      a shared reference frame, estimated on the fly from the agents' own
+      sensors, without a central server and with unreliable links.
+    </p>
     <p>
       Multi-robot SLAM systems (Kimera-Multi, DOOR-SLAM, Swarm-SLAM, COVINS-G)
       estimate a shared frame online from inter-agent loop closures, but they
       are evaluated on trajectory and map accuracy rather than on whether one
       agent's detection appears in the correct place in another agent's view.
       V2X cooperative perception measures perception utility directly, but
-      assumes GPS/RTK provides the shared frame. Rinnegan combines the two:
-      the shared frame is estimated peer-to-peer without a server, and the
-      primary metric is <strong>relay utility</strong>, the error in pixels
-      and metres of a teammate's detection as rendered in the receiving
-      agent's view. Map merging is a means to that end rather than the result
-      being evaluated.
+      assumes GPS/RTK provides the shared frame. Rinnegan combines the two.
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/rin-hero.jpg" alt="Grayscale onboard camera view with a relayed target marked; overlay text reports relay error of 47 px" loading="lazy">
+      <img src="../assets/img/rin-hero.jpg" alt="Grayscale onboard camera view with a relayed target marked; overlay text reports relay error of 47 px" loading="lazy" width="1600" height="1021" decoding="async">
       <figcaption><span class="fig-no">FIG 1</span>Relayed target rendered into a receiving agent's live view via the shared pose graph; no GT used.</figcaption>
     </figure>
 
-    <figure class="fig">
-      <video controls muted loop playsinline preload="metadata" src="../assets/video/rinnegan-flagship.mp4"></video>
-      <figcaption><span class="fig-no">FIG 2</span>Demonstration scenario: cooperative relay under mission conditions.</figcaption>
+    <h2 id="role"><span class="sec-no">2.</span>My role</h2>
+    <div class="todo-block" role="note">
+      <p>State whether Rinnegan is solo, and its context (independent research, thesis, course?). List what you wrote: synchronizer, cooperative back end, CUDA TSDF, trust gate, Isaac Sim scenes, evaluation harness.</p>
+    </div>
+
+    <h2 id="architecture"><span class="sec-no">3.</span>Architecture</h2>
+
+    <figure class="arch" aria-labelledby="arch-cap">
+      <div class="arch-lanes">
+        <section class="arch-lane">
+          <h3>Each agent (own container)</h3>
+          <ol class="arch-flow">
+            <li><strong>Stereo + IMU</strong><span>EuRoC · RealSense D455 · Isaac Sim</span></li>
+            <li><strong>Synchronizer</strong><span>C++, time-aligned bundles</span></li>
+            <li class="arch-key"><strong>Kimera-VIO</strong><span>stereo-inertial odometry</span></li>
+          </ol>
+        </section>
+        <p class="arch-link">ROS 2 / FastDDS between agents, peer-to-peer, tolerant of dropouts</p>
+        <section class="arch-lane">
+          <h3>Cooperative back end</h3>
+          <ol class="arch-flow">
+            <li><strong>Inter-agent loop closures</strong><span>found by the system, no GT</span></li>
+            <li class="arch-key"><strong>Robust pose graph</strong><span>GTSAM / Kimera-RPGO</span></li>
+            <li><strong>Trust gate</strong><span>falls back to odometry when cooperation would hurt</span></li>
+            <li class="arch-key"><strong>Shared frame</strong><span>agent-to-agent transforms</span></li>
+          </ol>
+        </section>
+        <p class="arch-link">shared frame + teammates' detections</p>
+        <section class="arch-lane">
+          <h3>Output on the receiving agent</h3>
+          <ol class="arch-flow">
+            <li><strong>Relay</strong><span>project a teammate's detection (e.g. Faster R-CNN) into this view</span></li>
+            <li><strong>Voxel-hash TSDF</strong><span>C++/CUDA dense map</span></li>
+            <li><strong>Raycast HUD</strong><span>43&nbsp;FPS @ 640×480</span></li>
+          </ol>
+        </section>
+      </div>
+      <figcaption id="arch-cap" class="arch-caption"><span class="fig-no">FIG 2</span>Per-agent pipeline, cooperative back end, and relay. The core is C++ with a pybind11 bridge.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">2.</span>Per-agent pipeline</h2>
-    <p>
-      Each agent fuses time-synchronized stereo cameras and IMU into a 6-DoF
-      pose estimate, then contributes to a dense shared map rendered into a
-      heads-up display:
-    </p>
     <ul>
       <li><strong>Synchronizer</strong> (C++): time-aligns stereo frames + IMU into bundles (273 sync-fps on EuRoC, 3682/3682 frames).</li>
       <li><strong>Kimera-VIO</strong>: stereo-inertial odometry; MH_01 ATE 0.216&nbsp;m RMSE.</li>
       <li><strong>Cooperative back end</strong>: self-discovered inter-agent loop closures feed robust pose-graph optimization (GTSAM / Kimera-RPGO).</li>
       <li><strong>Dense reconstruction</strong>: voxel-hash TSDF in C++/CUDA; the raycast HUD renders the shared map at 43&nbsp;FPS @ 640×480 (105&nbsp;FPS @ 320×240).</li>
+      <li><strong>Simulation and comms</strong>: multi-agent scenes in NVIDIA Isaac Sim (bridge inspection, through-wall), each agent's stack in its own container, ROS&nbsp;2 / FastDDS between them.</li>
     </ul>
-    <p>
-      The core is C++ with a pybind11 bridge, so the Python evaluation
-      harness and scenario tooling run the production pipeline rather than a
-      reimplementation.
-    </p>
 
-    <h2><span class="sec-no">3.</span>Measured results</h2>
+    <figure class="fig">
+      <img src="../assets/img/rin-isaac-bridge.jpg" alt="Isaac Sim render of a truss bridge over water used as a multi-agent inspection scene" loading="lazy" width="1600" height="900" decoding="async">
+      <figcaption><span class="fig-no">FIG 3</span>Isaac Sim bridge-inspection scene used for multi-agent relay runs.</figcaption>
+    </figure>
+
+    <h2 id="decisions"><span class="sec-no">4.</span>Key technical decisions</h2>
+    <ul>
+      <li>
+        <strong>Evaluate relay utility, not map accuracy.</strong> The primary
+        metric is the error, in pixels and metres, of a teammate's detection
+        as rendered in the receiving agent's view. Map merging is a means to
+        that end rather than the result being evaluated.
+      </li>
+      <li>
+        <strong>No server, no GPS.</strong> The shared frame is estimated
+        peer-to-peer from inter-agent loop closures.
+      </li>
+      <li>
+        <strong>Trust gate.</strong> Under correlated per-agent drift,
+        pose-graph optimization can make relay accuracy worse than raw
+        odometry. A gate that needs no ground truth prevents cooperation from
+        doing worse than odometry alone.
+      </li>
+      <li>
+        <strong>One codebase for research and runtime.</strong> The core is
+        C++ with a pybind11 bridge, so the Python evaluation harness and
+        scenario tooling run the production pipeline rather than a
+        reimplementation.
+      </li>
+      <li>
+        <strong>ROS&nbsp;2 interfaces throughout</strong>, so the stack
+        validated in simulation can run on the vehicle without interface
+        changes.
+      </li>
+    </ul>
+
+    <h2 id="results"><span class="sec-no">5.</span>Results</h2>
     <ul>
       <li>
         <strong>Real-data cooperative relay without ground truth</strong>: two
@@ -142,80 +231,71 @@
         requirement); holding a 0.2&nbsp;m relay budget requires an inter-agent
         loop closure roughly every 7&nbsp;m.
       </li>
+      <li>
+        <strong>Trust gate</strong>: cooperation helps on overlapping
+        trajectories and hurts on dissimilar ones. On four EuRoC pairs the gate
+        improved the result on three and fell back to odometry on the fourth.
+      </li>
+      <li>
+        <strong>Comms dropout</strong>: one of three agents loses its link
+        mid-mission and reconciles its map on reconnection.
+      </li>
     </ul>
 
     <figure class="fig">
-      <img src="../assets/img/rin-cooperative.png" alt="Top-down EuRoC trajectories for two agents, estimated vs ground truth, with cooperative metrics: ATE A 0.212 m, ATE B 0.121 m, 22 closures" loading="lazy">
-      <figcaption><span class="fig-no">FIG 3</span>Two-agent EuRoC cooperative run: estimated vs GT trajectories, 22 self-discovered inter-agent closures.</figcaption>
+      <video controls muted loop playsinline preload="metadata" src="../assets/video/rinnegan-flagship.mp4" aria-label="Demonstration of cooperative relay under mission conditions"></video>
+      <figcaption><span class="fig-no">FIG 4</span>Demonstration scenario: cooperative relay under mission conditions.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/rin-through-wall.png" alt="Composite: detector agent sees a person, receiver agent is fully occluded, shared dense map places the detection behind the divider" loading="lazy">
-      <figcaption><span class="fig-no">FIG 4</span>Through-wall relay: agent A detects, fully-occluded agent B receives the target in its shared dense map (no GT).</figcaption>
+      <img src="../assets/img/rin-cooperative.png" alt="Top-down EuRoC trajectories for two agents, estimated vs ground truth, with cooperative metrics: ATE A 0.212 m, ATE B 0.121 m, 22 closures" loading="lazy" width="1500" height="692" decoding="async">
+      <figcaption><span class="fig-no">FIG 5</span>Two-agent EuRoC cooperative run: estimated vs GT trajectories, 22 self-discovered inter-agent closures.</figcaption>
     </figure>
-
-    <h2><span class="sec-no">4.</span>Cases where cooperation degrades accuracy</h2>
-    <p>
-      Under correlated per-agent drift, pose-graph optimization can make relay
-      accuracy worse than raw odometry. We measured and traced this effect:
-      cooperation helps on overlapping trajectories and hurts on dissimilar
-      ones. Rinnegan includes a trust gate that needs no ground truth and
-      prevents cooperation from performing worse than odometry alone. On four
-      EuRoC pairs it improved the result on three and fell back to odometry on
-      the fourth.
-    </p>
 
     <figure class="fig">
-      <img src="../assets/img/rin-vio-degradation.png" alt="Three plots of real Kimera-VIO degradation vs distance on EuRoC MH_01: scale error, position drift crossing the 0.2 m budget, and rotation drift exceeding the 2 degree requirement" loading="lazy">
-      <figcaption><span class="fig-no">FIG 5</span>Real Kimera-VIO drift vs distance (EuRoC MH_01): the budget analysis behind the closure-every-7&nbsp;m requirement.</figcaption>
+      <img src="../assets/img/rin-through-wall.webp" alt="Composite: detector agent sees a person, receiver agent is fully occluded, shared dense map places the detection behind the divider" loading="lazy" width="1500" height="808" decoding="async">
+      <figcaption><span class="fig-no">FIG 6</span>Through-wall relay: agent A detects, fully-occluded agent B receives the target in its shared dense map (no GT).</figcaption>
     </figure>
-
-    <h2><span class="sec-no">5.</span>Simulation &amp; comms</h2>
-    <p>
-      Multi-agent scenarios run in <strong>NVIDIA Isaac Sim</strong> (bridge
-      inspection and through-wall scenes with per-agent cameras), alongside
-      real data from EuRoC and a RealSense D455. Each agent's stack runs in
-      its own container and communicates over <strong>ROS&nbsp;2 /
-      FastDDS</strong>. In the communication-dropout test, one of three agents
-      loses its link mid-mission and reconciles its map on reconnection.
-    </p>
 
     <figure class="fig">
-      <img src="../assets/img/rin-isaac-bridge.jpg" alt="Isaac Sim render of a truss bridge over water used as a multi-agent inspection scene" loading="lazy">
-      <figcaption><span class="fig-no">FIG 6</span>Isaac Sim bridge-inspection scene used for multi-agent relay runs.</figcaption>
+      <img src="../assets/img/rin-vio-degradation.png" alt="Three plots of real Kimera-VIO degradation vs distance on EuRoC MH_01: scale error, position drift crossing the 0.2 m budget, and rotation drift exceeding the 2 degree requirement" loading="lazy" width="1500" height="400" decoding="async">
+      <figcaption><span class="fig-no">FIG 7</span>Real Kimera-VIO drift vs distance (EuRoC MH_01): the budget analysis behind the closure-every-7&nbsp;m requirement.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">6.</span>Hardware plan</h2>
+    <h2 id="next"><span class="sec-no">6.</span>What I'd do next</h2>
     <p>
-      The planned hardware setup uses learned-matcher inference via TensorRT,
-      live OAK-D stereo-inertial capture, an XR HUD, and Jetson-class onboard
-      compute, on a 7-inch 6S FPV quadrotor. All interfaces are ROS&nbsp;2, so
-      the stack validated in simulation can run on the vehicle without
-      interface changes.
+      The next step is flight on the <a href="seven-inch-quad.html">7-inch
+      quad</a>, with live OAK-D stereo-inertial capture, learned-matcher
+      inference via TensorRT, and an XR HUD.
     </p>
+    <div class="todo-block" role="note">
+      <p>Onboard compute: this page said Jetson-class; the 7-inch quad brief says Raspberry Pi 5. Confirm which runs Rinnegan (TensorRT implies Jetson), then update both pages.</p>
+      <p>Link the tightlyCoupled YouTube videos that cover this work.</p>
+    </div>
 
     <figure class="fig fig--todo">
       <div class="fig-frame">
         <span class="todo-stamp">ASSET PENDING</span>
         <span class="todo-desc">The 7-inch quad: bench photo with compute payload visible</span>
       </div>
-      <figcaption><span class="fig-no">FIG 7</span>Deployment platform.</figcaption>
+      <figcaption><span class="fig-no">FIG 8</span>Deployment platform.</figcaption>
     </figure>
 
   </article>
 
-  <nav class="project-nav">
-    <a href="submersivity.html">← 01 · Submersivity</a>
-    <a href="drone-gate-navigation.html">03 · Gate navigation →</a>
+  <!-- build:nav -->
+  <nav class="project-nav" aria-label="Projects">
+    <a href="../index.html#projects">← index</a>
+    <a href="doppelgan.html">02 · Doppelgan →</a>
   </nav>
+  <!-- /build:nav -->
 
-  <footer class="site-footer">
+  <!-- build:footer -->
+  <footer class="site-footer" id="contact">
     <span>© 2026 Chris McGale</span>
-    <span class="links">
-      <a href="https://github.com/chrismcgale">github</a>
-      <a href="mailto:chrismcgale@gmail.com">email</a>
-    </span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
   </footer>
+  <!-- /build:footer -->
 
 </div>
 </body>

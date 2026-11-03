@@ -1,16 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- build:head -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quadrotor control &amp; visual odometry · mcgale.dev</title>
   <meta name="description" content="AER1217 lab work: PD, LQR, and MPC position controllers compared on a quadrotor tracking task, target detection and localization from flight imagery, and stereo visual odometry with RANSAC.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/projects/quadrotor-control.html">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="Quadrotor control &amp; visual odometry · mcgale.dev">
+  <meta property="og:description" content="AER1217 lab work: PD, LQR, and MPC position controllers compared on a quadrotor tracking task, target detection and localization from flight imagery, and stereo visual odometry with RANSAC.">
+  <meta property="og:url" content="https://mcgale.dev/projects/quadrotor-control.html">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/quadrotor-control.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quadrotor control &amp; visual odometry · mcgale.dev">
+  <meta name="twitter:description" content="AER1217 lab work: PD, LQR, and MPC position controllers compared on a quadrotor tracking task, target detection and localization from flight imagery, and stereo visual odometry with RANSAC.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/quadrotor-control.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <script src="../main.js"></script>
+  <!-- /build:head -->
   <style>
     .bar-chart { width: 100%; height: auto; display: block; }
     .bar-chart .grid line { stroke: var(--line); stroke-width: 1; }
@@ -26,19 +44,27 @@
 <body>
 <div class="page">
 
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <a href="../index.html#projects">projects</a>
-      <a href="../index.html#contact">contact</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+      <a href="../about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
     </nav>
   </header>
+  <!-- /build:header -->
 
-  <p class="crumb"><a href="../index.html">index</a> / 04</p>
+  <main id="main">
+
+  <!-- build:crumb -->
+  <p class="crumb"><a href="../index.html#projects">index</a> / 08</p>
+  <!-- /build:crumb -->
 
   <div class="project-head">
-    <span class="card-index">04 / COURSEWORK</span>
+    <span class="card-index">08 / COURSEWORK</span>
     <h1>Quadrotor control &amp; visual odometry</h1>
     <p class="subtitle">
       Work from the AER1217 lab series: PD, LQR, and MPC position
@@ -109,7 +135,7 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/quad-pd-sweep.png" alt="3D surface of tracking RMS over the PD gain grid, showing the low-error basin" loading="lazy">
+      <img src="../assets/img/quad-pd-sweep.webp" alt="3D surface of tracking RMS over the PD gain grid, showing the low-error basin" loading="lazy" width="1500" height="1125" decoding="async">
       <figcaption><span class="fig-no">FIG 1</span>PD gain sweep: log<sub>10</sub> of total tracking RMS over the K<sub>p</sub>×K<sub>d</sub> grid.</figcaption>
     </figure>
 
@@ -229,12 +255,12 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/quad-lqr-errors.png" alt="Four panels of LQR tracking error over 100 seconds: x and y errors oscillate within about plus or minus 0.15 m once per lap, z error sits about 2 cm low, yaw error within about 0.2 rad" loading="lazy">
+      <img src="../assets/img/quad-lqr-errors.png" alt="Four panels of LQR tracking error over 100 seconds: x and y errors oscillate within about plus or minus 0.15 m once per lap, z error sits about 2 cm low, yaw error within about 0.2 rad" loading="lazy" width="1200" height="782" decoding="async">
       <figcaption><span class="fig-no">FIG 3</span>LQR tracking error, x / y / z / yaw, over a full run. The x and y error is periodic with each lap, indicating a lag behind the moving reference.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/quad-mpc-errors.png" alt="Four panels of MPC tracking error over 100 seconds: x and y errors within about plus or minus 0.1 m, z error about 2 cm low, yaw error within about 0.2 rad" loading="lazy">
+      <img src="../assets/img/quad-mpc-errors.png" alt="Four panels of MPC tracking error over 100 seconds: x and y errors within about plus or minus 0.1 m, z error about 2 cm low, yaw error within about 0.2 rad" loading="lazy" width="1200" height="782" decoding="async">
       <figcaption><span class="fig-no">FIG 4</span>MPC tracking error on the same run length. The periodic x and y error is smaller than with LQR (0.050 / 0.046&nbsp;m RMS against 0.070 / 0.067&nbsp;m in these runs).</figcaption>
     </figure>
 
@@ -256,7 +282,7 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/quad-target-pipeline.png" alt="Four-panel contour detection pipeline: grayscale input, adaptive threshold, external contours, filtered detections" loading="lazy">
+      <img src="../assets/img/quad-target-pipeline.webp" alt="Four-panel contour detection pipeline: grayscale input, adaptive threshold, external contours, filtered detections" loading="lazy" width="1500" height="1125" decoding="async">
       <figcaption><span class="fig-no">FIG 5</span>Detection pipeline on a single flight frame: grayscale, adaptive threshold, contours, filtered detections.</figcaption>
     </figure>
 
@@ -268,12 +294,12 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/quad-target-frames.png" alt="Grid of six flight frames, one representative detection per target" loading="lazy">
+      <img src="../assets/img/quad-target-frames.webp" alt="Grid of six flight frames, one representative detection per target" loading="lazy" width="1500" height="800" decoding="async">
       <figcaption><span class="fig-no">FIG 6</span>Representative detection for each of the six targets, from live flight imagery.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/quad-target-map.png" alt="Flight path in the Vicon world frame with six estimated target positions and 2-sigma error bars" loading="lazy">
+      <img src="../assets/img/quad-target-map.png" alt="Flight path in the Vicon world frame with six estimated target positions and 2-sigma error bars" loading="lazy" width="1400" height="1400" decoding="async">
       <figcaption><span class="fig-no">FIG 7</span>Flight path and localized targets in the Vicon world frame, ±2σ per estimate (68 to 682 detections per target).</figcaption>
     </figure>
 
@@ -295,12 +321,12 @@
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/quad-vo-topdown.png" alt="Top-down plot of the VO-estimated trajectory tracking the ground-truth path over a curved 60 m drive" loading="lazy">
+      <img src="../assets/img/quad-vo-topdown.png" alt="Top-down plot of the VO-estimated trajectory tracking the ground-truth path over a curved 60 m drive" loading="lazy" width="851" height="780" decoding="async">
       <figcaption><span class="fig-no">FIG 9</span>VO estimate vs ground truth, top-down (KITTI 2011_09_26 drive 0005).</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/quad-vo-results.png" alt="Three panels: X–Z trajectory comparison, per-frame position error with 1.23 m mean, and cumulative RMSE converging to 1.35 m" loading="lazy">
+      <img src="../assets/img/quad-vo-results.png" alt="Three panels: X–Z trajectory comparison, per-frame position error with 1.23 m mean, and cumulative RMSE converging to 1.35 m" loading="lazy" width="1500" height="451" decoding="async">
       <figcaption><span class="fig-no">FIG 10</span>Error breakdown: per-frame position error and cumulative RMSE against ground truth.</figcaption>
     </figure>
 
@@ -313,18 +339,19 @@
 
   </article>
 
-  <nav class="project-nav">
-    <a href="drone-gate-navigation.html">← 03 · Gate navigation</a>
-    <a href="kickbox-coach.html">05 · Kickbox coach →</a>
+  <!-- build:nav -->
+  <nav class="project-nav" aria-label="Projects">
+    <a href="drone-gate-navigation.html">← 07 · Gate navigation</a>
+    <a href="fixed-wing-uav.html">09 · Fixed-wing UAV →</a>
   </nav>
+  <!-- /build:nav -->
 
-  <footer class="site-footer">
+  <!-- build:footer -->
+  <footer class="site-footer" id="contact">
     <span>© 2026 Chris McGale</span>
-    <span class="links">
-      <a href="https://github.com/chrismcgale">github</a>
-      <a href="mailto:chrismcgale@gmail.com">email</a>
-    </span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
   </footer>
+  <!-- /build:footer -->
 
 </div>
 </body>

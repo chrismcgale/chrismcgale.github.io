@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- build:head -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarPark: nonlinear control of an RC car with overhead vision · mcgale.dev</title>
+  <meta name="description" content="CarPark: nonlinear control of an RC car, with the car&#x27;s pose measured by an overhead camera. Write-up in progress.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/projects/carpark.html">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="CarPark: nonlinear control of an RC car with overhead vision · mcgale.dev">
+  <meta property="og:description" content="CarPark: nonlinear control of an RC car, with the car&#x27;s pose measured by an overhead camera. Write-up in progress.">
+  <meta property="og:url" content="https://mcgale.dev/projects/carpark.html">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/carpark.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CarPark: nonlinear control of an RC car with overhead vision · mcgale.dev">
+  <meta name="twitter:description" content="CarPark: nonlinear control of an RC car, with the car&#x27;s pose measured by an overhead camera. Write-up in progress.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/carpark.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../main.js"></script>
+  <!-- /build:head -->
+</head>
+<body>
+<div class="page">
+
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#projects">projects</a>
+      <a href="../about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
+    </nav>
+  </header>
+  <!-- /build:header -->
+
+  <main id="main">
+
+  <!-- build:crumb -->
+  <p class="crumb"><a href="../index.html#projects">index</a> / 06</p>
+  <!-- /build:crumb -->
+
+  <div class="project-head">
+    <span class="card-index">06 / CONTROL · VISION · IN PROGRESS</span>
+    <h1>CarPark</h1>
+    <p class="subtitle">
+      Nonlinear control of an RC car, with the car's pose measured by an
+      overhead camera.
+    </p>
+
+    <dl class="meta-block">
+      <div><dt>Status</dt><dd><span class="todo-inline">TODO</span></dd></div>
+      <div><dt>Vehicle</dt><dd>RC car · <span class="todo-inline">TODO: model</span></dd></div>
+      <div><dt>Sensing</dt><dd>Overhead camera · <span class="todo-inline">TODO: camera, markers?</span></dd></div>
+      <div><dt>Control</dt><dd>Nonlinear · <span class="todo-inline">TODO: method</span></dd></div>
+      <div><dt>Context</dt><dd><span class="todo-inline">TODO: ECE1647 course project?</span></dd></div>
+    </dl>
+  </div>
+
+  <article class="article prose">
+
+    <h2 id="problem"><span class="sec-no">1.</span>Problem</h2>
+    <div class="todo-block" role="note">
+      <p>State the task (for example: drive the car into a parking spot from an arbitrary start), the vehicle model (kinematic bicycle? unicycle?), and why it needs nonlinear control: a car is underactuated and nonholonomic, so say which property your controller deals with.</p>
+    </div>
+
+    <h2 id="role"><span class="sec-no">2.</span>My role</h2>
+    <div class="todo-block" role="note">
+      <p>Solo or team, course or independent, and which parts were yours.</p>
+    </div>
+
+    <h2 id="architecture"><span class="sec-no">3.</span>Architecture</h2>
+
+    <figure class="arch" aria-labelledby="arch-cap">
+      <div class="arch-lanes">
+        <section class="arch-lane">
+          <h3>Closed loop</h3>
+          <ol class="arch-flow">
+            <li><strong>Overhead camera</strong><span class="todo-inline">TODO: model, frame rate</span></li>
+            <li class="arch-todo"><strong>Pose estimation</strong><span>TODO: method (markers, colour blob, ...)</span></li>
+            <li class="arch-key"><strong>Nonlinear controller</strong><span>TODO: control law</span></li>
+            <li class="arch-todo"><strong>Command link</strong><span>TODO: how commands reach the car</span></li>
+            <li><strong>RC car</strong><span>steering + throttle</span></li>
+          </ol>
+        </section>
+      </div>
+      <figcaption id="arch-cap" class="arch-caption"><span class="fig-no">FIG 1</span>Control loop. Dashed blocks are not yet specified.</figcaption>
+    </figure>
+
+    <h2 id="decisions"><span class="sec-no">4.</span>Key technical decisions</h2>
+    <div class="todo-block" role="note">
+      <ul>
+        <li>Choice of control law and why (with the Lyapunov argument or other proof sketch, if any).</li>
+        <li>Overhead vision instead of onboard sensing: what it buys (ground truth, simple car) and costs (latency, workspace).</li>
+        <li>How latency and frame rate were handled.</li>
+      </ul>
+    </div>
+
+    <h2 id="results"><span class="sec-no">5.</span>Results</h2>
+    <div class="todo-block" role="note">
+      <p>Measured only: final position and heading error, success rate over N trials, time to park, a trajectory plot, a video.</p>
+    </div>
+
+    <figure class="fig fig--todo">
+      <div class="fig-frame">
+        <span class="todo-stamp">ASSET PENDING</span>
+        <span class="todo-desc">Overhead view of a run with the estimated trajectory drawn on it</span>
+      </div>
+      <figcaption><span class="fig-no">FIG 2</span>A run from the overhead camera.</figcaption>
+    </figure>
+
+    <h2 id="next"><span class="sec-no">6.</span>What I'd do next</h2>
+    <div class="todo-block" role="note">
+      <p>Next steps.</p>
+    </div>
+
+  </article>
+
+  <!-- build:nav -->
+  <nav class="project-nav" aria-label="Projects">
+    <a href="seven-inch-quad.html">← 05 · 7-inch quad</a>
+    <a href="drone-gate-navigation.html">07 · Gate navigation →</a>
+  </nav>
+  <!-- /build:nav -->
+
+  <!-- build:footer -->
+  <footer class="site-footer" id="contact">
+    <span>© 2026 Chris McGale</span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
+  </footer>
+  <!-- /build:footer -->
+
+</div>
+</body>
+</html>

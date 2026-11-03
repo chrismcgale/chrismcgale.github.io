@@ -11,13 +11,13 @@
   --paper-sunken: #ece5d5;
   --ink:          #201c14;
   --ink-soft:     #5f584a;
-  --ink-faint:    #8a8271;
+  --ink-faint:    #6a6353;   /* 4.7:1+ on every paper tone (WCAG AA) */
   --line:         #d6cdb8;
   --line-strong:  #b8ae95;
 
   /* the one accent */
   --amber:        #c47b0a;
-  --amber-deep:   #965d05;   /* text-safe on paper */
+  --amber-deep:   #8a5604;   /* text-safe on paper, 4.7:1+ */
   --amber-wash:   rgba(196, 123, 10, 0.10);
 
   --mono: "DejaVu Sans Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -33,7 +33,7 @@
   --paper-sunken: #100e09;
   --ink:          #e6dfcd;
   --ink-soft:     #a89e88;
-  --ink-faint:    #7a7260;
+  --ink-faint:    #948a74;
   --line:         #35301f;
   --line-strong:  #4d462f;
 
@@ -576,4 +576,186 @@ table.spec td code { font-size: 0.82rem; }
     padding-top: 1.2rem;
   }
   .site-header { flex-wrap: wrap; }
+  .site-nav { gap: 1rem; flex-wrap: wrap; }
+  table.spec { display: block; overflow-x: auto; }
+  .page { padding: 0 1rem 4rem; }
+}
+
+/* ---- accessibility ------------------------------------------------------------------ */
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 10;
+  background: var(--paper-raised);
+  border: 1px solid var(--amber);
+  padding: 0.4rem 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+.skip-link:focus { top: 0.6rem; }
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---- home: pitch + link row ---------------------------------------------------------- */
+
+.hero .pitch {
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  line-height: 1.45;
+  max-width: 40rem;
+  margin: 0 0 1.4rem;
+  color: var(--ink);
+}
+.link-row {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  padding: 0;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+/* ---- TODO blocks: visible on purpose, for Chris to fill ---------------------------------- */
+
+.todo-block {
+  border: 1.5px dashed var(--amber);
+  border-radius: 4px;
+  background: var(--amber-wash);
+  padding: 0.7rem 1rem;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+}
+.todo-block::before {
+  content: "TODO";
+  display: block;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--amber-deep);
+  margin-bottom: 0.2rem;
+}
+.todo-block p { margin: 0.3rem 0; }
+.todo-block ul { margin: 0.3rem 0; }
+.todo-inline {
+  font-family: var(--mono);
+  color: var(--amber-deep);
+  border-bottom: 1px dashed var(--amber);
+}
+
+/* ---- architecture diagrams: real text, stacks to one column on phones ---------------------- */
+
+.arch {
+  margin: 1.6rem 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--paper-raised);
+  padding: 1rem;
+}
+.arch-lanes {
+  display: grid;
+  gap: 0.9rem;
+}
+.arch-lane {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.6rem 0.7rem 0.7rem;
+  background: var(--paper);
+}
+.arch-lane > h3 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  margin: 0 0 0.5rem;
+}
+.arch-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.4rem 1.6rem;
+}
+.arch-flow > li {
+  position: relative;
+  flex: 1 1 8rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 3px;
+  background: var(--paper-raised);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+.arch-flow > li strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+.arch-flow > li span { color: var(--ink-soft); }
+.arch-flow > li + li::before {
+  content: "→";
+  position: absolute;
+  left: -1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--amber-deep);
+  font-family: var(--mono);
+}
+.arch-flow > li.arch-key { border-color: var(--amber); background: var(--amber-wash); }
+.arch-flow > li.arch-todo { border-style: dashed; border-color: var(--amber); }
+.arch-link {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin: 0;
+}
+.arch-link::before { content: "↓ "; color: var(--amber-deep); }
+.arch figcaption, .arch .arch-caption {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  margin-top: 0.8rem;
+}
+.arch .fig-no { color: var(--amber-deep); font-weight: 700; margin-right: 0.5rem; }
+
+@media (max-width: 720px) {
+  .arch-flow { flex-direction: column; gap: 1.3rem; }
+  .arch-flow > li { flex: none; }
+  .arch-flow > li + li::before {
+    content: "↓";
+    left: 50%;
+    top: -1.15rem;
+    transform: translateX(-50%);
+  }
+}
+
+/* ---- about page --------------------------------------------------------------------------- */
+.about-body { font-size: 1.05rem; }
+.prose .arch-flow { padding-left: 0; }
+.prose .arch-flow > li { margin: 0; }
+/* desktop: keep each lane on one row so arrows never start a wrapped line */
+@media (min-width: 721px) {
+  .arch-flow { flex-wrap: nowrap; gap: 0.4rem 1.3rem; }
+  .arch-flow > li { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+  .arch-flow > li + li::before { left: -1.05rem; }
+}
+/* a lane of parallel parts, not a sequence: no arrows */
+.arch-flow--set > li + li::before { content: none; }
+/* wide screens: let diagrams use the full page width, not the prose column */
+@media (min-width: 1040px) {
+  .prose .arch { width: calc(var(--w-page) - 3rem); }
 }

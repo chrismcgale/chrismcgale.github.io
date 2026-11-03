@@ -7,13 +7,16 @@ description: Operational runbook for mcgale.dev (chrismcgale.github.io) — how 
 
 ## Run
 
-Static site, no build step. Preview locally:
+Plain HTML plus a stdlib-only Python build (no framework, no npm).
 
 ```sh
-python -m http.server 8000 --directory /home/archriso/software/github/chrismcgale.github.io
+python3 scripts/build.py          # sync shared parts of every page in place, write _site/, list TODOs
+python3 scripts/linkcheck.py      # every internal href/src/#anchor in _site/ must resolve
+python3 -m http.server 8000 --directory _site
+python3 scripts/make_og.py        # only after adding a project / changing a title (needs Pillow)
 ```
 
-Deploy = push to `main`. GitHub Pages serves the repo root at https://chrismcgale.github.io. **No custom domain right now** (see Changelog 2026-09-28).
+Deploy = push to `main`; `.github/workflows/pages.yml` runs `build.py --check` + linkcheck and deploys `_site/` via GitHub Actions (Pages source must be "GitHub Actions"). Custom domain is set in repo Settings, not by a CNAME file. DNS steps: `DEPLOY.md`.
 
 ## Debug / common errors
 
@@ -24,25 +27,27 @@ Deploy = push to `main`. GitHub Pages serves the repo root at https://chrismcgal
 
 ## Architecture (brief)
 
-Plain hand-written HTML/CSS/JS — deliberately no framework or generator.
-
-- `styles.css` — the whole design system. Engineering-notebook aesthetic: warm e-paper palette, near-black ink, single amber accent (`--amber` / `--amber-deep`), mono headers (DejaVu Sans Mono → JetBrains Mono), IBM Plex Sans body. Light theme is primary; dark via `[data-theme="dark"]` CSS vars.
-- `main.js` — theme toggle only (localStorage + `prefers-color-scheme`).
-- `index.html` — hero, project card grid (feature cards for 01/02), upcoming-coursework TODO cards, footer.
-- `projects/*.html` — one page per project; shared header/footer markup is duplicated per page (no templating — edit all pages when changing chrome).
-- Motifs are inline SVGs using CSS vars (`var(--amber)` etc.) so they theme correctly.
-- Placeholder figures use `figure.fig.fig--todo` with an "ASSET PENDING" stamp — intentional notebook-style TODO, to be replaced in the asset pass.
+- `scripts/build.py` owns the shared chrome. It rewrites, IN PLACE, everything between `<!-- build:NAME -->` markers: `head` (meta, OG/Twitter, canonical, fonts, CSS/JS), `header` (skip link + nav), `footer`, `links` (home/about link row), `crumb`, `nav` (prev/next). It also renumbers project-head and index card indices and inline "project NN" links, adds width/height to every local `<img>`, and wraps content in `<main id="main">`. Never hand-edit inside markers; edit build.py. Page title + description are read from the page's own `<title>` / meta description.
+- **Project order / numbering = `PROJECTS` list in build.py.** **Outbound links (GitHub, LinkedIn, YouTube, email) = `LINKS`**; `None` renders a visible "(TODO)". CV link appears automatically once `assets/docs/chris-mcgale-cv.pdf` exists.
+- New page: copy a project page's skeleton (title, description, empty `<header class="site-header"></header>`, `<p class="crumb"></p>`, `<nav class="project-nav"></nav>`, `<footer class="site-footer"></footer>`), add the slug to `PROJECTS`, add an OG card in make_og.py, run build.
+- `styles.css` — the whole design system. Engineering-notebook aesthetic: warm e-paper palette, near-black ink, single amber accent, mono headers, IBM Plex Sans body. Light theme is default; dark via toggle (`[data-theme="dark"]`). Components added 2026-11-03: `.todo-block` (dashed amber "TODO" note, intentional and public until filled), `.todo-inline`, `.arch` (HTML block diagram: `.arch-lane` > `ol.arch-flow` > `li`, `.arch-key` highlight, `.arch-todo` dashed, `.arch-flow--set` = no arrows; stacks vertically under 720px, full page width at ≥1040px).
+- Project pages for the five headline projects use six sections with ids `problem`, `role`, `architecture`, `decisions`, `results`, `next`.
+- `main.js` — theme toggle only (localStorage, aria-pressed).
+- Placeholder figures: `figure.fig.fig--todo` with an "ASSET PENDING" stamp.
 
 ## Gotchas
 
 - **Copy register: plain technical prose, like a report (Chris, 2026-09-29).** No AI-style rhetoric: no punchy taglines or colon-reveals ("The product is X:", "The budget made the call:"), no "not X, it's Y" contrasts, no cute asides ("resident swan included", "self-hosting, in the mechanical sense", "gets punched for a living"), no editorializing labels ("honest status", "the interesting part", "the hard part", "the real spec", "head-to-head", "why it bites", "for free", "backbone", "lands at"). Headings are descriptive nouns ("Controller comparison", "Motivation"), not claims. State results with numbers and attribute causes only where the data supports it ("consistent with", not "because"). Contractions sparingly.
 
-- **Project order is deliberate** (as of 2026-09-30): 01 Submersivity (flagship, published), 02 Rinnegan, 03 gate navigation, 04 quadrotor control, 05 kickbox pod, 06 Voron, 07 fixed-wing, 08 multirotor, 09 OpenScribe, 10 Rook, 11 AQI node, 12 pursuit-evasion; Next up 13 7-inch quad, 14 FMCW radar. Only Submersivity + Rinnegan are `card--feature`. Chris: an unfabricated board does not go in the top slots (Rook demoted 03→10 for that reason). Numbering appears in card indices, crumbs, prev/next nav, and inline "project NN" links — keep all in sync (renumber script pattern: one ordered slug list → regenerate all four).
-- Coursework cards (AER1513, ECE1647, ECE1756, ECE1521, AER1516) are placeholders by mandate — **do not invent results, metrics, or screenshots** for them.
+- **Project order** (2026-11-03, robotics/defence pivot): 01 Rinnegan, 02 Doppelgan, 03 BT defender/attacker sim (pursuit-evasion), 04 Submersivity, 05 7-inch quad, 06 CarPark, 07 gate nav, 08 quadrotor control, 09 fixed-wing, 10 multirotor, 11 Rook, 12 kickbox, 13 OpenScribe, 14 AQI node, 15 Voron. 01-03 are the home "Featured" cards. Change order only in build.py `PROJECTS`. Older rule from Chris: an unfabricated board does not go in the top slots (Doppelgan's RF board is unbuilt; featured anyway, flagged in SITE_PLAN.md open question 1).
+- **No employer or client details from past data-engineering jobs anywhere (not even the employer name). Nothing about defence work beyond Chris's own projects.**
+- **Never invent numbers or results.** Missing facts become `.todo-block` / `.todo-inline`. Empty coursework cards (AER1513, ECE1756, AER1516) were removed from home 2026-11-03; they return as pages when work exists.
 - Physical-asset photos (submarine, pods, Voron, quad) can't be sourced from disk — ask Chris to shoot them.
 - Old site (expander.html, random_walk.html, script.js) was deliberately discarded 2026-07-01; don't resurrect.
 
 ## Changelog / Decisions
+
+- **2026-11-03** — Rebuild for the robotics/UAV/AV job search (applications December). Audit + plan in `SITE_PLAN.md`. Added build/linkcheck/OG scripts, Actions deploy, `DEPLOY.md` (Porkbun DNS). Home = pitch + link row + 3 featured + "More projects"; Next-up and coursework sections removed. New `about.html` (<150 words, TODOs for years/start date). New pages `seven-inch-quad.html` (ArduPilot, Pi 5, OAK-D per Chris's brief; replaces the old "Jetson" next-up card) and `carpark.html` (nonlinear control of an RC car with overhead vision), both mostly TODO. `fmcw-radar.html` renamed **Doppelgan** → `doppelgan.html`; old URL is a meta-refresh stub (in `REDIRECTS`). Rinnegan and pursuit-evasion restructured into the six-section template, text and numbers unchanged; pursuit page retitled "BT defender/attacker sim". Images >250 KB converted to WebP (20 MB → 9 MB); OG cards in `assets/og/` stay PNG (LinkedIn needs PNG/JPG). Contrast fixed (`--ink-faint` light #6a6353, dark #948a74; `--amber-deep` #8a5604). YouTube = `@tightlyCoupled` (unverified from sandbox); LinkedIn URL unknown.
 
 - **2026-09-30 (e)** — Submersivity FIG 2 replaced (Chris: show the swan's beak, say it's a swan): now `sub-basin-swan.jpg`, a 4:3 crop of `~/Pictures/iphone/*/IMG_1999.HEIC` (survey day 2026-03-22; IMG_1995–1999 are that day's basin shots; convert HEIC with `heif-convert` — ImageMagick hangs on these). Old `sub-basin-debris.jpg` removed. Also: pursuit-evasion repo got an MIT LICENSE (committed via GitHub API; local SSH key is passphrase-locked) and the stray remote branch `claude/wonderful-cannon-hqs7yy` was deleted (backed up locally in that repo as `backup/claude-wonderful-cannon-hqs7yy`).
 

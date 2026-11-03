@@ -1,33 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- build:head -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fixed-wing UAV modelling &amp; control · mcgale.dev</title>
   <meta name="description" content="AER1216 team design project: a preliminary fixed-wing patroller for Arctic surveillance under a $400 propulsion budget. Power-system trade study, XFLR5 wing analysis, blade-element propeller modelling validated against the UIUC database, range/endurance analysis, and a 6-DoF Simulink simulation flying a full mission under cascaded PID control.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/projects/fixed-wing-uav.html">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="Fixed-wing UAV modelling &amp; control · mcgale.dev">
+  <meta property="og:description" content="AER1216 team design project: a preliminary fixed-wing patroller for Arctic surveillance under a $400 propulsion budget. Power-system trade study, XFLR5 wing analysis, blade-element propeller modelling validated against the UIUC database, range/endurance analysis, and a 6-DoF Simulink simulation flying a full mission under cascaded PID control.">
+  <meta property="og:url" content="https://mcgale.dev/projects/fixed-wing-uav.html">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/fixed-wing-uav.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fixed-wing UAV modelling &amp; control · mcgale.dev">
+  <meta name="twitter:description" content="AER1216 team design project: a preliminary fixed-wing patroller for Arctic surveillance under a $400 propulsion budget. Power-system trade study, XFLR5 wing analysis, blade-element propeller modelling validated against the UIUC database, range/endurance analysis, and a 6-DoF Simulink simulation flying a full mission under cascaded PID control.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/fixed-wing-uav.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <script src="../main.js"></script>
+  <!-- /build:head -->
 </head>
 <body>
 <div class="page">
 
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <a href="../index.html#projects">projects</a>
-      <a href="../index.html#contact">contact</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+      <a href="../about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
     </nav>
   </header>
+  <!-- /build:header -->
 
-  <p class="crumb"><a href="../index.html">index</a> / 07</p>
+  <main id="main">
+
+  <!-- build:crumb -->
+  <p class="crumb"><a href="../index.html#projects">index</a> / 09</p>
+  <!-- /build:crumb -->
 
   <div class="project-head">
-    <span class="card-index">07 / COURSEWORK · AER1216</span>
+    <span class="card-index">09 / COURSEWORK · AER1216</span>
     <h1>Fixed-wing UAV modelling &amp; control</h1>
     <p class="subtitle">
       A preliminary design for an <strong>Arctic surveillance patroller</strong>:
@@ -74,7 +100,7 @@
       designs for the Department of National Defence. One was a
       <strong>fixed-wing patroller</strong> for long-range reconnaissance.
       The other was a <strong>multirotor courier</strong> for 2&nbsp;km
-      package runs between posts. This page covers the patroller. The multirotor is described in <a href="multirotor-uav.html">project 08</a> and summarized at the end of this page.
+      package runs between posts. This page covers the patroller. The multirotor is described in <a href="multirotor-uav.html">project 10</a> and summarized at the end of this page.
     </p>
     <p>
       Several of the patroller requirements conflict with one another:
@@ -143,7 +169,7 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/fw-wing-cad.jpg" alt="CAD render of a tapered wing with ailerons and body axes marked" loading="lazy">
+      <img src="../assets/img/fw-wing-cad.jpg" alt="CAD render of a tapered wing with ailerons and body axes marked" loading="lazy" width="754" height="626" decoding="async">
       <figcaption><span class="fig-no">FIG 1</span>Wing model with the control surfaces cut in and body axes marked.</figcaption>
     </figure>
 
@@ -225,12 +251,12 @@
     </ul>
 
     <figure class="fig">
-      <img src="../assets/img/fw-controller-block.png" alt="Full Simulink block diagram: mission state machine feeding altitude, heading, and velocity controllers through saturation limits into aircraft dynamics" loading="lazy">
+      <img src="../assets/img/fw-controller-block.png" alt="Full Simulink block diagram: mission state machine feeding altitude, heading, and velocity controllers through saturation limits into aircraft dynamics" loading="lazy" width="1600" height="683" decoding="async">
       <figcaption><span class="fig-no">FIG 2</span>The full control architecture: mission state machine, altitude-hold and steady-climb loops switched by mode, per-axis inner loops, saturation block, and the 6-DoF aircraft dynamics.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/fw-altitude-cascade.png" alt="Simulink diagram of the altitude-hold cascade: altitude error through PID terms commanding the inner pitch controller, which outputs elevator deflection" loading="lazy">
+      <img src="../assets/img/fw-altitude-cascade.png" alt="Simulink diagram of the altitude-hold cascade: altitude error through PID terms commanding the inner pitch controller, which outputs elevator deflection" loading="lazy" width="1600" height="402" decoding="async">
       <figcaption><span class="fig-no">FIG 3</span>Altitude-hold cascade: altitude error to pitch command to elevator deflection.</figcaption>
     </figure>
 
@@ -249,7 +275,7 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/fw-mission-states.png" alt="Grid of sixteen time-series plots over 120 seconds: north/east position, altitude climbing to 100 m and holding, roll, pitch and yaw angles, body velocities and rates, and elevator, aileron, rudder, and throttle commands, with the turn visible near 90 to 100 seconds" loading="lazy">
+      <img src="../assets/img/fw-mission-states.png" alt="Grid of sixteen time-series plots over 120 seconds: north/east position, altitude climbing to 100 m and holding, roll, pitch and yaw angles, body velocities and rates, and elevator, aileron, rudder, and throttle commands, with the turn visible near 90 to 100 seconds" loading="lazy" width="815" height="760" decoding="async">
       <figcaption><span class="fig-no">FIG 4</span>The full 120&nbsp;s mission. Left column: position, altitude, attitude, then elevator and rudder. Right column: body velocities and rates, then aileron and throttle. The climb to 100&nbsp;m ends near 52&nbsp;s. The slow-speed turn around 90 to 100&nbsp;s swings heading about 90° while altitude is held constant.</figcaption>
     </figure>
 
@@ -265,8 +291,8 @@
       ±2&nbsp;m/s². Pitch and roll setpoints are computed from the full nonlinear relation between commanded acceleration, yaw, and thrust rather than a small-angle approximation, so the controller remains valid at larger attitude angles, although the delivery route does not require them. It followed the multi-leg route with minimal overshoot and
       low attitude oscillation. The full multirotor write-up (dynamics,
       rotor mixing, controller, mission results and power modelling) is
-      <a href="multirotor-uav.html">project 08</a>. The quadrotor control work from the companion course is
-      <a href="quadrotor-control.html">project 04</a>.
+      <a href="multirotor-uav.html">project 10</a>. The quadrotor control work from the companion course is
+      <a href="quadrotor-control.html">project 08</a>.
     </p>
 
     <h2><span class="sec-no">8.</span>Toolchain</h2>
@@ -287,18 +313,19 @@
 
   </article>
 
-  <nav class="project-nav">
-    <a href="voron-24.html">← 06 · Voron 2.4</a>
-    <a href="multirotor-uav.html">08 · Multirotor UAV →</a>
+  <!-- build:nav -->
+  <nav class="project-nav" aria-label="Projects">
+    <a href="quadrotor-control.html">← 08 · Quadrotor control</a>
+    <a href="multirotor-uav.html">10 · Multirotor UAV →</a>
   </nav>
+  <!-- /build:nav -->
 
-  <footer class="site-footer">
+  <!-- build:footer -->
+  <footer class="site-footer" id="contact">
     <span>© 2026 Chris McGale</span>
-    <span class="links">
-      <a href="https://github.com/chrismcgale">github</a>
-      <a href="mailto:chrismcgale@gmail.com">email</a>
-    </span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
   </footer>
+  <!-- /build:footer -->
 
 </div>
 </body>

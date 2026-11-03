@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- build:head -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doppelgan: FMCW radar on an ECP5 FPGA · mcgale.dev</title>
+  <meta name="description" content="Doppelgan: a 2.4 GHz FMCW radar whose range FFT, Doppler FFT, MTI and CFAR chain runs in SystemVerilog on a Lattice ECP5-85F, verified bit-exact against a Python reference model. Built for detecting people and drones; through-wall detection is the stretch goal. RF board designed, no measured data yet.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/projects/doppelgan.html">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="Doppelgan: FMCW radar on an ECP5 FPGA · mcgale.dev">
+  <meta property="og:description" content="Doppelgan: a 2.4 GHz FMCW radar whose range FFT, Doppler FFT, MTI and CFAR chain runs in SystemVerilog on a Lattice ECP5-85F, verified bit-exact against a Python reference model. Built for detecting people and drones; through-wall detection is the stretch goal. RF board designed, no measured data yet.">
+  <meta property="og:url" content="https://mcgale.dev/projects/doppelgan.html">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/doppelgan.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Doppelgan: FMCW radar on an ECP5 FPGA · mcgale.dev">
+  <meta name="twitter:description" content="Doppelgan: a 2.4 GHz FMCW radar whose range FFT, Doppler FFT, MTI and CFAR chain runs in SystemVerilog on a Lattice ECP5-85F, verified bit-exact against a Python reference model. Built for detecting people and drones; through-wall detection is the stretch goal. RF board designed, no measured data yet.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/doppelgan.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../main.js"></script>
+  <!-- /build:head -->
+</head>
+<body>
+<div class="page">
+
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#projects">projects</a>
+      <a href="../about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
+    </nav>
+  </header>
+  <!-- /build:header -->
+
+  <main id="main">
+
+  <!-- build:crumb -->
+  <p class="crumb"><a href="../index.html#projects">index</a> / 02</p>
+  <!-- /build:crumb -->
+
+  <div class="project-head">
+    <span class="card-index">02 / FPGA · RF · ECE1521 · PRE-HARDWARE</span>
+    <h1>Doppelgan</h1>
+    <p class="subtitle">
+      A 2.4&nbsp;GHz frequency-modulated continuous-wave (FMCW) radar. Its
+      signal processing (range FFT, corner turn, Doppler FFT, clutter
+      filtering and CFAR detection) runs in SystemVerilog on a Lattice
+      ECP5-85F, built with the open-source yosys / nextpnr toolchain. The aim
+      is to detect people and drones; detection through a wall is the stretch
+      goal. The digital chain is complete in simulation and meets timing; the
+      RF board is designed but not built, and no radar data has been
+      measured.
+    </p>
+
+    <div class="motif" aria-hidden="true">
+      <!-- sawtooth chirp, then a range-bin spectrum with one detected peak -->
+      <svg viewBox="0 0 960 100" preserveAspectRatio="none" fill="none">
+        <line x1="0" y1="88" x2="960" y2="88" stroke="var(--line-strong)" stroke-width="1"/>
+        <path d="M30 80 L 130 24 L 130 80 L 230 24 L 230 80 L 330 24 L 330 80 L 430 24" stroke="var(--amber)" stroke-width="1.4"/>
+        <path d="M30 80 L 150 24 M150 80 L 250 24 M250 80 L 350 24" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="4 3"/>
+        <path d="M500 86 L 540 84 L 580 85 L 620 82 L 650 78 L 670 30 L 690 76 L 720 83 L 760 84 L 800 85 L 840 84 L 880 86 L 920 85" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        <line x1="500" y1="60" x2="920" y2="60" stroke="var(--amber)" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="670" cy="30" r="4" fill="var(--amber)"/>
+      </svg>
+    </div>
+
+    <dl class="meta-block">
+      <div><dt>Status</dt><dd>RTL complete · simulation passing · timing met · RF board designed, not built · no measured data</dd></div>
+      <div><dt>FPGA</dt><dd>Lattice ECP5-85F evaluation board · sv2v → yosys → nextpnr-ecp5</dd></div>
+      <div><dt>Timing</dt><dd>62.37&nbsp;MHz achieved vs 60&nbsp;MHz target (full chain)</dd></div>
+      <div><dt>Resources</dt><dd>13.3k LUT4 (15%) · 44 DP16KD (21%) · 61 MULT18 (39%) · 4.2k FF</dd></div>
+      <div><dt>Verification</dt><dd>cocotb + Verilator, 65/65 tests · bit-exact vs Python reference model</dd></div>
+      <div><dt>RF</dt><dd>2.45&nbsp;GHz · ADF4158 PLL + CVCO55CC VCO · 2×2 patch arrays</dd></div>
+    </dl>
+  </div>
+
+  <article class="article prose">
+
+    <h2 id="problem"><span class="sec-no">1.</span>Problem</h2>
+    <p>
+      Detect and track people and small drones with a low-cost 2.4&nbsp;GHz
+      radar, with all real-time processing on an FPGA rather than a host PC.
+      Detection through a wall is a stretch goal. The main constraint is
+      regulatory: the legal radiating sweep is 30&nbsp;MHz (2435 to
+      2465&nbsp;MHz, RSS-210 Annex F), which limits range resolution to about
+      5&nbsp;m.
+    </p>
+
+    <h2 id="role"><span class="sec-no">2.</span>My role</h2>
+    <p>
+      Doppelgan is my course project for ECE1521 (Detection and Estimation),
+      University of Toronto, Fall 2026.
+    </p>
+    <div class="todo-block" role="note">
+      <p>Say whether this is solo or a team project, and which parts you did: RTL, reference model, RF board, antennas, host software.</p>
+    </div>
+
+    <h2 id="architecture"><span class="sec-no">3.</span>Architecture</h2>
+
+    <figure class="arch" aria-labelledby="arch-cap">
+      <div class="arch-lanes">
+        <section class="arch-lane">
+          <h3>RF front-end board (rev B)</h3>
+          <ol class="arch-flow">
+            <li><strong>ADF4158</strong><span>fractional-N PLL, chirp generation</span></li>
+            <li><strong>CVCO55CC VCO</strong><span>2.45&nbsp;GHz; regulator gated by FPGA heartbeat</span></li>
+            <li><strong>TX / RX patch arrays</strong><span>2×2 microstrip each</span></li>
+            <li><strong>Receive chain</strong><span>mixer to baseband amplifiers</span></li>
+            <li><strong>ADC</strong><span>beat signal, 100&nbsp;kS/s default</span></li>
+          </ol>
+        </section>
+        <p class="arch-link">SPI samples · heartbeat back to RF board · 2×20 ribbon header</p>
+        <section class="arch-lane">
+          <h3>FPGA: Lattice ECP5-85F, SystemVerilog</h3>
+          <ol class="arch-flow">
+            <li><strong>Window</strong><span>per chirp</span></li>
+            <li class="arch-key"><strong>Range FFT</strong><span>1024-pt, radix-2 SDF</span></li>
+            <li><strong>Corner turn</strong><span>64 chirps</span></li>
+            <li class="arch-key"><strong>Doppler FFT</strong><span>64-pt across chirps</span></li>
+            <li><strong>MTI</strong><span>order 0, 1 or 2</span></li>
+            <li class="arch-key"><strong>CFAR</strong><span>OS or CA</span></li>
+          </ol>
+        </section>
+        <p class="arch-link">UART: detections + raw range-Doppler frames</p>
+        <section class="arch-lane">
+          <h3>Host</h3>
+          <ol class="arch-flow arch-flow--set">
+            <li><strong>Bring-up software</strong><span>so far run only against a software model of the hardware</span></li>
+            <li><strong>Python reference model</strong><span>independent check, bit-exact vs RTL</span></li>
+          </ol>
+        </section>
+      </div>
+      <figcaption id="arch-cap" class="arch-caption"><span class="fig-no">FIG 1</span>Signal path from chirp generation to detections. Highlighted blocks are the FFT and detection stages. CFAR: ordered-statistic (OS) or cell-averaging (CA).</figcaption>
+    </figure>
+
+    <table class="spec">
+      <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Carrier</td><td>2.45&nbsp;GHz (λ = 12.24&nbsp;cm)</td></tr>
+        <tr><td>Sweep bandwidth</td><td>30&nbsp;MHz radiating (2435 to 2465&nbsp;MHz, RSS-210 Annex F); 80&nbsp;MHz for bench loopback only</td></tr>
+        <tr><td>Samples per chirp / chirps per frame</td><td>1024 / 64</td></tr>
+        <tr><td>Default rate</td><td>100&nbsp;kS/s, 10.24&nbsp;ms chirp, 1.5 frames/s</td></tr>
+        <tr><td>Range resolution</td><td>c / 2B ≈ 5&nbsp;m at 30&nbsp;MHz</td></tr>
+        <tr><td>Velocity span / resolution</td><td>±3.0&nbsp;m/s / 0.094&nbsp;m/s (default rate)</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="decisions"><span class="sec-no">4.</span>Key technical decisions</h2>
+    <ul>
+      <li>
+        <strong>Doppler over range resolution.</strong> With 5&nbsp;m range
+        bins, the planned experiments rely on Doppler and on sub-bin range
+        accuracy rather than on separating closely spaced targets.
+      </li>
+      <li>
+        <strong>Independent reference model.</strong> The Python model is
+        kept separate from the RTL so that it stays an independent check.
+        The full chain is compared bit for bit on four scenes. Every bug found
+        becomes a permanent regression test before it is fixed.
+      </li>
+      <li>
+        <strong>Hardware RF interlock.</strong> Revision B enables the VCO's
+        regulator only while the FPGA sends a heartbeat, so the board cannot
+        transmit while the FPGA is unconfigured, being reprogrammed or
+        stopped.
+      </li>
+      <li>
+        <strong>Open-source FPGA flow.</strong> sv2v, yosys, nextpnr-ecp5,
+        Project Trellis and openFPGALoader; no vendor tools.
+      </li>
+      <li>
+        <strong>Fallback for data.</strong> If the custom front end does not
+        produce clean data in time, a commercial 60&nbsp;GHz radar kit
+        provides real measurements for the course work.
+      </li>
+    </ul>
+    <div class="todo-block" role="note">
+      <p>Add the reasons behind the choices that lack one: why the open-source flow over Lattice Radiant, why ECP5-85F, why a radix-2 SDF FFT, why both CFAR types.</p>
+    </div>
+
+    <h2 id="results"><span class="sec-no">5.</span>Results</h2>
+    <p>All results below are from simulation and synthesis. None are from measured radar data.</p>
+    <table class="spec">
+      <thead><tr><th>Item</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Timing (full chain, place and route)</td><td>62.37&nbsp;MHz vs 60&nbsp;MHz target</td></tr>
+        <tr><td>Resources on ECP5-85F</td><td>15% LUT4 · 21% block RAM · 39% MULT18</td></tr>
+        <tr><td>Regression</td><td>65/65 cocotb tests under Verilator</td></tr>
+        <tr><td>RTL vs reference model</td><td>Bit-exact on 4 scenes, no mismatches</td></tr>
+        <tr><td>Patch array (openEMS, with radome)</td><td>5.04&nbsp;dBi realised gain · 40.3% efficiency</td></tr>
+        <tr><td>TX-to-RX isolation (openEMS)</td><td>−34.4&nbsp;dB</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="fig">
+      <img src="../assets/img/radar-rd-map-sim.png" alt="Two simulated range-Doppler maps. Left, raw: a strong stationary return at 3 m and zero velocity dominates, with a weaker moving target near 5 m at 1 m/s. Right, after MTI: the stationary return is removed and only the moving target remains" loading="lazy" width="1560" height="650" decoding="async">
+      <figcaption><span class="fig-no">FIG 2</span>Simulated output of the reference model: a target moving at 1&nbsp;m/s at 5&nbsp;m next to static wall clutter at 3&nbsp;m, 40&nbsp;dB stronger. Left: raw range-Doppler map. Right: after single-delay MTI, which removes the zero-velocity clutter. Simulation, not measured data.</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <img src="../assets/img/radar-rf-revb.png" alt="KiCad 3D render of the RF front-end board, revision B: a dark green rectangular board with a 2x20 header along the top edge and surface-mount RF and baseband components across the board" loading="lazy" width="1412" height="833" decoding="async">
+      <figcaption><span class="fig-no">FIG 3</span>RF front-end board, revision B (KiCad render), with the 2×20 header to the FPGA board along the top edge. Routed, DRC-clean, full schematic parity.</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <img src="../assets/img/radar-patch-panel.png" alt="Layout drawing of the antenna panel: two 2x2 patch arrays, one on each side, each fed by a corporate microstrip network, with dimensions in millimetres" loading="lazy" width="1202" height="748" decoding="async">
+      <figcaption><span class="fig-no">FIG 4</span>Antenna panel layout: transmit and receive 2×2 patch arrays with their microstrip feed networks, dimensions in millimetres.</figcaption>
+    </figure>
+
+    <div class="todo-block" role="note">
+      <p>Measured results, once the RF board is up: first beat-signal capture, a measured range-Doppler map of a walker, CFAR false-alarm rate, and through-wall attempts.</p>
+    </div>
+
+    <h2 id="next"><span class="sec-no">6.</span>What I'd do next</h2>
+    <p>
+      The FPGA evaluation board and VCO are on hand. The RF board and antenna
+      panels are ready to order. Once real beat-signal data exists, the
+      course work covers CFAR false-alarm rates checked by Monte Carlo and a
+      measured ROC curve, range and velocity estimation error against the
+      Cramér-Rao bound, a Kalman tracker, and classification of empty scenes,
+      walkers and drones from micro-Doppler.
+    </p>
+    <div class="todo-block" role="note">
+      <p>Update the status line: this page reflects the project as of 2026-09-30. Has the RF board been ordered or assembled since?</p>
+    </div>
+
+  </article>
+
+  <!-- build:nav -->
+  <nav class="project-nav" aria-label="Projects">
+    <a href="rinnegan.html">← 01 · Rinnegan</a>
+    <a href="pursuit-evasion.html">03 · BT defender/attacker sim →</a>
+  </nav>
+  <!-- /build:nav -->
+
+  <!-- build:footer -->
+  <footer class="site-footer" id="contact">
+    <span>© 2026 Chris McGale</span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
+  </footer>
+  <!-- /build:footer -->
+
+</div>
+</body>
+</html>

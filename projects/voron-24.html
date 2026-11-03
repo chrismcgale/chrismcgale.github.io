@@ -1,33 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- build:head -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Voron 2.4: self-built CoreXY printer · mcgale.dev</title>
   <meta name="description" content="A Voron 2.4 CoreXY printer built from parts, running Klipper with sensorless homing. It prints the mechanical parts for the other hardware projects on this site.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/projects/voron-24.html">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="Voron 2.4: self-built CoreXY printer · mcgale.dev">
+  <meta property="og:description" content="A Voron 2.4 CoreXY printer built from parts, running Klipper with sensorless homing. It prints the mechanical parts for the other hardware projects on this site.">
+  <meta property="og:url" content="https://mcgale.dev/projects/voron-24.html">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/voron-24.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Voron 2.4: self-built CoreXY printer · mcgale.dev">
+  <meta name="twitter:description" content="A Voron 2.4 CoreXY printer built from parts, running Klipper with sensorless homing. It prints the mechanical parts for the other hardware projects on this site.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/voron-24.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <script src="../main.js"></script>
+  <!-- /build:head -->
 </head>
 <body>
 <div class="page">
 
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <a href="../index.html#projects">projects</a>
-      <a href="../index.html#contact">contact</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+      <a href="../about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
     </nav>
   </header>
+  <!-- /build:header -->
 
-  <p class="crumb"><a href="../index.html">index</a> / 06</p>
+  <main id="main">
+
+  <!-- build:crumb -->
+  <p class="crumb"><a href="../index.html#projects">index</a> / 15</p>
+  <!-- /build:crumb -->
 
   <div class="project-head">
-    <span class="card-index">06 / FABRICATION</span>
+    <span class="card-index">15 / FABRICATION</span>
     <h1>Voron 2.4</h1>
     <p class="subtitle">
       A CoreXY printer built from parts (frame, belts, wiring, firmware), running Klipper with sensorless homing. It is used to fabricate parts for the other hardware projects on this site.
@@ -64,27 +90,27 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/voron-electronics.jpg" alt="The printer's electronics bay: Raspberry Pi and stepper controller board on DIN rails with a power supply and organized wiring" loading="lazy">
+      <img src="../assets/img/voron-electronics.webp" alt="The printer's electronics bay: Raspberry Pi and stepper controller board on DIN rails with a power supply and organized wiring" loading="lazy" width="1400" height="1867" decoding="async">
       <figcaption><span class="fig-no">FIG 1</span>Electronics bay: Klipper host (Raspberry Pi) and motion controller on DIN rails, harness routed by hand.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/voron-printing.jpg" alt="Inside the printer enclosure mid-print: toolhead over a carbon-fiber build plate, cable chain overhead, Klipper touchscreen showing 91 percent" loading="lazy">
+      <img src="../assets/img/voron-printing.webp" alt="Inside the printer enclosure mid-print: toolhead over a carbon-fiber build plate, cable chain overhead, Klipper touchscreen showing 91 percent" loading="lazy" width="1400" height="2489" decoding="async">
       <figcaption><span class="fig-no">FIG 2</span>Mid-print at 91%: the printer producing its own exhaust-filter housing.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/voron-zdrive.jpg" alt="A printed black Z-drive block with motor, integrated pulley, and brass heat-set inserts, parts bags in the background" loading="lazy">
+      <img src="../assets/img/voron-zdrive.webp" alt="A printed black Z-drive block with motor, integrated pulley, and brass heat-set inserts, parts bags in the background" loading="lazy" width="1400" height="2489" decoding="async">
       <figcaption><span class="fig-no">FIG 3</span>Build detail: one of four Z-drive assemblies, printed housing, heat-set inserts, belted drive.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/voron-toolhead-wiring.jpg" alt="Close-up of the toolhead board being wired: PTFE tube overhead, toolhead PCB with status LEDs, cable chain behind" loading="lazy">
+      <img src="../assets/img/voron-toolhead-wiring.jpg" alt="Close-up of the toolhead board being wired: PTFE tube overhead, toolhead PCB with status LEDs, cable chain behind" loading="lazy" width="1400" height="1867" decoding="async">
       <figcaption><span class="fig-no">FIG 4</span>Toolhead wiring: a CAN/USB toolhead board cuts the harness down to a single run through the chain.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/voron-finished.jpg" alt="The finished enclosed CoreXY printer standing under a desk" loading="lazy">
+      <img src="../assets/img/voron-finished.jpg" alt="The finished enclosed CoreXY printer standing under a desk" loading="lazy" width="1400" height="1867" decoding="async">
       <figcaption><span class="fig-no">FIG 5</span>The finished machine, enclosed, under the desk.</figcaption>
     </figure>
 
@@ -172,18 +198,19 @@
 
   </article>
 
-  <nav class="project-nav">
-    <a href="kickbox-coach.html">← 05 · Kickbox coach</a>
-    <a href="fixed-wing-uav.html">07 · Fixed-wing UAV →</a>
+  <!-- build:nav -->
+  <nav class="project-nav" aria-label="Projects">
+    <a href="air-quality-node.html">← 14 · AQI node</a>
+    <a href="../index.html#projects">index →</a>
   </nav>
+  <!-- /build:nav -->
 
-  <footer class="site-footer">
+  <!-- build:footer -->
+  <footer class="site-footer" id="contact">
     <span>© 2026 Chris McGale</span>
-    <span class="links">
-      <a href="https://github.com/chrismcgale">github</a>
-      <a href="mailto:chrismcgale@gmail.com">email</a>
-    </span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
   </footer>
+  <!-- /build:footer -->
 
 </div>
 </body>

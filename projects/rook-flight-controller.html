@@ -1,33 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- build:head -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rook: custom STM32H743 flight controller · mcgale.dev</title>
   <meta name="description" content="A 4-layer STM32H743 flight controller for a 7-inch 6S quadrotor, pin-compatible with the Betaflight and ArduPilot MatekH743 targets, with the ICM-42688-P gyro on a dedicated low-noise LDO and a reverse-polarity-protected 6S input. Schematic generated from code; board routed and DRC-clean, not yet fabricated.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/projects/rook-flight-controller.html">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="Rook: custom STM32H743 flight controller · mcgale.dev">
+  <meta property="og:description" content="A 4-layer STM32H743 flight controller for a 7-inch 6S quadrotor, pin-compatible with the Betaflight and ArduPilot MatekH743 targets, with the ICM-42688-P gyro on a dedicated low-noise LDO and a reverse-polarity-protected 6S input. Schematic generated from code; board routed and DRC-clean, not yet fabricated.">
+  <meta property="og:url" content="https://mcgale.dev/projects/rook-flight-controller.html">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/rook-flight-controller.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rook: custom STM32H743 flight controller · mcgale.dev">
+  <meta name="twitter:description" content="A 4-layer STM32H743 flight controller for a 7-inch 6S quadrotor, pin-compatible with the Betaflight and ArduPilot MatekH743 targets, with the ICM-42688-P gyro on a dedicated low-noise LDO and a reverse-polarity-protected 6S input. Schematic generated from code; board routed and DRC-clean, not yet fabricated.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/rook-flight-controller.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <script src="../main.js"></script>
+  <!-- /build:head -->
 </head>
 <body>
 <div class="page">
 
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <a href="../index.html#projects">projects</a>
-      <a href="../index.html#contact">contact</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+      <a href="../about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
     </nav>
   </header>
+  <!-- /build:header -->
 
-  <p class="crumb"><a href="../index.html">index</a> / 10</p>
+  <main id="main">
+
+  <!-- build:crumb -->
+  <p class="crumb"><a href="../index.html#projects">index</a> / 11</p>
+  <!-- /build:crumb -->
 
   <div class="project-head">
-    <span class="card-index">10 / HARDWARE · CUSTOM FLIGHT CONTROLLER · ROUTED, PRE-FAB</span>
+    <span class="card-index">11 / HARDWARE · CUSTOM FLIGHT CONTROLLER · ROUTED, PRE-FAB</span>
     <h1>Rook</h1>
     <p class="subtitle">
       A flight controller of my own design: a 4-layer
@@ -77,7 +103,7 @@
   <article class="article prose">
 
     <figure class="fig">
-      <img src="../assets/img/rook-pcb-iso.png" alt="Isometric KiCad 3D render of the Rook flight controller: LQFP-100 STM32H743 centered, USB-C on the right edge, JST-SH connectors on the left, a large bulk electrolytic and the RK V1 silkscreen" loading="lazy">
+      <img src="../assets/img/rook-pcb-iso.webp" alt="Isometric KiCad 3D render of the Rook flight controller: LQFP-100 STM32H743 centered, USB-C on the right edge, JST-SH connectors on the left, a large bulk electrolytic and the RK V1 silkscreen" loading="lazy" width="1600" height="1195" decoding="async">
       <figcaption><span class="fig-no">FIG 1</span>Rook, KiCad 3D render. The LQFP-100 H743 is at the center, USB-C on the right edge, JST-SH connectors (ESC / RX / GPS / VTX) along the left, and the 6S input stage at the bottom right.</figcaption>
     </figure>
 
@@ -113,12 +139,12 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/rook-pcb-top.png" alt="Top-down KiCad render of the Rook PCB showing the MCU, USB-C, 8 MHz crystal, and connectors" loading="lazy">
+      <img src="../assets/img/rook-pcb-top.webp" alt="Top-down KiCad render of the Rook PCB showing the MCU, USB-C, 8 MHz crystal, and connectors" loading="lazy" width="1600" height="1600" decoding="async">
       <figcaption><span class="fig-no">FIG 2</span>Top side: the H743, its 8&nbsp;MHz crystal, USB-C (DFU + VCP), and the JST-SH connector bank. Signal routing on L1 over the L2 ground plane.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/rook-pcb-bottom.png" alt="Bottom-side KiCad render of the Rook PCB carrying the power stage, microSD socket, and SWD pads" loading="lazy">
+      <img src="../assets/img/rook-pcb-bottom.webp" alt="Bottom-side KiCad render of the Rook PCB carrying the power stage, microSD socket, and SWD pads" loading="lazy" width="1600" height="1600" decoding="async">
       <figcaption><span class="fig-no">FIG 3</span>Bottom side: reverse-polarity P-FET and TVS, the TPS54360B buck with its inductor, dual 3.3&nbsp;V LDOs, the microSD socket (SDMMC1), BOOT0 button, and the SWD test pads.</figcaption>
     </figure>
 
@@ -175,7 +201,7 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/rook-schematic.png" alt="Overview of the Rook schematic sheet, sectioned into labeled sub-circuit blocks: MCU, power protection, buck, gyro, barometer, USB, and connectors" loading="lazy">
+      <img src="../assets/img/rook-schematic.webp" alt="Overview of the Rook schematic sheet, sectioned into labeled sub-circuit blocks: MCU, power protection, buck, gyro, barometer, USB, and connectors" loading="lazy" width="1600" height="1014" decoding="async">
       <figcaption><span class="fig-no">FIG 4</span>Generated schematic, sectioned into wired sub-circuits: the H743 pin map, the 6S protection and buck stage, gyro and barometer, USB-C with ESD, and the connector bank. Full sheet: <a href="../assets/docs/rook-schematic.pdf">schematic PDF ↗</a> · <a href="../assets/docs/rook.net">netlist ↗</a>.</figcaption>
     </figure>
 
@@ -227,18 +253,19 @@
 
   </article>
 
-  <nav class="project-nav">
-    <a href="openscribe.html">← 09 · OpenScribe</a>
-    <a href="air-quality-node.html">11 · AQI node →</a>
+  <!-- build:nav -->
+  <nav class="project-nav" aria-label="Projects">
+    <a href="multirotor-uav.html">← 10 · Multirotor UAV</a>
+    <a href="kickbox-coach.html">12 · Kickbox coach →</a>
   </nav>
+  <!-- /build:nav -->
 
-  <footer class="site-footer">
+  <!-- build:footer -->
+  <footer class="site-footer" id="contact">
     <span>© 2026 Chris McGale</span>
-    <span class="links">
-      <a href="https://github.com/chrismcgale">github</a>
-      <a href="mailto:chrismcgale@gmail.com">email</a>
-    </span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
   </footer>
+  <!-- /build:footer -->
 
 </div>
 </body>

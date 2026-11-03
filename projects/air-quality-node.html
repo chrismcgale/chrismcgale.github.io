@@ -1,33 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- build:head -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AQI node: indoor air-quality monitor · mcgale.dev</title>
   <meta name="description" content="An indoor air-quality monitor (true CO2, PM, VOC, NOx, RH/T) on a custom ESP32-S3 board, with an enclosure airflow design validated in OpenFOAM CFD.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/projects/air-quality-node.html">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="AQI node: indoor air-quality monitor · mcgale.dev">
+  <meta property="og:description" content="An indoor air-quality monitor (true CO2, PM, VOC, NOx, RH/T) on a custom ESP32-S3 board, with an enclosure airflow design validated in OpenFOAM CFD.">
+  <meta property="og:url" content="https://mcgale.dev/projects/air-quality-node.html">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/air-quality-node.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AQI node: indoor air-quality monitor · mcgale.dev">
+  <meta name="twitter:description" content="An indoor air-quality monitor (true CO2, PM, VOC, NOx, RH/T) on a custom ESP32-S3 board, with an enclosure airflow design validated in OpenFOAM CFD.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/air-quality-node.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <script src="../main.js"></script>
+  <!-- /build:head -->
 </head>
 <body>
 <div class="page">
 
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <a href="../index.html#projects">projects</a>
-      <a href="../index.html#contact">contact</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+      <a href="../about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
     </nav>
   </header>
+  <!-- /build:header -->
 
-  <p class="crumb"><a href="../index.html">index</a> / 11</p>
+  <main id="main">
+
+  <!-- build:crumb -->
+  <p class="crumb"><a href="../index.html#projects">index</a> / 14</p>
+  <!-- /build:crumb -->
 
   <div class="project-head">
-    <span class="card-index">11 / HARDWARE · CFD · FAB-READY</span>
+    <span class="card-index">14 / HARDWARE · CFD · FAB-READY</span>
     <h1>AQI node</h1>
     <p class="subtitle">
       An indoor air-quality monitor measuring photoacoustic CO₂ (rather than a
@@ -66,7 +92,7 @@
   <article class="article prose">
 
     <figure class="fig">
-      <img src="../assets/img/aqi-assembly-open.png" alt="OpenSCAD render of the open puck enclosure: the green Sensirion SEN55 module sits in the center bay, surrounded by a magenta LED flex ring with white WS2812 LEDs, inside a grey cylindrical shell with louvred side vents" loading="lazy">
+      <img src="../assets/img/aqi-assembly-open.png" alt="OpenSCAD render of the open puck enclosure: the green Sensirion SEN55 module sits in the center bay, surrounded by a magenta LED flex ring with white WS2812 LEDs, inside a grey cylindrical shell with louvred side vents" loading="lazy" width="1600" height="1200" decoding="async">
       <figcaption><span class="fig-no">FIG 1</span>The enclosure with its lid removed. The SEN55 (green, Sensirion's STEP model) sits in its bay, surrounded by the WS2812 LED ring that shines through the translucent bottom face.</figcaption>
     </figure>
 
@@ -97,12 +123,12 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/aqi-cfd-recirc.png" alt="Two 2D CFD tracer plots side by side. Before: exhaust tracer loops back over the inlet, recirculation 0.895. After: a splitter fin between inlet and exhaust sends the plume away, recirculation 0.000" loading="lazy">
+      <img src="../assets/img/aqi-cfd-recirc.webp" alt="Two 2D CFD tracer plots side by side. Before: exhaust tracer loops back over the inlet, recirculation 0.895. After: a splitter fin between inlet and exhaust sends the plume away, recirculation 0.000" loading="lazy" width="1600" height="749" decoding="async">
       <figcaption><span class="fig-no">FIG 2</span>Exhaust-recirculation study (OpenFOAM, laminar, mass-balanced fan). A passive tracer released at the exhaust shows that 89.5% of the air at the inlet was recirculated exhaust. A splitter fin between the vents reduces this to zero in the simulation.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/aqi-cfd-selfheat.png" alt="Two natural-convection CFD temperature fields of the puck cavity. Baseline with louvres on one side: the SHT45 corner is about 40 K above ambient. With a cross-vent added: about 5 K, and the cavity average drops from 12.6 to 6.6 K" loading="lazy">
+      <img src="../assets/img/aqi-cfd-selfheat.webp" alt="Two natural-convection CFD temperature fields of the puck cavity. Baseline with louvres on one side: the SHT45 corner is about 40 K above ambient. With a cross-vent added: about 5 K, and the cavity average drops from 12.6 to 6.6 K" loading="lazy" width="1600" height="933" decoding="async">
       <figcaption><span class="fig-no">FIG 3</span>Self-heating study (buoyantSimpleFoam, natural convection, 1.2&nbsp;W on the board). Adding a cross-vent halves the cavity temperature rise and reduces the rise at the RH/T sensor corner from +40&nbsp;K to +5&nbsp;K. The absolute values are conservative (peak power, lumped heat source); the relative improvement is the relevant result.</figcaption>
     </figure>
 
@@ -118,12 +144,12 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/aqi-vents-before-after.png" alt="Four renders of the blue puck shell comparing horizontal louvre grilles (left column) with the vertical-slot versions (right column) on two sides of the enclosure" loading="lazy">
+      <img src="../assets/img/aqi-vents-before-after.png" alt="Four renders of the blue puck shell comparing horizontal louvre grilles (left column) with the vertical-slot versions (right column) on two sides of the enclosure" loading="lazy" width="1400" height="1166" decoding="async">
       <figcaption><span class="fig-no">FIG 4</span>Vent redesign. Left: horizontal louvres. Right: vertical slots, which are self-supporting when printed. Top row: the sensor-side grilles; bottom row: the cross-vent.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/aqi-xray-hero.png" alt="Semi-transparent render of the grey cylindrical shell from below, showing vertical vent slots on the curved wall and the circular opening in the bottom face" loading="lazy">
+      <img src="../assets/img/aqi-xray-hero.webp" alt="Semi-transparent render of the grey cylindrical shell from below, showing vertical vent slots on the curved wall and the circular opening in the bottom face" loading="lazy" width="1400" height="1036" decoding="async">
       <figcaption><span class="fig-no">FIG 5</span>Shell render with transparency, showing the vertical vent slots on the curved wall.</figcaption>
     </figure>
 
@@ -163,34 +189,35 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/aqi-spice-i2c.png" alt="SPICE plot of I2C line voltage against time for three load cases, all crossing the 0.7 VDD threshold well within the 1000 ns rise-time limit" loading="lazy">
+      <img src="../assets/img/aqi-spice-i2c.png" alt="SPICE plot of I2C line voltage against time for three load cases, all crossing the 0.7 VDD threshold well within the 1000 ns rise-time limit" loading="lazy" width="880" height="550" decoding="async">
       <figcaption><span class="fig-no">FIG 6</span>SPICE check of I²C rise time with a 2.2&nbsp;kΩ pull-up, using capacitance extracted from the routed board. Board only: 33.7&nbsp;pF, 62.8&nbsp;ns. With the SEN55 cable: 48.7&nbsp;pF, 90.8&nbsp;ns. With a worst-case external Qwiic device: 108.7&nbsp;pF, 202.6&nbsp;ns. The standard-mode limit is 1000&nbsp;ns.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/aqi-pcb-iso.png" alt="Isometric KiCad 3D render of the black AQI node board, top side: ESP32-S3-MINI-1 land pattern, the SCD41 CO2 sensor footprint in the middle, USB-C at the top edge, JST connectors, and gold power test points" loading="lazy">
+      <img src="../assets/img/aqi-pcb-iso.webp" alt="Isometric KiCad 3D render of the black AQI node board, top side: ESP32-S3-MINI-1 land pattern, the SCD41 CO2 sensor footprint in the middle, USB-C at the top edge, JST connectors, and gold power test points" loading="lazy" width="1600" height="1189" decoding="async">
       <figcaption><span class="fig-no">FIG 7</span>Top side, KiCad 3D render. ESP32-S3-MINI-1 land pattern (module body not modelled), the SCD41 CO₂ sensor in the middle, USB-C, the SEN55 cable (left) and LED-ring header (front), plus gold test pads for bring-up.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/aqi-pcb-bottom.png" alt="Isometric KiCad 3D render of the AQI node board's bottom side: buck converter and shielded inductor, a large electrolytic bulk capacitor, two tactile buttons, and passives" loading="lazy">
+      <img src="../assets/img/aqi-pcb-bottom.webp" alt="Isometric KiCad 3D render of the AQI node board's bottom side: buck converter and shielded inductor, a large electrolytic bulk capacitor, two tactile buttons, and passives" loading="lazy" width="1600" height="1189" decoding="async">
       <figcaption><span class="fig-no">FIG 8</span>Bottom side. The buck converter, its inductor, the 5&nbsp;V bulk capacitor and the BOOT/RESET buttons are on this side, away from the sensors on the top face.</figcaption>
     </figure>
 
   </article>
 
-  <nav class="project-nav">
-    <a href="rook-flight-controller.html">← 10 · Rook</a>
-    <a href="pursuit-evasion.html">12 · Pursuit-evasion →</a>
+  <!-- build:nav -->
+  <nav class="project-nav" aria-label="Projects">
+    <a href="openscribe.html">← 13 · OpenScribe</a>
+    <a href="voron-24.html">15 · Voron 2.4 →</a>
   </nav>
+  <!-- /build:nav -->
 
-  <footer class="site-footer">
+  <!-- build:footer -->
+  <footer class="site-footer" id="contact">
     <span>© 2026 Chris McGale</span>
-    <span class="links">
-      <a href="https://github.com/chrismcgale">github</a>
-      <a href="mailto:chrismcgale@gmail.com">email</a>
-    </span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
   </footer>
+  <!-- /build:footer -->
 
 </div>
 </body>

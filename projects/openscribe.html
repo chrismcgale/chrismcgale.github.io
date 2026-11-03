@@ -1,33 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- build:head -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenScribe: open-source voice recorder · mcgale.dev</title>
   <meta name="description" content="A pocket-card ESP32-S3 voice recorder with a self-hosted transcription pipeline: an open, subscription-free replacement for AI note-taking recorders.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/projects/openscribe.html">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="OpenScribe: open-source voice recorder · mcgale.dev">
+  <meta property="og:description" content="A pocket-card ESP32-S3 voice recorder with a self-hosted transcription pipeline: an open, subscription-free replacement for AI note-taking recorders.">
+  <meta property="og:url" content="https://mcgale.dev/projects/openscribe.html">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/openscribe.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenScribe: open-source voice recorder · mcgale.dev">
+  <meta name="twitter:description" content="A pocket-card ESP32-S3 voice recorder with a self-hosted transcription pipeline: an open, subscription-free replacement for AI note-taking recorders.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/openscribe.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <script src="../main.js"></script>
+  <!-- /build:head -->
 </head>
 <body>
 <div class="page">
 
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <a href="../index.html#projects">projects</a>
-      <a href="../index.html#contact">contact</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+      <a href="../about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
     </nav>
   </header>
+  <!-- /build:header -->
 
-  <p class="crumb"><a href="../index.html">index</a> / 09</p>
+  <main id="main">
+
+  <!-- build:crumb -->
+  <p class="crumb"><a href="../index.html#projects">index</a> / 13</p>
+  <!-- /build:crumb -->
 
   <div class="project-head">
-    <span class="card-index">09 / HARDWARE + SELF-HOSTED STACK · REV A BRING-UP</span>
+    <span class="card-index">13 / HARDWARE + SELF-HOSTED STACK · REV A BRING-UP</span>
     <h1>OpenScribe</h1>
     <p class="subtitle">
       A credit-card-sized voice recorder of my own design, with a self-hosted
@@ -70,7 +96,7 @@
   <article class="article prose">
 
     <figure class="fig">
-      <img src="../assets/img/openscribe-pcb-iso.png" alt="Isometric KiCad 3D render of the black OpenScribe board: ESP32-S3 module with PCB antenna at the top, four ring-shaped MEMS microphone footprints near the corners, JST-SH battery and switch connectors, and the charger and power ICs" loading="lazy">
+      <img src="../assets/img/openscribe-pcb-iso.webp" alt="Isometric KiCad 3D render of the black OpenScribe board: ESP32-S3 module with PCB antenna at the top, four ring-shaped MEMS microphone footprints near the corners, JST-SH battery and switch connectors, and the charger and power ICs" loading="lazy" width="1600" height="1189" decoding="async">
       <figcaption><span class="fig-no">FIG 1</span>Rev A, KiCad 3D render. ESP32-S3 module and antenna at the top; the four MEMS mic footprints (the ring-shaped pads) sit near the corners so the shell can port each one to the outside.</figcaption>
     </figure>
 
@@ -113,17 +139,17 @@
     </p>
 
     <figure class="fig">
-      <img src="../assets/img/openscribe-spice-buck.png" alt="Two SPICE plots. Left: the 3.3 V rail during a 500 mA WiFi transmit step, dipping briefly to about 3.27 V with a mid-charge cell and 3.17 V with a low cell, both above the 3.0 V module minimum. Right: rail voltage at 500 mA against cell voltage, falling below 3.3 V as the cell drops toward 3.0 V" loading="lazy">
+      <img src="../assets/img/openscribe-spice-buck.png" alt="Two SPICE plots. Left: the 3.3 V rail during a 500 mA WiFi transmit step, dipping briefly to about 3.27 V with a mid-charge cell and 3.17 V with a low cell, both above the 3.0 V module minimum. Right: rail voltage at 500 mA against cell voltage, falling below 3.3 V as the cell drops toward 3.0 V" loading="lazy" width="1210" height="495" decoding="async">
       <figcaption><span class="fig-no">FIG 2</span>SPICE check of the 3.3&nbsp;V buck rail (TPS62840) during a 500&nbsp;mA WiFi transmit burst, with copper resistance extracted from the routed board. The loop model is deliberately fast-recovering, so the droop is an upper bound. The rail minimum is 3.27&nbsp;V with a mid-charge cell and 3.17&nbsp;V with a low cell, against the ESP32-S3's 3.0&nbsp;V minimum. Right: at 500&nbsp;mA the regulator runs out of headroom as the cell discharges, which the firmware handles.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/openscribe-pcb-top.png" alt="Top-down KiCad render of the OpenScribe PCB" loading="lazy">
+      <img src="../assets/img/openscribe-pcb-top.webp" alt="Top-down KiCad render of the OpenScribe PCB" loading="lazy" width="1600" height="1600" decoding="async">
       <figcaption><span class="fig-no">FIG 3</span>Top-side render. The board outline is taken from the same card frame used by the floorplan script and the enclosure CAD, so the two stay consistent.</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="../assets/img/openscribe-fit-assembly.png" alt="OpenSCAD fit-check assembly: green PCB and a large flat LiPo cell inside an orange rounded-rectangle shell with screw pedestals" loading="lazy">
+      <img src="../assets/img/openscribe-fit-assembly.png" alt="OpenSCAD fit-check assembly: green PCB and a large flat LiPo cell inside an orange rounded-rectangle shell with screw pedestals" loading="lazy" width="1600" height="1200" decoding="async">
       <figcaption><span class="fig-no">FIG 4</span>Fit-check assembly in OpenSCAD: board, cell, wiring and M2 closure pedestals in the 6.8&nbsp;mm-thick shell. This model is used for stack-height checks until a full MCAD model exists.</figcaption>
     </figure>
 
@@ -161,18 +187,19 @@
 
   </article>
 
-  <nav class="project-nav">
-    <a href="multirotor-uav.html">← 08 · Multirotor UAV</a>
-    <a href="rook-flight-controller.html">10 · Rook →</a>
+  <!-- build:nav -->
+  <nav class="project-nav" aria-label="Projects">
+    <a href="kickbox-coach.html">← 12 · Kickbox coach</a>
+    <a href="air-quality-node.html">14 · AQI node →</a>
   </nav>
+  <!-- /build:nav -->
 
-  <footer class="site-footer">
+  <!-- build:footer -->
+  <footer class="site-footer" id="contact">
     <span>© 2026 Chris McGale</span>
-    <span class="links">
-      <a href="https://github.com/chrismcgale">github</a>
-      <a href="mailto:chrismcgale@gmail.com">email</a>
-    </span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
   </footer>
+  <!-- /build:footer -->
 
 </div>
 </body>

@@ -1,107 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- build:head -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chris McGale · robotics, state estimation, embedded hardware</title>
-  <meta name="description" content="Portfolio of Chris McGale: multi-agent visual-inertial odometry, an AR-linked ESP32 submarine, autonomous drones, and custom embedded hardware.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chris McGale · robotics, state estimation, embedded systems</title>
+  <meta name="description" content="Chris McGale, robotics and embedded systems engineer: multi-agent SLAM on Kimera-VIO, an FMCW radar on an ECP5 FPGA, behaviour-tree autonomy in simulation, and UAV hardware.">
+  <meta name="author" content="Chris McGale">
+  <link rel="canonical" href="https://mcgale.dev/">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mcgale.dev">
+  <meta property="og:title" content="Chris McGale · robotics, state estimation, embedded systems">
+  <meta property="og:description" content="Chris McGale, robotics and embedded systems engineer: multi-agent SLAM on Kimera-VIO, an FMCW radar on an ECP5 FPGA, behaviour-tree autonomy in simulation, and UAV hardware.">
+  <meta property="og:url" content="https://mcgale.dev/">
+  <meta property="og:image" content="https://mcgale.dev/assets/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chris McGale · robotics, state estimation, embedded systems">
+  <meta name="twitter:description" content="Chris McGale, robotics and embedded systems engineer: multi-agent SLAM on Kimera-VIO, an FMCW radar on an ECP5 FPGA, behaviour-tree autonomy in simulation, and UAV hardware.">
+  <meta name="twitter:image" content="https://mcgale.dev/assets/og/home.png">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700;800&amp;display=swap"></noscript>
   <link rel="stylesheet" href="styles.css">
   <script src="main.js"></script>
+  <!-- /build:head -->
 </head>
 <body>
 <div class="page">
 
+  <!-- build:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="index.html">mcgale<span class="tld">.dev</span></a>
-    <nav class="site-nav">
-      <a href="#projects">projects</a>
-      <a href="#coursework">coursework</a>
-      <a href="#contact">contact</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#projects">projects</a>
+      <a href="about.html">about</a>
+      <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">[dark]</button>
     </nav>
   </header>
+  <!-- /build:header -->
+
+  <main id="main">
 
   <section class="hero">
     <h1>Chris McGale</h1>
-    <p class="role">robotics · state estimation · embedded hardware</p>
-    <p class="bio">
-      I work on robotic systems across the stack: circuit boards, firmware,
-      perception, and factor-graph state estimation. My current focus is
-      multi-agent visual-inertial odometry on CUDA.
-    </p>
+    <p class="role">robotics · state estimation · embedded systems</p>
+    <p class="pitch">I build state estimation, FPGA signal processing and autonomy for drones and ground robots.</p>
+  <!-- build:links -->
+  <ul class="link-row" aria-label="Links">
+      <li><a href="https://github.com/chrismcgale" rel="me noopener">GitHub</a></li>
+      <li><span class="todo-inline" title="TODO: add LinkedIn URL">LinkedIn (TODO)</span></li>
+      <li><span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">CV (PDF) (TODO)</span></li>
+      <li><a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">YouTube: tightlyCoupled</a></li>
+      <li><a href="mailto:chrismcgale@gmail.com">Email</a></li>
+  </ul>
+  <!-- /build:links -->
   </section>
 
-  <div class="divider" aria-hidden="true">
-    <svg viewBox="0 0 960 18" preserveAspectRatio="none" fill="none">
-      <path d="M0 12 C 120 12, 160 4, 280 6 S 520 14, 640 9 S 880 4, 960 8" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="4 3"/>
-      <circle cx="120" cy="9.5" r="3" fill="var(--amber)"/>
-      <circle cx="400" cy="10" r="3" fill="none" stroke="var(--ink-soft)" stroke-width="1.2"/>
-      <circle cx="640" cy="9" r="3" fill="none" stroke="var(--ink-soft)" stroke-width="1.2"/>
-      <ellipse cx="850" cy="6.5" rx="9" ry="4" fill="none" stroke="var(--amber)" stroke-width="1" transform="rotate(-8 850 6.5)"/>
-    </svg>
-  </div>
-
-  <section class="section" id="projects">
+  <section class="section" id="projects" aria-labelledby="featured-h">
     <div class="section-head">
-      <h2>Projects</h2>
+      <h2 id="featured-h">Featured</h2>
       <svg class="rule" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" fill="none">
         <line x1="0" y1="7" x2="200" y2="7" stroke="var(--line-strong)" stroke-width="1"/>
         <circle cx="60" cy="7" r="2.5" fill="var(--amber)"/>
         <circle cx="120" cy="7" r="2.5" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
         <rect x="166" y="3" width="8" height="8" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
       </svg>
-      <span class="count">12 entries</span>
+      <span class="count">03 of 15</span>
     </div>
 
     <div class="card-grid">
 
-      <a class="card card--feature" href="projects/submersivity.html">
-        <div class="card-body">
-          <span class="card-index">01 / FLAGSHIP · PUBLISHED · IEEE ICMA</span>
-          <h3>Submersivity: submarine → AI → AR pipeline</h3>
-          <p>
-            An ESP-DIVE-based ESP32-S3 submersible with a 3D-printed hull surveys
-            Peter Street Basin; fine-tuned YOLOv8s flags garbage (mAP50 0.883),
-            COLMAP + ArUco place every detection in a mapped model of the basin,
-            and Vuzix Smart Swim XR goggles guide the cleanup diver to the nearest
-            target. Built in Steve Mann's lab.
-          </p>
-          <div class="card-tags">
-            <span class="tag tag--status">PUBLISHED</span>
-            <span class="tag">ESP32</span>
-            <span class="tag">YOLOv8</span>
-            <span class="tag">ArUco</span>
-            <span class="tag">COLMAP</span>
-            <span class="tag">Vuzix AR</span>
-          </div>
-        </div>
-        <div class="card-motif" aria-hidden="true">
-          <!-- dive trajectory into a point-cloud basin -->
-          <svg viewBox="0 0 300 160" fill="none">
-            <path d="M10 30 C 80 30, 110 60, 140 95 S 220 135, 285 120" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="6 4"/>
-            <line x1="10" y1="22" x2="290" y2="22" stroke="var(--line-strong)" stroke-width="1"/>
-            <circle cx="140" cy="95" r="8" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="1.5"/>
-            <path d="M140 95 L175 70 M140 95 L185 100 M140 95 L165 125" stroke="var(--ink-soft)" stroke-width="0.9"/>
-            <g fill="var(--ink-soft)">
-              <circle cx="210" cy="120" r="1.6"/><circle cx="224" cy="128" r="1.6"/>
-              <circle cx="238" cy="118" r="1.6"/><circle cx="250" cy="130" r="1.6"/>
-              <circle cx="262" cy="122" r="1.6"/><circle cx="230" cy="140" r="1.6"/>
-              <circle cx="248" cy="142" r="1.6"/><circle cx="264" cy="136" r="1.6"/>
-              <circle cx="218" cy="136" r="1.6"/><circle cx="256" cy="112" r="1.6"/>
-            </g>
-            <rect x="30" y="40" width="14" height="10" fill="none" stroke="var(--amber)" stroke-width="1.2"/>
-            <path d="M30 45 l14 0 M37 40 l0 10" stroke="var(--amber)" stroke-width="0.8"/>
-          </svg>
-        </div>
-      </a>
-
       <a class="card card--feature" href="projects/rinnegan.html">
         <div class="card-body">
-          <span class="card-index">02 / ACTIVE RESEARCH</span>
+          <span class="card-index">01 / SLAM · STATE ESTIMATION</span>
           <h3>Rinnegan: GPS-denied cooperative perception</h3>
           <p>
             N agents run Kimera-VIO; inter-agent loop closures and robust
@@ -138,8 +116,139 @@
         </div>
       </a>
 
+      <a class="card card--feature" href="projects/doppelgan.html">
+        <div class="card-body">
+          <span class="card-index">02 / FPGA · RF · PRE-HARDWARE</span>
+          <h3>Doppelgan: FMCW radar on an ECP5 FPGA</h3>
+          <p>
+            A 2.4&nbsp;GHz FMCW radar for detecting people and drones, with
+            through-wall detection as the stretch goal. The range FFT, Doppler
+            FFT, MTI and CFAR chain runs in SystemVerilog on a Lattice ECP5-85F,
+            closes timing at 62.37&nbsp;MHz, and matches a Python reference
+            model bit for bit in simulation. The RF board is designed but not
+            yet built.
+          </p>
+          <div class="card-tags">
+            <span class="tag tag--status">RTL VERIFIED</span>
+            <span class="tag">SystemVerilog</span>
+            <span class="tag">ECP5</span>
+            <span class="tag">yosys / nextpnr</span>
+            <span class="tag">cocotb</span>
+            <span class="tag">openEMS</span>
+          </div>
+        </div>
+        <div class="card-motif" aria-hidden="true">
+          <!-- chirp sawtooth, then a spectrum with one detection over a CFAR threshold -->
+          <svg viewBox="0 0 300 160" fill="none">
+            <line x1="10" y1="140" x2="290" y2="140" stroke="var(--line-strong)" stroke-width="1"/>
+            <path d="M15 70 L65 20 L65 70 L115 20 L115 70 L165 20" stroke="var(--amber)" stroke-width="1.4"/>
+            <path d="M25 70 L75 20 M75 70 L125 20 M125 70 L175 20" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="4 3"/>
+            <path d="M15 136 L45 134 L75 135 L105 131 L130 127 L145 90 L160 126 L190 133 L220 134 L250 132 L285 135" stroke="var(--ink-soft)" stroke-width="1.2"/>
+            <line x1="15" y1="112" x2="285" y2="112" stroke="var(--amber)" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="145" cy="90" r="4" fill="var(--amber)"/>
+          </svg>
+        </div>
+      </a>
+
+      <a class="card card--feature" href="projects/pursuit-evasion.html">
+        <div class="card-body">
+          <span class="card-index">03 / AUTONOMY · SIMULATION</span>
+          <h3>BT defender/attacker sim</h3>
+          <p>
+            A 2v2 pursuit-evasion testbed in MuJoCo, with air-defence games
+            where interceptors defend an asset against faster missiles. It
+            measures where a behaviour tree should hand control to a learned
+            policy: gating the one state with no intercept solution raised the
+            defender win rate from 0.54 to 0.72. Python and C++ runtimes are
+            held to numerical parity in CI.
+          </p>
+          <div class="card-tags">
+            <span class="tag tag--status">SIMULATION</span>
+            <span class="tag">MuJoCo</span>
+            <span class="tag">BehaviorTree.CPP</span>
+            <span class="tag">PPO / DAgger</span>
+            <span class="tag">ONNX Runtime</span>
+            <span class="tag">C++</span>
+          </div>
+        </div>
+        <div class="card-motif" aria-hidden="true">
+          <!-- two pursuer curves converging on an evader, capture circle -->
+          <svg viewBox="0 0 300 160" fill="none">
+            <path d="M20 30 C 90 30, 140 90, 210 80 S 270 60, 285 64" stroke="var(--ink-soft)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <path d="M20 135 C 90 135, 140 70, 200 78 S 260 110, 285 104" stroke="var(--ink-soft)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <path d="M10 90 C 80 100, 150 90, 210 80" stroke="var(--amber)" stroke-width="1.4"/>
+            <circle cx="210" cy="80" r="14" stroke="var(--amber)" stroke-width="1.2"/>
+            <circle cx="210" cy="80" r="3.5" fill="var(--amber)"/>
+            <circle cx="285" cy="64" r="3" fill="var(--ink-soft)"/>
+            <circle cx="285" cy="104" r="3" fill="var(--ink-soft)"/>
+          </svg>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="section-head">
+      <h2 id="more-h">More projects</h2>
+      <svg class="rule" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" fill="none">
+        <line x1="0" y1="7" x2="200" y2="7" stroke="var(--line-strong)" stroke-width="1"/>
+        <circle cx="60" cy="7" r="2.5" fill="var(--amber)"/>
+        <circle cx="120" cy="7" r="2.5" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
+        <rect x="166" y="3" width="8" height="8" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
+      </svg>
+      <span class="count">12 entries</span>
+    </div>
+
+    <div class="card-grid">
+
+      <a class="card" href="projects/submersivity.html">
+        <span class="card-index">04 / PUBLISHED · IEEE ICMA</span>
+        <h3>Submersivity: submarine to AI to AR</h3>
+        <p>
+          An ESP32-S3 submersible surveys a harbour basin; fine-tuned YOLOv8s
+          flags garbage (mAP50 0.883), COLMAP and ArUco place each detection in
+          a mapped model, and AR goggles guide a diver to it.
+        </p>
+        <div class="card-tags">
+          <span class="tag tag--status">PUBLISHED</span>
+          <span class="tag">ESP32</span>
+          <span class="tag">YOLOv8</span>
+          <span class="tag">COLMAP</span>
+        </div>
+      </a>
+
+      <a class="card" href="projects/seven-inch-quad.html">
+        <span class="card-index">05 / UAV · HARDWARE</span>
+        <h3>7-inch autonomous quad</h3>
+        <p>
+          A 7-inch 6S quad running ArduPilot with a Raspberry Pi 5 and an
+          OAK-D: the flight platform for Rinnegan.
+        </p>
+        <div class="card-tags">
+          <span class="tag tag--status">BUILD IN PROGRESS</span>
+          <span class="tag">ArduPilot</span>
+          <span class="tag">Pi 5</span>
+          <span class="tag">OAK-D</span>
+        </div>
+      </a>
+
+      <a class="card" href="projects/carpark.html">
+        <span class="card-index">06 / CONTROL · VISION</span>
+        <h3>CarPark: nonlinear control of an RC car</h3>
+        <p>
+          Nonlinear control of an RC car, with the car's pose measured by an
+          overhead camera.
+        </p>
+        <div class="card-tags">
+          <span class="tag tag--status">IN PROGRESS</span>
+          <span class="tag">Nonlinear control</span>
+          <span class="tag">Vision</span>
+        </div>
+      </a>
+
       <a class="card" href="projects/drone-gate-navigation.html">
-        <span class="card-index">03 / AER1217</span>
+        <span class="card-index">07 / AER1217</span>
         <h3>Autonomous drone gate navigation</h3>
         <p>
           Informed RRT* global planning with degree-5 clamped B-spline smoothing,
@@ -154,7 +263,7 @@
       </a>
 
       <a class="card" href="projects/quadrotor-control.html">
-        <span class="card-index">04 / COURSEWORK</span>
+        <span class="card-index">08 / COURSEWORK</span>
         <h3>Quadrotor control &amp; visual odometry</h3>
         <p>
           PD, LQR, and MPC position controllers compared on a 4&nbsp;m/s
@@ -169,39 +278,8 @@
         </div>
       </a>
 
-      <a class="card" href="projects/kickbox-coach.html">
-        <span class="card-index">05 / HARDWARE</span>
-        <h3>Kickbox coach: strike-measurement pod</h3>
-        <p>
-          Wrist/ankle-worn BLE IMU pod capturing ±200&nbsp;g impact transients off a
-          heavy bag. Custom nRF52832 board (design frozen, awaiting fab) with a
-          force, count, and heatmap dashboard.
-        </p>
-        <div class="card-tags">
-          <span class="tag tag--status">PCB DESIGNED</span>
-          <span class="tag">nRF52832</span>
-          <span class="tag">ADXL375</span>
-          <span class="tag">BLE</span>
-        </div>
-      </a>
-
-      <a class="card" href="projects/voron-24.html">
-        <span class="card-index">06 / FABRICATION</span>
-        <h3>Voron 2.4: self-built CoreXY printer</h3>
-        <p>
-          A CoreXY printer built from parts, running Klipper with sensorless
-          homing. It prints the mechanical parts for the other hardware
-          projects on this site.
-        </p>
-        <div class="card-tags">
-          <span class="tag tag--status">OPERATIONAL</span>
-          <span class="tag">CoreXY</span>
-          <span class="tag">Klipper</span>
-        </div>
-      </a>
-
       <a class="card" href="projects/fixed-wing-uav.html">
-        <span class="card-index">07 / COURSEWORK · AER1216</span>
+        <span class="card-index">09 / COURSEWORK · AER1216</span>
         <h3>Fixed-wing UAV modelling &amp; control</h3>
         <p>
           An Arctic patroller designed to a $400 propulsion budget: power-system
@@ -217,7 +295,7 @@
       </a>
 
       <a class="card" href="projects/multirotor-uav.html">
-        <span class="card-index">08 / COURSEWORK · AER1216</span>
+        <span class="card-index">10 / COURSEWORK · AER1216</span>
         <h3>Multirotor UAV modelling &amp; control</h3>
         <p>
           The quadrotor courier from the same Arctic proposal: Newton-Euler
@@ -233,25 +311,8 @@
         </div>
       </a>
 
-      <a class="card" href="projects/openscribe.html">
-        <span class="card-index">09 / HARDWARE + SELF-HOSTED</span>
-        <h3>OpenScribe: open-source voice recorder</h3>
-        <p>
-          A card-sized ESP32-S3 recorder of my own design that syncs to a
-          self-hosted pipeline for transcription, diarization, and search.
-          It has no subscription and works with any speech-to-text model. Rev A
-          boards are in bring-up.
-        </p>
-        <div class="card-tags">
-          <span class="tag tag--status">REV A BRING-UP</span>
-          <span class="tag">ESP32-S3</span>
-          <span class="tag">Opus</span>
-          <span class="tag">Whisper</span>
-        </div>
-      </a>
-
       <a class="card" href="projects/rook-flight-controller.html">
-        <span class="card-index">10 / HARDWARE · FLIGHT CONTROLLER</span>
+        <span class="card-index">11 / HARDWARE · FLIGHT CONTROLLER</span>
         <h3>Rook: STM32H743 flight controller</h3>
         <p>
           A 4-layer flight controller for a 7-inch 6S quad, pin-compatible with
@@ -267,8 +328,41 @@
         </div>
       </a>
 
+      <a class="card" href="projects/kickbox-coach.html">
+        <span class="card-index">12 / HARDWARE</span>
+        <h3>Kickbox coach: strike-measurement pod</h3>
+        <p>
+          Wrist/ankle-worn BLE IMU pod capturing ±200&nbsp;g impact transients off a
+          heavy bag. Custom nRF52832 board (design frozen, awaiting fab) with a
+          force, count, and heatmap dashboard.
+        </p>
+        <div class="card-tags">
+          <span class="tag tag--status">PCB DESIGNED</span>
+          <span class="tag">nRF52832</span>
+          <span class="tag">ADXL375</span>
+          <span class="tag">BLE</span>
+        </div>
+      </a>
+
+      <a class="card" href="projects/openscribe.html">
+        <span class="card-index">13 / HARDWARE + SELF-HOSTED</span>
+        <h3>OpenScribe: open-source voice recorder</h3>
+        <p>
+          A card-sized ESP32-S3 recorder of my own design that syncs to a
+          self-hosted pipeline for transcription, diarization, and search.
+          It has no subscription and works with any speech-to-text model. Rev A
+          boards are in bring-up.
+        </p>
+        <div class="card-tags">
+          <span class="tag tag--status">REV A BRING-UP</span>
+          <span class="tag">ESP32-S3</span>
+          <span class="tag">Opus</span>
+          <span class="tag">Whisper</span>
+        </div>
+      </a>
+
       <a class="card" href="projects/air-quality-node.html">
-        <span class="card-index">11 / HARDWARE · CFD</span>
+        <span class="card-index">14 / HARDWARE · CFD</span>
         <h3>AQI node: indoor air-quality monitor</h3>
         <p>
           Photoacoustic CO₂, particulate, VOC and NOx sensing in a desk
@@ -284,117 +378,30 @@
         </div>
       </a>
 
-      <a class="card" href="projects/pursuit-evasion.html">
-        <span class="card-index">12 / AUTONOMY · SIMULATION</span>
-        <h3>Pursuit-evasion: behaviour trees and learned policies</h3>
+      <a class="card" href="projects/voron-24.html">
+        <span class="card-index">15 / FABRICATION</span>
+        <h3>Voron 2.4: self-built CoreXY printer</h3>
         <p>
-          A 2v2 MuJoCo testbed measuring where a behaviour tree should hand
-          control to a learned policy. Gating the one state with no intercept
-          solution raised the air-defence win rate from 0.54 to 0.72. Python
-          and C++ runtimes are held to numerical parity in CI.
+          A CoreXY printer built from parts, running Klipper with sensorless
+          homing. It prints the mechanical parts for the other hardware
+          projects on this site.
         </p>
         <div class="card-tags">
-          <span class="tag tag--status">SIMULATION</span>
-          <span class="tag">MuJoCo</span>
-          <span class="tag">PPO / DAgger</span>
-          <span class="tag">BehaviorTree.CPP</span>
-          <span class="tag">C++</span>
+          <span class="tag tag--status">OPERATIONAL</span>
+          <span class="tag">CoreXY</span>
+          <span class="tag">Klipper</span>
         </div>
       </a>
 
     </div>
   </section>
 
-  <section class="section" id="next-up">
-    <div class="section-head">
-      <h2>Next up</h2>
-      <svg class="rule" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" fill="none">
-        <line x1="0" y1="7" x2="200" y2="7" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="4 3"/>
-        <circle cx="70" cy="7" r="2.5" fill="var(--amber)"/>
-        <ellipse cx="150" cy="7" rx="8" ry="3.5" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
-      </svg>
-      <span class="count">02 declared</span>
-    </div>
-
-    <div class="card-grid">
-      <div class="card card--todo">
-        <span class="card-index">13 / HARDWARE</span>
-        <h3>7-inch 6S quad build</h3>
-        <p>
-          A test vehicle for Rinnegan (Jetson + OAK-D) and, later,
-          <a href="projects/rook-flight-controller.html">Rook</a>, the custom
-          flight controller. A second phase adds an AM32 4-in-1 ESC of my own
-          design.
-        </p>
-        <span class="todo-note">TODO: build log + bench photos + first flight logs</span>
-      </div>
-      <div class="card card--todo">
-        <span class="card-index">14 / FPGA · RF</span>
-        <h3>2.4&nbsp;GHz FMCW radar on an ECP5 FPGA</h3>
-        <p>
-          The full range FFT, MTI and CFAR chain in SystemVerilog, built with
-          the open-source yosys / nextpnr flow. It closes timing at 62.37&nbsp;MHz
-          on a Lattice ECP5-85F and matches a Python reference model bit for
-          bit in simulation. The RF front-end board is routed but not yet
-          assembled or tested.
-        </p>
-        <p><a href="projects/fmcw-radar.html">Design notes and simulation results →</a></p>
-        <span class="todo-note">TODO: RF board bring-up + first measured range-Doppler data</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="coursework">
-    <div class="section-head">
-      <h2>Coursework · upcoming</h2>
-      <svg class="rule" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" fill="none">
-        <line x1="0" y1="7" x2="200" y2="7" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="4 3"/>
-        <circle cx="100" cy="7" r="2.5" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
-      </svg>
-      <span class="count">05 slots reserved</span>
-    </div>
-
-    <div class="card-grid">
-      <div class="card card--todo">
-        <span class="card-index">AER1513 · UTIAS (BARFOOT)</span>
-        <h3>State Estimation project</h3>
-        <p>Fall 2026</p>
-        <span class="todo-note">TODO: assets + writeup</span>
-      </div>
-      <div class="card card--todo">
-        <span class="card-index">ECE1647</span>
-        <h3>Nonlinear Control project</h3>
-        <p>Fall 2026</p>
-        <span class="todo-note">TODO: assets + writeup</span>
-      </div>
-      <div class="card card--todo">
-        <span class="card-index">ECE1756</span>
-        <h3>FPGA / Reconfigurable Computing project</h3>
-        <p>Fall 2026</p>
-        <span class="todo-note">TODO: assets + writeup</span>
-      </div>
-      <a class="card card--todo" href="projects/fmcw-radar.html">
-        <span class="card-index">ECE1521</span>
-        <h3>Detection &amp; Estimation project</h3>
-        <p>Fall 2026. The course project is the <strong>2.4&nbsp;GHz FMCW radar on an ECP5 FPGA</strong> (Next up, 14), applying the course methods to measured radar data.</p>
-        <span class="todo-note">In progress: design notes and simulation results →</span>
-      </a>
-      <div class="card card--todo">
-        <span class="card-index">AER1516 · UTIAS (KELLY)</span>
-        <h3>Motion Planning project</h3>
-        <p>Winter 2027</p>
-        <span class="todo-note">TODO: assets + writeup</span>
-      </div>
-    </div>
-  </section>
-
+  <!-- build:footer -->
   <footer class="site-footer" id="contact">
-    <span>© 2026 Chris McGale · built by hand, no framework</span>
-    <span class="links">
-      <a href="https://github.com/chrismcgale">github</a>
-      <a href="mailto:chrismcgale@gmail.com">email</a>
-    </span>
+    <span>© 2026 Chris McGale</span>
+    <span class="links"><a href="https://github.com/chrismcgale" rel="me noopener">github</a> <span class="todo-inline" title="TODO: add linkedin URL">linkedin (TODO)</span> <a href="https://www.youtube.com/@tightlyCoupled" rel="me noopener">youtube</a> <span class="todo-inline" title="TODO: add assets/docs/chris-mcgale-cv.pdf">cv (TODO)</span> <a href="mailto:chrismcgale@gmail.com">email</a></span>
   </footer>
+  <!-- /build:footer -->
 
 </div>
 </body>
