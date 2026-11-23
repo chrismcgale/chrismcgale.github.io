@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring demo · mcgale.dev</title>
+  <meta name="description" content="Interactive, browser-simulated monitoring deployment: four sensor nodes with alert bands, injectable faults and WiFi outages, showing on-device buffering and alert behaviour.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../main.js"></script>
+  <style>
+    .demo-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem;
+      font-family: var(--mono); font-size: 0.8rem; color: var(--ink-soft);
+      border: 1px solid var(--line-strong); border-radius: 4px;
+      background: var(--paper-raised); padding: 0.6rem 0.9rem; margin: 0 0 1.1rem;
+    }
+    .demo-bar .clock { color: var(--ink); font-weight: 700; }
+    .demo-bar .group { display: flex; align-items: center; gap: 0.35rem; }
+    .demo-bar .spacer { flex: 1; }
+    .btn {
+      font-family: var(--mono); font-size: 0.75rem; cursor: pointer;
+      background: none; color: var(--ink-soft);
+      border: 1px solid var(--line-strong); border-radius: 3px;
+      padding: 0.2rem 0.55rem;
+    }
+    .btn:hover { color: var(--amber-deep); border-color: var(--amber); }
+    .btn[aria-pressed="true"] { color: var(--amber-deep); border-color: var(--amber); background: var(--amber-wash); font-weight: 700; }
+    .btn:disabled { opacity: 0.45; cursor: default; color: var(--ink-faint); border-color: var(--line); background: none; }
+
+    .node-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); gap: 1.1rem; }
+    .node {
+      background: var(--paper-raised); border: 1px solid var(--line-strong); border-radius: 4px;
+      padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.55rem; min-width: 0;
+    }
+    .node.is-firing { border-color: var(--amber); box-shadow: 3px 3px 0 var(--amber-wash), 3px 3px 0 1px var(--amber); }
+    .node-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; }
+    .node-top h3 { margin: 0; font-size: 0.98rem; }
+    .node-id { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-faint); letter-spacing: 0.05em; }
+    .node-read { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+    .node-val { font-family: var(--mono); font-weight: 800; font-size: 1.7rem; line-height: 1; }
+    .node-val small { font-size: 0.85rem; font-weight: 400; color: var(--ink-soft); margin-left: 0.15rem; }
+    .chip {
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      border: 1px solid var(--line-strong); border-radius: 2px; padding: 0.05rem 0.4rem; color: var(--ink-soft);
+    }
+    .chip--ok { color: var(--ink-soft); }
+    .chip--pending { color: var(--amber-deep); border-color: var(--amber); border-style: dashed; }
+    .chip--firing { color: var(--paper); background: var(--amber-deep); border-color: var(--amber-deep); }
+    .chip--nodata { color: var(--ink); border-color: var(--ink); border-style: dashed; }
+    .node canvas { width: 100%; height: 150px; display: block; }
+    .node-meta { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
+    .node-meta b { color: var(--ink-soft); font-weight: 700; }
+    .node-band { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .node-band input {
+      width: 4.6rem; font-family: var(--mono); font-size: 0.75rem; color: var(--ink);
+      background: var(--paper); border: 1px solid var(--line-strong); border-radius: 3px; padding: 0.1rem 0.3rem;
+    }
+    .node-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; padding-top: 0.45rem; border-top: 1px solid var(--line); }
+
+    .log {
+      font-family: var(--mono); font-size: 0.74rem; list-style: none; margin: 0; padding: 0;
+      border: 1px solid var(--line-strong); border-radius: 4px; background: var(--paper-raised);
+      max-height: 17rem; overflow-y: auto;
+    }
+    .log li { padding: 0.35rem 0.8rem; border-top: 1px solid var(--line); color: var(--ink-soft); display: flex; gap: 0.8rem; }
+    .log li:first-child { border-top: none; }
+    .log time { color: var(--ink-faint); white-space: nowrap; }
+    .log .lvl { white-space: nowrap; min-width: 6.2rem; }
+    .log .lvl--alert { color: var(--amber-deep); font-weight: 700; }
+    .log .lvl--ok { color: var(--ink); font-weight: 700; }
+    .log .lvl--net { color: var(--ink-soft); }
+    .log li.empty { color: var(--ink-faint); }
+
+    .flow { list-style: none; padding: 0; margin: 1.2rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; }
+    .flow li {
+      font-family: var(--mono); font-size: 0.75rem; border: 1px solid var(--line-strong); border-radius: 3px;
+      background: var(--paper-raised); padding: 0.45rem 0.65rem; flex: 1 1 8.5rem; position: relative;
+    }
+    .flow li b { display: block; color: var(--ink); font-size: 0.78rem; }
+    .flow li span { color: var(--ink-faint); }
+    @media (max-width: 560px) { .log .lvl { min-width: 0; } .log li { flex-wrap: wrap; gap: 0.1rem 0.6rem; } }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
+    <nav class="site-nav">
+      <a href="../index.html#projects">projects</a>
+      <a href="index.html">services</a>
+      <a href="index.html#contact">contact</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="../index.html">index</a> / <a href="index.html">services</a> / demo</p>
+
+  <div class="project-head">
+    <span class="card-index">DEMO · SIMULATED DATA · RUNS IN YOUR BROWSER</span>
+    <h1>Monitoring demo</h1>
+    <p class="subtitle">
+      A simulated four-node deployment for a small food or beverage producer:
+      a walk-in cooler, a fermentation tank, a freezer and an office CO₂
+      monitor. Use the buttons under each node to inject a fault or cut its
+      WiFi, and watch how the alert state and the stored data respond.
+    </p>
+    <div class="pub-note">
+      All values on this page are generated by a model running in your
+      browser. No device or server is involved. Section 2 below describes
+      what is modelled and how a real installation differs.
+    </div>
+  </div>
+
+  <div class="demo-bar" role="group" aria-label="Simulation controls">
+    <span class="group">sim time <span class="clock" id="clock">--:--:--</span></span>
+    <span class="group" id="speed">
+      speed
+      <button class="btn" type="button" data-speed="1" aria-pressed="false">1×</button>
+      <button class="btn" type="button" data-speed="10" aria-pressed="true">10×</button>
+      <button class="btn" type="button" data-speed="60" aria-pressed="false">60×</button>
+    </span>
+    <span class="spacer"></span>
+    <button class="btn" type="button" id="pause" aria-pressed="false">pause</button>
+    <button class="btn" type="button" id="reset">reset</button>
+  </div>
+
+  <div class="node-grid" id="nodes"></div>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Notifications</h2>
+      <svg class="rule" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" fill="none">
+        <line x1="0" y1="7" x2="200" y2="7" stroke="var(--line-strong)" stroke-width="1"/>
+        <circle cx="60" cy="7" r="2.5" fill="var(--amber)"/>
+      </svg>
+      <span class="count" id="log-count">0 events</span>
+    </div>
+    <ul class="log" id="log" aria-live="polite">
+      <li class="empty">No events yet. Inject a fault on one of the nodes above.</li>
+    </ul>
+  </section>
+
+  <article class="article prose">
+
+    <h2><span class="sec-no">1.</span>Data path</h2>
+    <ol class="flow">
+      <li><b>Sensor</b><span>DS18B20 probe or SCD41 CO₂</span></li>
+      <li><b>Node</b><span>ESP32-S3 · sample every 10 s · local buffer</span></li>
+      <li><b>Network</b><span>WiFi to the site router</span></li>
+      <li><b>Database</b><span>time-series store, device timestamps</span></li>
+      <li><b>Alert rules</b><span>band · hold time · no-data check</span></li>
+      <li><b>Notification</b><span>SMS · email · Telegram</span></li>
+    </ol>
+    <p>
+      Each node timestamps its own samples. If the network drops, samples are
+      queued on the node and uploaded in order when the connection returns,
+      so they are stored at the time they were measured rather than the time
+      they arrived. On the charts above, a hatched region marks a period
+      when the server received nothing from a node; once the buffer is
+      uploaded, the region is filled in and labelled as backfilled.
+    </p>
+
+    <h2><span class="sec-no">2.</span>What the simulation models</h2>
+    <ul>
+      <li>
+        <strong>Refrigerated spaces</strong> use a first-order thermal model
+        with on/off thermostat control and hysteresis, which produces the
+        sawtooth seen on the cooler and freezer traces. Temperatures are
+        quantized to 0.0625&nbsp;°C, the 12-bit resolution of a DS18B20.
+      </li>
+      <li>
+        <strong>The fermentation tank</strong> adds heat from active
+        fermentation, removed by a glycol jacket under the same kind of
+        control.
+      </li>
+      <li>
+        <strong>Office CO₂</strong> is a single-zone mass balance: occupants
+        add CO₂ and ventilation pulls the concentration back toward 420&nbsp;ppm
+        outdoor air.
+      </li>
+      <li>
+        <strong>Alert rules.</strong> A reading outside the band for
+        2&nbsp;minutes raises an alert. It resolves after 2&nbsp;minutes back
+        inside the band. A node that sends nothing for 3&nbsp;minutes raises
+        a no-data alert. The hold times stop a single noisy sample, or a door
+        opened briefly, from sending a notification.
+      </li>
+      <li>
+        <strong>Buffering.</strong> Each node holds up to 2&nbsp;hours of
+        samples (720) while offline. If an excursion happens during an
+        outage, the alert is raised when the buffered data arrives, and the
+        notification states when the excursion began.
+      </li>
+    </ul>
+
+    <h2><span class="sec-no">3.</span>Differences in a real installation</h2>
+    <p>
+      In a deployment the alert rules run on the server (Grafana or
+      equivalent), not in the page, and notifications go to phones by SMS or
+      Telegram. Bands, hold times and who is notified are set per site with
+      the client. The buffer in my current firmware is held in RAM, so it
+      covers network outages but not a power loss at the node; where that
+      matters, buffering to flash and a backup supply are options. Thermal
+      time constants here are shortened so that a fault plays out in a few
+      minutes at 10× speed; real cold rooms and tanks change more slowly.
+    </p>
+    <p>
+      For a device like this built to your requirements, see
+      <a href="index.html">services</a>.
+    </p>
+  </article>
+
+  <footer class="site-footer">
+    <span>© 2026 Chris McGale</span>
+    <span class="links">
+      <a href="https://github.com/chrismcgale">github</a>
+      <a href="mailto:chrismcgale@gmail.com">email</a>
+    </span>
+  </footer>
+
+</div>
+<script src="demo.js"></script>
+</body>
+</html>

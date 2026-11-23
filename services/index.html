@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services: electronics and firmware development · mcgale.dev</title>
+  <meta name="description" content="Custom electronics development by Chris McGale: circuit boards, embedded firmware, enclosures, and data pipelines for sensor and monitoring devices, from first prototype to small production runs.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../main.js"></script>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
+    <nav class="site-nav">
+      <a href="../index.html#projects">projects</a>
+      <a href="index.html">services</a>
+      <a href="#contact">contact</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="../index.html">index</a> / services</p>
+
+  <div class="project-head">
+    <span class="card-index">SERVICES · ELECTRONICS · FIRMWARE · ENCLOSURES</span>
+    <h1>Electronics development</h1>
+    <p class="subtitle">
+      I design and build custom electronic devices for small companies,
+      research groups and individual clients. A typical project covers the
+      circuit board, the firmware, the enclosure and the software that
+      collects and displays the device's data. Every design is delivered in
+      open formats with its source files, so the client owns it outright.
+    </p>
+
+    <div class="motif" aria-hidden="true">
+      <!-- signal chain: sensor → board → link → database → phone -->
+      <svg viewBox="0 0 960 100" preserveAspectRatio="none" fill="none">
+        <line x1="0" y1="80" x2="960" y2="80" stroke="var(--line-strong)" stroke-width="1"/>
+        <circle cx="70" cy="50" r="10" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="1.4"/>
+        <path d="M80 50 L 250 50" stroke="var(--ink-soft)" stroke-width="1.1"/>
+        <rect x="250" y="28" width="120" height="44" rx="3" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="1.4"/>
+        <rect x="290" y="38" width="40" height="24" fill="none" stroke="var(--amber)" stroke-width="1.3"/>
+        <path d="M370 50 C 430 50, 450 26, 520 26 S 610 50, 660 50" stroke="var(--amber)" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <ellipse cx="710" cy="34" rx="40" ry="8" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="1.3"/>
+        <path d="M670 34 L 670 66 M750 34 L 750 66" stroke="var(--ink)" stroke-width="1.3"/>
+        <path d="M670 66 C 690 74, 730 74, 750 66" stroke="var(--ink)" stroke-width="1.3"/>
+        <path d="M750 50 L 860 50" stroke="var(--ink-soft)" stroke-width="1.1"/>
+        <rect x="860" y="22" width="34" height="56" rx="5" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="1.4"/>
+        <path d="M867 56 L 874 46 L 880 52 L 887 38" stroke="var(--amber)" stroke-width="1.3"/>
+      </svg>
+    </div>
+
+    <dl class="meta-block">
+      <div><dt>Scope</dt><dd>Schematic + PCB · firmware · enclosure · data pipeline + dashboards</dd></div>
+      <div><dt>Typical devices</dt><dd>Sensor nodes · environmental and cold-chain monitors · data loggers · BLE wearables · test fixtures</dd></div>
+      <div><dt>Hardware</dt><dd>ESP32-S3 · nRF52 · STM32H7 · 2- and 4-layer boards · JLCPCB assembly</dd></div>
+      <div><dt>Deliverables</dt><dd>KiCad + OpenSCAD + firmware source in git · fab package · BOM · test reports</dd></div>
+      <div><dt>Based in</dt><dd>Toronto, Canada · remote or on site in the GTA</dd></div>
+      <div><dt>Live demo</dt><dd><a href="demo.html">Simulated monitoring deployment →</a></dd></div>
+    </dl>
+  </div>
+
+  <article class="article prose">
+
+    <h2><span class="sec-no">1.</span>Work I take on</h2>
+
+    <h3>Sensor and monitoring devices</h3>
+    <p>
+      Devices that measure something, keep the data when the network is
+      unavailable, and raise an alert when a value leaves its allowed range.
+      Examples are temperature monitoring for cold rooms and process tanks,
+      indoor air quality (CO₂, particulate matter, VOC), and general-purpose
+      data loggers. My <a href="../projects/air-quality-node.html">AQI node</a>
+      is a worked example: a custom ESP32-S3 board with photoacoustic CO₂ and
+      particulate sensing, in an enclosure whose airflow was checked in
+      OpenFOAM before it was printed.
+    </p>
+
+    <h3>Custom circuit boards</h3>
+    <p>
+      Schematic capture, layout, assembly through JLCPCB, and bring-up on the
+      bench. Recent boards include an STM32H743 flight controller
+      (<a href="../projects/rook-flight-controller.html">Rook</a>, 4-layer), an
+      nRF52832 BLE impact sensor
+      (<a href="../projects/kickbox-coach.html">kickbox pod</a>), and an ESP32-S3
+      voice recorder (<a href="../projects/openscribe.html">OpenScribe</a>).
+      I can also review an existing design before it goes to fabrication.
+    </p>
+
+    <h3>Firmware</h3>
+    <p>
+      C and C++ on ESP32 (Arduino and ESP-IDF), nRF52 and STM32: sensor
+      drivers, WiFi and BLE connectivity, local buffering so data survives
+      network outages, and low-power operation. For clients who prefer to
+      keep data in-house, devices can report to Home Assistant or a
+      self-hosted database in addition to, or instead of, a cloud service.
+    </p>
+
+    <h3>Enclosures</h3>
+    <p>
+      Parametric enclosures in OpenSCAD, printed and fit-tested on my own
+      Voron 2.4 (PLA, PETG, ASA). Board dimensions and connector positions are
+      shared between the PCB and enclosure source, so the two stay in step
+      across revisions.
+    </p>
+
+    <h3>Data pipeline and dashboards</h3>
+    <p>
+      Ingestion into a time-series database (InfluxDB), dashboards in Grafana,
+      and alert rules that notify by SMS, email or Telegram. The
+      <a href="demo.html">demo page</a> runs a simulated four-node deployment
+      in the browser to show the alerting and outage behaviour.
+    </p>
+
+    <h2><span class="sec-no">2.</span>Project phases</h2>
+    <p>
+      Projects are split into phases, each with a fixed scope and its own
+      quote. A client can stop after any phase and keep everything produced
+      so far.
+    </p>
+
+    <table class="spec">
+      <thead>
+        <tr><th>Phase</th><th>Work</th><th>Deliverable</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0 · Scoping</td>
+          <td>One or two calls to define what must be measured or controlled, the environment, power, connectivity and target unit cost.</td>
+          <td>Written specification and a fixed quote for phase 1</td>
+        </tr>
+        <tr>
+          <td>1 · Proof of concept</td>
+          <td>Off-the-shelf development boards and sensors wired up to confirm the measurement and the data path before any custom hardware is made.</td>
+          <td>Working bench prototype and live data</td>
+        </tr>
+        <tr>
+          <td>2 · Rev A hardware</td>
+          <td>Custom schematic and PCB, enclosure design, assembled boards, bring-up and firmware port.</td>
+          <td>Assembled units, fab package, test report</td>
+        </tr>
+        <tr>
+          <td>3 · Pilot</td>
+          <td>Corrections from Rev A, a small batch installed in the field, dashboards and alert rules configured.</td>
+          <td>Installed units and a deployed dashboard</td>
+        </tr>
+        <tr>
+          <td>4 · Handover or support</td>
+          <td>Documentation and transfer of all source files, or ongoing monitoring and maintenance at a monthly rate.</td>
+          <td>Complete design archive or a support agreement</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2><span class="sec-no">3.</span>Engineering practice</h2>
+    <ul>
+      <li>
+        <strong>Schematics generated from code.</strong> The netlist is
+        written in Python (SKiDL) and kept under version control, so changes
+        between revisions are reviewable line by line.
+      </li>
+      <li>
+        <strong>Automated checks before fabrication.</strong> The fab script
+        only produces gerbers, BOM and pick-and-place files after electrical
+        and design rule checks pass, together with SPICE simulations run on
+        parasitics extracted from the routed board.
+      </li>
+      <li>
+        <strong>Tested mechanical CAD.</strong> Enclosure parts are checked
+        for interference and minimum clearance against manufacturer STEP
+        models, and for printability, before anything is printed.
+      </li>
+      <li>
+        <strong>Open formats.</strong> KiCad, OpenSCAD and plain C/C++, with no
+        proprietary licences required to modify the design later.
+      </li>
+      <li>
+        <strong>Written status.</strong> Each phase ends with a short report
+        stating what was tested, how, and the measured results, including
+        anything that did not work.
+      </li>
+    </ul>
+
+    <h2><span class="sec-no">4.</span>Related work</h2>
+  </article>
+
+  <div class="card-grid">
+    <a class="card" href="demo.html">
+      <span class="card-index">DEMO · SIMULATED</span>
+      <h3>Monitoring deployment</h3>
+      <p>
+        Four simulated nodes with alert bands, injected faults and a WiFi
+        outage, showing local buffering and alert behaviour in the browser.
+      </p>
+      <div class="card-tags">
+        <span class="tag tag--status">INTERACTIVE</span>
+        <span class="tag">Alerting</span>
+        <span class="tag">Ring buffer</span>
+      </div>
+    </a>
+    <a class="card" href="../projects/air-quality-node.html">
+      <span class="card-index">11 / HARDWARE · CFD</span>
+      <h3>AQI node</h3>
+      <p>
+        ESP32-S3 air-quality monitor with photoacoustic CO₂, particulate, VOC
+        and NOx sensing; enclosure airflow checked in OpenFOAM.
+      </p>
+      <div class="card-tags">
+        <span class="tag tag--status">FAB-READY</span>
+        <span class="tag">SEN55 + SCD41</span>
+        <span class="tag">KiCad</span>
+      </div>
+    </a>
+    <a class="card" href="../projects/openscribe.html">
+      <span class="card-index">09 / HARDWARE + SELF-HOSTED</span>
+      <h3>OpenScribe</h3>
+      <p>
+        Card-sized ESP32-S3 voice recorder that syncs to a self-hosted
+        transcription and search pipeline.
+      </p>
+      <div class="card-tags">
+        <span class="tag tag--status">REV A BRING-UP</span>
+        <span class="tag">ESP32-S3</span>
+        <span class="tag">Whisper</span>
+      </div>
+    </a>
+    <a class="card" href="../projects/kickbox-coach.html">
+      <span class="card-index">05 / HARDWARE</span>
+      <h3>Kickbox strike pod</h3>
+      <p>
+        Wearable nRF52832 BLE sensor capturing ±200&nbsp;g impact transients,
+        with a force and count dashboard.
+      </p>
+      <div class="card-tags">
+        <span class="tag tag--status">PCB DESIGNED</span>
+        <span class="tag">nRF52832</span>
+        <span class="tag">BLE</span>
+      </div>
+    </a>
+    <a class="card" href="../projects/rook-flight-controller.html">
+      <span class="card-index">10 / HARDWARE</span>
+      <h3>Rook flight controller</h3>
+      <p>
+        4-layer STM32H743 board, pin-compatible with an existing Betaflight
+        and ArduPilot target; schematic generated from code.
+      </p>
+      <div class="card-tags">
+        <span class="tag tag--status">ROUTED · PRE-FAB</span>
+        <span class="tag">STM32H743</span>
+        <span class="tag">KiCad</span>
+      </div>
+    </a>
+    <a class="card" href="../projects/submersivity.html">
+      <span class="card-index">01 / PUBLISHED · IEEE ICMA</span>
+      <h3>Submersivity</h3>
+      <p>
+        ESP32-S3 submersible with topside YOLOv8 detection and an AR guidance
+        display for a cleanup diver.
+      </p>
+      <div class="card-tags">
+        <span class="tag tag--status">PUBLISHED</span>
+        <span class="tag">ESP32</span>
+        <span class="tag">YOLOv8</span>
+      </div>
+    </a>
+  </div>
+
+  <article class="article prose" id="contact">
+    <h2><span class="sec-no">5.</span>Contact</h2>
+    <p>
+      Email <a href="mailto:chrismcgale@gmail.com?subject=Project%20enquiry">chrismcgale@gmail.com</a>
+      with a short description of the device: what it needs to measure or
+      do, where it will be installed, roughly how many units, and any
+      deadline. I reply within two business days, and the first call is
+      free of charge.
+    </p>
+    <div class="pub-note">
+      I take on one client project at a time so that each gets consistent
+      attention. If I am not available, I will say so and give an expected
+      start date.
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <span>© 2026 Chris McGale</span>
+    <span class="links">
+      <a href="https://github.com/chrismcgale">github</a>
+      <a href="mailto:chrismcgale@gmail.com">email</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>
