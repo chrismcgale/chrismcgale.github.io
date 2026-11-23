@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2.4 GHz FMCW radar on an ECP5 FPGA · mcgale.dev</title>
-  <meta name="description" content="Work in progress: a 2.4 GHz FMCW radar whose range FFT, MTI and CFAR chain runs on a Lattice ECP5-85F, built with the open-source yosys / nextpnr flow and verified bit-exact against a Python reference model. The RF front-end board is designed; no radar data has been measured yet.">
+  <meta name="description" content="A 2.4 GHz FMCW radar whose range FFT, MTI and CFAR chain runs on a Lattice ECP5-85F, built with the open-source yosys / nextpnr flow and verified bit-exact against a Python reference model. The RF board is built and has detected a person walking behind a wall at 6 to 8 m.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,10 +25,10 @@
     </nav>
   </header>
 
-  <p class="crumb"><a href="../index.html">index</a> / next up / 14</p>
+  <p class="crumb"><a href="../index.html">index</a> / 13</p>
 
   <div class="project-head">
-    <span class="card-index">14 / NEXT UP · FPGA · RF · PRE-HARDWARE</span>
+    <span class="card-index">13 / FPGA · RF · BRING-UP</span>
     <h1>2.4&nbsp;GHz FMCW radar on an ECP5 FPGA</h1>
     <p class="subtitle">
       A frequency-modulated continuous-wave radar whose real-time signal
@@ -36,11 +36,10 @@
       CFAR detection) runs in SystemVerilog on a Lattice ECP5-85F, built with
       the open-source yosys / nextpnr toolchain. It is my ECE1521 (Detection
       and Estimation) course project, focused on detecting people and drones.
-      The digital chain is complete in simulation and meets timing on the
-      FPGA; the RF front-end board is designed but not yet built, and no
-      radar data has been measured.
+      The RF front-end board is built and receiving, and the radar has
+      detected a person walking behind an apartment wall at 6 to 8&nbsp;m.
+      Calibrated measurements are in progress for the course paper.
     </p>
-
     <div class="motif" aria-hidden="true">
       <!-- sawtooth chirp, then a range-bin spectrum with one detected peak -->
       <svg viewBox="0 0 960 100" preserveAspectRatio="none" fill="none">
@@ -52,14 +51,14 @@
         <circle cx="670" cy="30" r="4" fill="var(--amber)"/>
       </svg>
     </div>
-
     <dl class="meta-block">
-      <div><dt>Status</dt><dd>RTL complete · simulation passing · timing met · RF board designed, not built · no measured data</dd></div>
+      <div><dt>Status</dt><dd>RF board built · two receive chains working · first through-wall detections · calibrated measurements in progress</dd></div>
       <div><dt>FPGA</dt><dd>Lattice ECP5-85F evaluation board · sv2v → yosys → nextpnr-ecp5</dd></div>
-      <div><dt>Timing</dt><dd>62.37&nbsp;MHz achieved vs 60&nbsp;MHz target (full chain)</dd></div>
-      <div><dt>Resources</dt><dd>13.3k LUT4 (15%) · 44 DP16KD (21%) · 61 MULT18 (39%) · 4.2k FF</dd></div>
-      <div><dt>Verification</dt><dd>cocotb + Verilator, 65/65 tests · bit-exact vs Python reference model</dd></div>
+      <div><dt>Timing</dt><dd>60&nbsp;MHz target · 62.37&nbsp;MHz at first full-chain closure, 75.0&nbsp;MHz on the current build</dd></div>
+      <div><dt>Resources</dt><dd>13.3k LUT4 (15%) · 44 DP16KD (21%) · 61 MULT18 (39%) · 4.2k FF (full chain)</dd></div>
+      <div><dt>Verification</dt><dd>cocotb + Verilator per RTL block · bit-exact vs Python reference model · 915 host-software tests</dd></div>
       <div><dt>RF</dt><dd>2.45&nbsp;GHz · ADF4158 PLL + CVCO55CC VCO · 2×2 patch arrays</dd></div>
+      <div><dt>Course</dt><dd>ECE1521, Fall 2026 · presentation 16 December, paper 23 December</dd></div>
     </dl>
   </div>
 
@@ -73,8 +72,8 @@
       memory reorders 64 chirps so that a 64-point FFT across chirps gives
       Doppler. A moving-target-indication filter (selectable order 0, 1 or 2)
       suppresses static clutter, and a CFAR detector (ordered-statistic or
-      cell-averaging) sets a local threshold per cell. Detections and raw
-      range-Doppler frames stream to the host over UART.
+      cell-averaging) sets a local threshold per cell. Detections, raw
+      range-Doppler frames and raw ADC samples stream to the host over UART.
     </p>
     <table class="spec">
       <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
@@ -89,10 +88,11 @@
     </table>
     <p>
       The legal radiating bandwidth limits range resolution to about 5&nbsp;m,
-      so the planned experiments rely on Doppler and on sub-bin range
-      accuracy rather than on resolving closely spaced targets.
+      so the experiments rely on Doppler and on sub-bin range accuracy rather
+      than on resolving closely spaced targets. An apartment fits inside the
+      first range bin, so range measurements need about 20&nbsp;m of clear
+      line of sight.
     </p>
-
     <figure class="fig">
       <img src="../assets/img/radar-rd-map-sim.png" alt="Two simulated range-Doppler maps. Left, raw: a strong stationary return at 3 m and zero velocity dominates, with a weaker moving target near 5 m at 1 m/s. Right, after MTI: the stationary return is removed and only the moving target remains" loading="lazy">
       <figcaption><span class="fig-no">FIG 1</span>Simulated output of the reference model: a target moving at 1&nbsp;m/s at 5&nbsp;m next to static wall clutter at 3&nbsp;m, 40&nbsp;dB stronger. Left: raw range-Doppler map. Right: after single-delay MTI, which removes the zero-velocity clutter. This is simulation, not measured data.</figcaption>
@@ -100,65 +100,153 @@
 
     <h2><span class="sec-no">2.</span>Verification and synthesis</h2>
     <p>
-      Every block has a cocotb testbench run under Verilator, and the full
-      regression (65 tests) passes. The complete chain is compared
-      bit-for-bit against an independent Python reference model on four
-      scenes with no mismatches; the reference model is maintained separately
-      from the RTL so that it stays an independent check. Every bug found
-      becomes a permanent regression test before it is fixed.
+      Every block has a cocotb testbench run under Verilator. The complete
+      chain is compared bit-for-bit against an independent Python reference
+      model on four scenes with no mismatches; the reference model is
+      maintained separately from the RTL so that it stays an independent
+      check. Every bug found becomes a permanent regression test before it
+      is fixed. The host software (link, recorder, live viewer and offline
+      analysis) has its own suite of 915 tests.
     </p>
     <p>
-      The full design places and routes on the ECP5-85F at 62.37&nbsp;MHz
+      The full chain first closed timing on the ECP5-85F at 62.37&nbsp;MHz
       against a 60&nbsp;MHz target, using 15% of the LUTs, 21% of the block
-      RAM and 39% of the hardware multipliers. The flow is entirely
-      open-source: sv2v, yosys, nextpnr-ecp5, Project Trellis and
-      openFPGALoader.
+      RAM and 39% of the hardware multipliers. The current build, with a
+      two-channel raw-sample stream added, reaches 75.0&nbsp;MHz. The flow is entirely open-source: sv2v, yosys,
+      nextpnr-ecp5, Project Trellis and openFPGALoader.
     </p>
 
     <h2><span class="sec-no">3.</span>RF front end</h2>
     <p>
       The front-end board generates the chirp with an ADF4158 fractional-N PLL
-      driving a CVCO55CC VCO, and carries the transmit chain and the receive
-      chain down to the baseband amplifiers feeding the ADC. It connects to
-      the FPGA board through a ribbon header. Revision B adds an RF interlock.
-      The VCO's regulator is enabled only by a heartbeat signal from the FPGA,
-      so the board cannot transmit while the FPGA is unconfigured, being
-      reprogrammed, or stopped. Revision B is routed and passes DRC with full
-      schematic parity.
+      driving a CVCO55CC VCO, and carries the transmit chain and two receive
+      chains down to the baseband amplifiers feeding the ADC. It connects to
+      the FPGA board through a ribbon header. The VCO's regulator is enabled
+      only by a heartbeat signal from the FPGA, so the board cannot transmit
+      while the FPGA is unconfigured, being reprogrammed, or stopped.
+      Revision B was fabricated in October 2026; receive chain A was brought
+      up first and chain B was fitted in November.
     </p>
-
     <figure class="fig">
       <img src="../assets/img/radar-rf-revb.png" alt="KiCad 3D render of the RF front-end board, revision B: a dark green rectangular board with a 2x20 header along the top edge and surface-mount RF and baseband components across the board" loading="lazy">
       <figcaption><span class="fig-no">FIG 2</span>RF front-end board, revision B (KiCad render), with the 2×20 header to the FPGA board along the top edge.</figcaption>
     </figure>
-
     <p>
       The transmit and receive antennas are 2×2 microstrip patch arrays,
       designed and simulated in openEMS with the radome in place. The
       simulated realised gain is 5.04&nbsp;dBi with 40.3% efficiency, and
-      the simulated transmit-to-receive isolation is −34.4&nbsp;dB. These
-      are simulation results; the panels have not been measured.
+      the simulated transmit-to-receive isolation is −34.4&nbsp;dB. The
+      panels have not been measured on a range.
     </p>
-
     <figure class="fig">
       <img src="../assets/img/radar-patch-panel.png" alt="Layout drawing of the antenna panel: two 2x2 patch arrays, one on each side, each fed by a corporate microstrip network, with dimensions in millimetres" loading="lazy">
       <figcaption><span class="fig-no">FIG 3</span>Antenna panel layout: transmit and receive 2×2 patch arrays with their microstrip feed networks, dimensions in millimetres.</figcaption>
     </figure>
+    <figure class="fig fig--todo">
+      <div class="fig-frame">
+        <span class="todo-stamp">ASSET PENDING</span>
+        <span class="todo-desc">Bench photo: RF board on the ECP5 evaluation board, with the antenna panel</span>
+      </div>
+      <figcaption><span class="fig-no">FIG 4</span>The assembled radar.</figcaption>
+    </figure>
 
-    <h2><span class="sec-no">4.</span>Status and next steps</h2>
+    <h2><span class="sec-no">4.</span>Bring-up</h2>
     <p>
-      The FPGA evaluation board and VCO are on hand. The RF board and antenna
-      panels are ready to order, and the bring-up software has so far only run
-      against a software model of the hardware. Once real beat-signal data
-      exists, the course work covers CFAR false-alarm rates checked by Monte
-      Carlo and a measured ROC curve, range and velocity estimation error
-      against the Cramér-Rao bound, a Kalman tracker, and classification of
-      empty scenes, walkers and drones from micro-Doppler. Detection through
-      a wall is a stretch goal. If the custom front end does not produce clean
-      data in time, a commercial 60&nbsp;GHz radar kit is the fallback for
-      real measurements.
+      In the first walk tests the echo was at least 51&nbsp;dB below the link
+      budget, and the received signal fell by 20 to 25&nbsp;dB within seconds
+      of enabling the transmitter. The cause was the receive mixer: it sat
+      tilted and its LO pad had very little solder. After it was removed and
+      re-seated flat, the receive chain gained at least 39&nbsp;dB and the
+      fade did not return. The figure is a lower bound because the baseband
+      now saturates.
+    </p>
+    <p>
+      Bring-up found three further effects, each measured and documented
+      in the project repository:
+    </p>
+    <ul>
+      <li><strong>Saturation.</strong> Transmit-to-receive leakage drives the
+        second baseband amplifier to its rail for the first ~2&nbsp;ms of
+        each chirp (139 of 1024 samples in the through-wall recording below).
+        It raises the noise floor in range bins 0 and 1 by 4 to 10&nbsp;dB and
+        has no measurable effect on a walker at 6 to 8&nbsp;m. With the
+        antenna port terminated in 50&nbsp;Ω the static level falls from
+        850 to 1260 codes rms to 17, so the leakage comes through the antenna
+        path rather than on-board coupling.</li>
+      <li><strong>Timing slip.</strong> Each chirp starts on the next ADC
+        sample slot after the PLL's ramp pulse, and the two clocks do not
+        divide evenly. The start saw-tooths by one sample at 6.8&nbsp;Hz,
+        which puts false lines at ±0.42&nbsp;m/s, a walking speed. A
+        first-order correction removes them from existing recordings; the
+        RTL fix restarts the slot divider on the ramp pulse.</li>
+      <li><strong>Wi-Fi.</strong> The noise floor rises by 16&nbsp;dB toward
+        2462&nbsp;MHz (Wi-Fi channel 11). The terminated-port test shows this
+        also enters through the antenna.</li>
+    </ul>
+
+    <h2><span class="sec-no">5.</span>First measurements</h2>
+    <p>
+      In the first walk with the repaired receiver, a person walked eight legs
+      away from and toward the radar, 6 to 8&nbsp;m away behind a solid
+      apartment wall, at a median 0.45&nbsp;m/s. An offline detection rule on
+      the raw samples scores each 0.68&nbsp;s window: it compares the power at
+      walking speeds (0.1 to 2&nbsp;m/s) with the floor above 2.4&nbsp;m/s and
+      declares a detection above 6&nbsp;dB. With all samples it detects the
+      walker in 87% of windows, or 77% once the timing slip is corrected;
+      with the saturated samples dropped the figures are 81% and 65%.
+      Detections are lost mainly at the turns, where the speed passes through
+      zero.
+    </p>
+    <figure class="fig">
+      <img src="../assets/img/radar-wall-walk.png" alt="Two stacked plots against time over 38 seconds. Top: a speed map from -2 to 2 m/s where a bright band alternates between about +0.45 m/s and -0.45 m/s as the walker goes away and comes back. Bottom: the detected walking speed, a square-wave-like trace between +0.5 and -0.5 m/s with gaps at the turns, annotated detected in 81 percent of windows" loading="lazy">
+      <figcaption><span class="fig-no">FIG 5</span>Measured: a person walking 6 to 8&nbsp;m from the radar, behind an apartment wall (2026-10-31). Top: power at each speed, summed over 4.5 to 14&nbsp;m, positive away from the radar. Bottom: walking speed in the windows the offline rule detects (saturated samples dropped, timing slip not corrected). The faint constant lines near ±0.42&nbsp;m/s are the timing slip.</figcaption>
+    </figure>
+    <p>
+      The receiver is real-valued, so under about one range bin an echo and
+      its mirror image overlap and the direction of motion is ambiguous. A
+      least-squares unmixing step that fits the echo against its mirror
+      resolves this. In a close-range walk inside the radar's room (tape
+      marks at 4 and 1.5&nbsp;m, 11 legs) the walker was detected on every
+      leg at 34&nbsp;dB SNR, and the direction was right on 11 of 11 legs.
+      The same walk shows a range offset of about 0.4 bin (about 2.2&nbsp;m),
+      consistent with the cable lengths; it will be measured with a corner
+      reflector.
+    </p>
+    <p>
+      A 130&nbsp;mm trihedral corner reflector (3D-printed, foil-lined,
+      −1.4&nbsp;dBsm) was tried at 5&nbsp;m in the apartment. Its predicted
+      echo is about 13&nbsp;dB below the return already present in that
+      range bin, and the bin read the same with the reflector in and out, so
+      the level check and range calibration need a site with at least
+      10&nbsp;m of clear line of sight.
     </p>
 
+    <h2><span class="sec-no">6.</span>Angle of arrival</h2>
+    <p>
+      The second receive chain sits on a patch 61&nbsp;mm (λ/2) from the
+      first. A dual-channel mode of the raw-sample stream sends both chains
+      together at 6&nbsp;Mbaud, and the live viewer estimates the walker's
+      angle from the phase difference between the chains at the strongest
+      moving range-Doppler cell, with a top-down track of the last 10&nbsp;s.
+      This is a working demo, not a calibrated measurement: the gain and
+      phase offset between the chains and the phase-versus-angle curve are
+      still to be measured with the corner reflector at 10&nbsp;m or more.
+      Two elements give one angle per range-Doppler cell, so two targets in
+      the same cell cannot be separated.
+    </p>
+
+    <h2><span class="sec-no">7.</span>Status and next steps</h2>
+    <p>
+      The remaining measurements for the course paper, in order: an
+      empty-room recording for the measured false-alarm rate, the corner
+      reflector at 5 to 20&nbsp;m for range error against the Cramér-Rao
+      bound and the range zero, walker present / absent pairs for a measured
+      ROC curve, walker tracks against tape marks, the wall's attenuation
+      measured with the reflector, and the angle calibration. The analysis
+      code for each (CFAR false-alarm Monte Carlo, estimators against the
+      Cramér-Rao bound, a Kalman tracker, multi-target methods) already runs
+      on the reference model and takes recordings directly.
+    </p>
   </article>
 
   <nav class="project-nav">

@@ -55,7 +55,7 @@
         <circle cx="120" cy="7" r="2.5" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
         <rect x="166" y="3" width="8" height="8" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
       </svg>
-      <span class="count">12 entries</span>
+      <span class="count">13 entries</span>
     </div>
 
     <div class="card-grid">
@@ -241,10 +241,10 @@
           A card-sized ESP32-S3 recorder of my own design that syncs to a
           self-hosted pipeline for transcription, diarization, and search.
           It has no subscription and works with any speech-to-text model. Rev A
-          boards are in bring-up.
+          records, encrypts and uploads to a gateway running at home.
         </p>
         <div class="card-tags">
-          <span class="tag tag--status">REV A BRING-UP</span>
+          <span class="tag tag--status">REV A · IN USE</span>
           <span class="tag">ESP32-S3</span>
           <span class="tag">Opus</span>
           <span class="tag">Whisper</span>
@@ -303,6 +303,25 @@
         </div>
       </a>
 
+      <a class="card" href="projects/fmcw-radar.html">
+        <span class="card-index">13 / FPGA · RF</span>
+        <h3>2.4&nbsp;GHz FMCW radar on an ECP5 FPGA</h3>
+        <p>
+          A radar whose range FFT, MTI and CFAR chain runs in SystemVerilog on
+          a Lattice ECP5-85F, bit-exact against a Python reference model. The
+          RF board is built and has detected a person walking behind an
+          apartment wall at 6 to 8&nbsp;m. A second receive chain adds angle
+          of arrival.
+        </p>
+        <div class="card-tags">
+          <span class="tag tag--status">BRING-UP · MEASURING</span>
+          <span class="tag">ECP5</span>
+          <span class="tag">SystemVerilog</span>
+          <span class="tag">yosys / nextpnr</span>
+          <span class="tag">openEMS</span>
+        </div>
+      </a>
+
     </div>
   </section>
 
@@ -314,12 +333,12 @@
         <circle cx="70" cy="7" r="2.5" fill="var(--amber)"/>
         <ellipse cx="150" cy="7" rx="8" ry="3.5" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
       </svg>
-      <span class="count">02 declared</span>
+      <span class="count">01 declared</span>
     </div>
 
     <div class="card-grid">
       <div class="card card--todo">
-        <span class="card-index">13 / HARDWARE</span>
+        <span class="card-index">14 / HARDWARE</span>
         <h3>7-inch 6S quad build</h3>
         <p>
           A test vehicle for Rinnegan (Jetson + OAK-D) and, later,
@@ -328,19 +347,6 @@
           design.
         </p>
         <span class="todo-note">TODO: build log + bench photos + first flight logs</span>
-      </div>
-      <div class="card card--todo">
-        <span class="card-index">14 / FPGA · RF</span>
-        <h3>2.4&nbsp;GHz FMCW radar on an ECP5 FPGA</h3>
-        <p>
-          The full range FFT, MTI and CFAR chain in SystemVerilog, built with
-          the open-source yosys / nextpnr flow. It closes timing at 62.37&nbsp;MHz
-          on a Lattice ECP5-85F and matches a Python reference model bit for
-          bit in simulation. The RF front-end board is routed but not yet
-          assembled or tested.
-        </p>
-        <p><a href="projects/fmcw-radar.html">Design notes and simulation results →</a></p>
-        <span class="todo-note">TODO: RF board bring-up + first measured range-Doppler data</span>
       </div>
     </div>
   </section>
@@ -377,8 +383,8 @@
       <a class="card card--todo" href="projects/fmcw-radar.html">
         <span class="card-index">ECE1521</span>
         <h3>Detection &amp; Estimation project</h3>
-        <p>Fall 2026. The course project is the <strong>2.4&nbsp;GHz FMCW radar on an ECP5 FPGA</strong> (Next up, 14), applying the course methods to measured radar data.</p>
-        <span class="todo-note">In progress: design notes and simulation results →</span>
+        <p>Fall 2026. The course project is the <strong>2.4&nbsp;GHz FMCW radar on an ECP5 FPGA</strong> (project 13), applying the course methods to measured radar data.</p>
+        <span class="todo-note">In progress: bring-up and first measurements →</span>
       </a>
       <div class="card card--todo">
         <span class="card-index">AER1516 · UTIAS (KELLY)</span>
