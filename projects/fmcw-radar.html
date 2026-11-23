@@ -221,6 +221,18 @@
       10&nbsp;m of clear line of sight.
     </p>
 
+    <p>
+      The radar also recorded a 1/18-scale car driving under an overhead
+      camera in my <a href="carpark.html">car-parking project</a>, with the
+      camera's poses as ground truth. The received power in the car's speed
+      band was 5 to 18&nbsp;dB higher while the car drove than while it stood
+      still, in every run with enough driving. The car stayed within about
+      1.4&nbsp;m, inside the first range bin, where the FPGA's CFAR detector
+      rarely declared it (detection probability at most 0.01); mounting the
+      radar 6&nbsp;m or more from the driving area would move the car into a
+      later bin.
+    </p>
+
     <h2><span class="sec-no">6.</span>Angle of arrival</h2>
     <p>
       The second receive chain sits on a patch 61&nbsp;mm (λ/2) from the
@@ -251,7 +263,7 @@
 
   <nav class="project-nav">
     <a href="pursuit-evasion.html">← 12 · Pursuit-evasion</a>
-    <a href="../index.html">index →</a>
+    <a href="carpark.html">14 · Car parking →</a>
   </nav>
 
   <footer class="site-footer">

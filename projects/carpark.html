@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parking a nonholonomic car: Brockett's theorem on hardware · mcgale.dev</title>
+  <meta name="description" content="A 1/18-scale car parked by feedback under an overhead camera, testing Brockett's theorem: a smooth static law never moves from a sideways start, while time-varying and hybrid laws park within 2 cm and 3 degrees. Simulation, MuJoCo and real-car results.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../main.js"></script>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
+    <nav class="site-nav">
+      <a href="../index.html#projects">projects</a>
+      <a href="../services/index.html">services</a>
+      <a href="../index.html#contact">contact</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="../index.html">index</a> / 14</p>
+
+  <div class="project-head">
+    <span class="card-index">14 / CONTROL · HARDWARE · VISION</span>
+    <h1>Parking a nonholonomic car: Brockett's theorem on hardware</h1>
+    <p class="subtitle">
+      Brockett's theorem says no continuous static feedback law can make a
+      parked pose of a car asymptotically stable. This project tests how much
+      that matters on a real 1/18-scale car with a steering lock, a speed dead
+      zone and actuator lag. Each control law runs unchanged in simulation and
+      on the car, which is driven through its own radio transmitter and
+      tracked by an overhead camera. It is my ECE1647 (Nonlinear Control)
+      course project.
+    </p>
+    <div class="motif" aria-hidden="true">
+      <!-- a car reversing into a slot with a cusp, between two parked boxes -->
+      <svg viewBox="0 0 960 100" preserveAspectRatio="none" fill="none">
+        <line x1="0" y1="88" x2="960" y2="88" stroke="var(--line-strong)" stroke-width="1"/>
+        <rect x="300" y="56" width="110" height="28" stroke="var(--ink-soft)" stroke-width="1"/>
+        <rect x="560" y="56" width="110" height="28" stroke="var(--ink-soft)" stroke-width="1"/>
+        <path d="M120 24 C 300 20, 470 18, 560 30" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="4 3"/>
+        <path d="M560 30 C 520 40, 470 66, 430 70" stroke="var(--amber)" stroke-width="1.4"/>
+        <rect x="430" y="58" width="110" height="24" stroke="var(--amber)" stroke-width="1.4"/>
+        <circle cx="560" cy="30" r="3.5" fill="var(--amber)"/>
+      </svg>
+    </div>
+    <dl class="meta-block">
+      <div><dt>Status</dt><dd>Simulation and real-car experiments complete · report due December 2026</dd></div>
+      <div><dt>Car</dt><dd>Traxxas TRX-4M, 1/18 · 21° steering lock · 0.40&nbsp;m minimum turning radius</dd></div>
+      <div><dt>Sensing</dt><dd>Overhead OAK-D Lite at 30 frames/s · AprilTags · pose noise 0.1 to 0.5&nbsp;mm standing</dd></div>
+      <div><dt>Actuation</dt><dd>ESP32-C3 in place of the transmitter's potentiometers · PI speed loop on the laptop</dd></div>
+      <div><dt>Simulation</dt><dd>Kinematic bicycle with switchable actuator effects · MuJoCo rigid-body model</dd></div>
+      <div><dt>Headline</dt><dd>Sideways start: static law 0 of 6 parked, hybrid law 6 of 6 (median 6&nbsp;mm)</dd></div>
+    </dl>
+  </div>
+
+  <article class="article prose">
+
+    <figure class="fig">
+      <video controls muted loop playsinline preload="metadata" poster="../assets/img/carpark-s8x-traffic-poster.jpg" src="../assets/video/carpark-s8x-traffic.mp4"></video>
+      <figcaption><span class="fig-no">FIG 1</span>The car parking through a field of model cars, seen by the overhead camera, with the planner's first path drawn in blue. It ended 6.9&nbsp;mm and 1.2° from the goal, passing 13&nbsp;mm from the nearest obstacle.</figcaption>
+    </figure>
+
+    <h2><span class="sec-no">1.</span>Problem</h2>
+    <p>
+      A car cannot move sideways directly, so a parked pose is not reachable
+      by any smooth, time-invariant feedback of the state (Brockett's
+      condition). The theory leaves several ways around this: time-varying
+      laws, discontinuous laws, and planning a path then tracking it. The
+      project compares them as a sequence, each a response to the failure of
+      the one before:
+    </p>
+    <table class="spec">
+      <thead><tr><th>Law</th><th>Class</th></tr></thead>
+      <tbody>
+        <tr><td>C0P</td><td>Smooth static feedback (steers an off-axle point to the goal)</td></tr>
+        <tr><td>C1S, C1V</td><td>Smooth time-varying laws on the chained form</td></tr>
+        <tr><td>C1R</td><td>Cycle-wise exact steering on the chained form</td></tr>
+        <tr><td>C2, C2R</td><td>Reeds-Shepp or hybrid A* plan, pure-pursuit tracking (C2R replans)</td></tr>
+        <tr><td>CH</td><td>Hybrid: plan and track, then hand over to C1R near the goal</td></tr>
+      </tbody>
+    </table>
+    <p>
+      In simulation with assumed actuator parameters, the static laws fail
+      exactly where the theorem predicts, and the smooth time-varying laws
+      barely move from a sideways start. The hybrid law parks all 192 starts
+      of a ring around the goal in the ideal model and 96.5% with every
+      actuator effect enabled (control rate, delay, servo lag, speed lag,
+      dead zone, scrub and pose noise). A second simulator in MuJoCo, with a
+      rigid-body car calibrated to the real one, checks the kinematic model.
+    </p>
+
+    <h2><span class="sec-no">2.</span>The rig</h2>
+    <p>
+      The car is driven through its own transmitter. An ESP32-C3 takes the
+      place of the throttle and steering potentiometers: each wiper is lifted
+      and its node driven by a PWM pin through a two-stage RC low-pass filter,
+      with a resistor divider holding the node at neutral when the pin is not
+      driven. The stock receiver, speed controller and servo stay in the
+      loop, and the microcontroller returns the throttle to neutral 0.3&nbsp;s
+      after the last command.
+    </p>
+    <figure class="fig">
+      <img src="../assets/img/carpark-tx-tap.jpg" alt="The car's stock pistol-grip transmitter opened up, its circuit boards wired by jumper leads to a breadboard holding a small ESP32 module and filter components" loading="lazy">
+      <figcaption><span class="fig-no">FIG 2</span>The transmitter tap: the opened transmitter wired to the breadboard with the microcontroller and its filters.</figcaption>
+    </figure>
+    <p>
+      An OAK-D Lite camera looks down from 1.39&nbsp;m at 30 frames/s and sees
+      2.05&nbsp;×&nbsp;1.56&nbsp;m of floor. Floor AprilTags fix the goal
+      frame, and two 40&nbsp;mm tags on a plate on the car's roof give its
+      pose, fitted on the plate's plane and moved to the rear axle. Standing
+      still, the pose noise is 0.1 to 0.5&nbsp;mm and 0.1 to 0.7°. Capture to
+      command takes about 80&nbsp;ms.
+    </p>
+    <p>
+      Driving the car through the tap gave its measured parameters: a
+      21° steering lock, a dead zone of 7&nbsp;cm/s forward and 9&nbsp;cm/s in
+      reverse, no pause on reversals, 80 to 120&nbsp;ms of delay, and wheels
+      that stall at full lock. Run open loop, the laws stalled at the end of
+      the manoeuvre, where they ask for speeds inside the dead zone. A PI
+      speed loop on the camera's speed estimate, designed from a loop model
+      before any scenario ran, sits between each law and the tap; the laws
+      themselves are unchanged.
+    </p>
+
+    <h2><span class="sec-no">3.</span>Brockett's theorem on the car</h2>
+    <p>
+      The sideways start (S2: goal 124&nbsp;mm to the side, same heading) is
+      the case the theorem is about. Runs ending within 2&nbsp;cm and 3° of
+      the goal:
+    </p>
+    <table class="spec">
+      <thead><tr><th>Law</th><th>Sideways start (S2)</th><th>Facing away (S4)</th></tr></thead>
+      <tbody>
+        <tr><td>C0P, smooth static</td><td>0 of 6 (stays 124&nbsp;mm off)</td><td>not run</td></tr>
+        <tr><td>C1R, cycle-wise steering</td><td>5 of 6</td><td>outside its domain</td></tr>
+        <tr><td>C2R, plan and track</td><td>1 of 5</td><td>0 of 5 (27 to 37&nbsp;mm, 3 to 4°)</td></tr>
+        <tr><td>CH, hybrid</td><td>6 of 6 (median 6&nbsp;mm)</td><td>6 of 7 (median 9&nbsp;mm)</td></tr>
+      </tbody>
+    </table>
+    <p>
+      C0P never moves: in all six runs it commands 2 to 3&nbsp;mm/s at full
+      lock and ends where it started. The smooth time-varying laws also fail
+      on the car (C1V does not move; C1S drifts 191&nbsp;mm away). C2R
+      reaches 7 to 9&nbsp;mm but arrives 3.1 to 3.9° off and spends its
+      replans there. CH finishes the manoeuvre in 33 to 41&nbsp;s. The counts
+      are small, so they are reported as counts, not rates.
+    </p>
+    <figure class="fig">
+      <img src="../assets/img/carpark-s2-paths.png" alt="Four small plots of the car's measured rear-axle paths from the sideways start. (a) C0P: 0 of 6 in tolerance, the car stays at the start. (b) C1R: 5 of 6, paths cycle back and forth into the goal. (c) CH: 6 of 6. (d) C2R: 1 of 5" loading="lazy">
+      <figcaption><span class="fig-no">FIG 3</span>Every sideways-start run on the car, measured rear-axle path. Dashed: goal footprint; small circle: 2&nbsp;cm around the goal. (a) The static law stays at the start, as the theorem predicts. (b) to (d) With the speed loop, C1R and CH cycle into the goal; C2R arrives with the heading just outside 3°.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../assets/img/carpark-cam-s2.jpg" alt="Four overhead greyscale camera frames of the car on a wooden floor with AprilTags: C0P start and end, where the car has not moved, and CH start and end, where the car has moved sideways onto the goal cross with its path drawn" loading="lazy">
+      <figcaption><span class="fig-no">FIG 4</span>The sideways start from the overhead camera: the static law at its first and last frame (it never moves), and the hybrid law at its first and last frame with its path.</figcaption>
+    </figure>
+    <figure class="fig">
+      <video controls muted loop playsinline preload="metadata" poster="../assets/img/carpark-s2-sideways-poster.jpg" src="../assets/video/carpark-s2-sideways.mp4"></video>
+      <figcaption><span class="fig-no">FIG 5</span>The hybrid law parking from the sideways start.</figcaption>
+    </figure>
+    <p>
+      A virtual push tests the closed loop: at a set time the goal frame jumps
+      5&nbsp;cm sideways. Pushed after parking, CH and C1R return to within
+      tolerance (3.6 and 4.9&nbsp;mm); C2R does not (25&nbsp;mm).
+    </p>
+
+    <h2><span class="sec-no">4.</span>Lie brackets on the floor</h2>
+    <p>
+      The car moves sideways through the Lie bracket of its drive and steer
+      inputs: a periodic sequence of forward-left, forward-right, back-left
+      and back-right gives a net sideways step that grows with the cube of
+      the manoeuvre's amplitude in the ideal model. Driven open loop on the
+      car, the step on log axes has a slope of 3.4&nbsp;±&nbsp;0.65 against
+      the predicted 3, about a third of the ideal model's step size. The car
+      can only run the manoeuvre in a narrow band of amplitudes: below it the
+      peak speed is inside the dead zone, above it the wheel angle is past
+      the steering lock. Over the calibration drives the rear axle's lateral
+      speed was a median 3.5 to 4.7% of its forward speed, so the no-slip
+      constraint that makes the car nonholonomic holds on the floor.
+    </p>
+    <figure class="fig">
+      <img src="../assets/img/carpark-brackets.png" alt="Log-log plot of sideways step in millimetres against manoeuvre amplitude from 0.3 to 1. A straight line shows the ideal cubic law; square markers the kinematic model, triangles MuJoCo, and filled circles the real car between amplitudes 0.4 and 0.7, below the ideal line. Shaded regions mark the dead zone at low amplitude and beyond the steering lock at high amplitude" loading="lazy">
+      <figcaption><span class="fig-no">FIG 6</span>Sideways step of one bracket manoeuvre against its amplitude: the ideal cubic law, the kinematic model with actuator effects, MuJoCo, and the real car in both directions. Shaded: amplitudes the car cannot run.</figcaption>
+    </figure>
+    <p>
+      Combined with a planner, the manoeuvre finishes a parallel park: plan
+      and track parks once between two obstacles, then the car straightens
+      and applies one bracket at a time toward the goal. This ended within
+      2&nbsp;cm and 3° in 5 of 6 runs (final error 4.5 to 14.4&nbsp;mm,
+      2 to 8 brackets each), with every counted bracket moving toward the
+      goal and no contact with the obstacles.
+    </p>
+    <figure class="fig">
+      <video controls muted loop playsinline preload="metadata" poster="../assets/img/carpark-park-shuffle-poster.jpg" src="../assets/video/carpark-park-shuffle.mp4"></video>
+      <figcaption><span class="fig-no">FIG 7</span>A parallel park between two model cars followed by bracket manoeuvres sideways into the slot, with the planner's first path in blue.</figcaption>
+    </figure>
+
+    <h2><span class="sec-no">5.</span>Obstacle scenes</h2>
+    <p>
+      Obstacles (model cars, a tube, boxes) are captured by the camera
+      against an empty-floor image, and only plan and track (C2R with a
+      hybrid A* planner) can use them. At the default 0.3&nbsp;m/s the
+      parallel park ended in the slot but 9 to 21° off: the reversing
+      S-curve needs full lock both ways, and while the wheels swing from lock
+      to lock the car travels 8 to 10&nbsp;cm on the wrong curvature. The
+      kinematic simulation, which models steering lag but not at that
+      reversing speed, did not show this. At 0.12&nbsp;m/s, and standing still
+      for 0.4&nbsp;s to set the steering before each segment with several
+      cusps, the car parallel parks in 4 of 5 runs, parks in a bay, turns
+      round in a 60&nbsp;cm corridor and drives through a field of model cars.
+      In that scene a 1&nbsp;cm planner margin was smaller than the car's 2 to
+      2.5&nbsp;cm tracking error in turns (0 of 4); with 2&nbsp;cm it parked 4
+      of 5 completed runs.
+    </p>
+    <figure class="fig">
+      <img src="../assets/img/carpark-cam-scenes.jpg" alt="A grid of overhead greyscale camera frames, four scenes by four time steps (start, one third, two thirds, end). In each, the car with roof tags drives among model cars, a tube and other obstacles to a goal cross, with the planned path in orange and blue" loading="lazy">
+      <figcaption><span class="fig-no">FIG 8</span>Four obstacle scenes from the overhead camera, each at its start, one third, two thirds and end: a parallel park (S5L), a bay (S6U), a corridor turn (S7K) and a drive through model cars (S8X).</figcaption>
+    </figure>
+
+    <h2><span class="sec-no">6.</span>Status</h2>
+    <p>
+      The simulation study, the MuJoCo model and the real-car experiments are
+      complete, and the report is being written. A side experiment recorded the
+      car with my <a href="fmcw-radar.html">FMCW radar</a> using the camera as
+      ground truth: the radar's received power in the car's speed band was 5 to
+      18&nbsp;dB higher while the car drove than while it stood still, but the
+      car sat in the radar's first range bin, where its standard CFAR detector
+      rarely declares a target.
+    </p>
+  </article>
+
+  <nav class="project-nav">
+    <a href="fmcw-radar.html">← 13 · FMCW radar</a>
+    <a href="../index.html">index →</a>
+  </nav>
+
+  <footer class="site-footer">
+    <span>© 2026 Chris McGale</span>
+    <span class="links">
+      <a href="https://github.com/chrismcgale">github</a>
+      <a href="mailto:chrismcgale@gmail.com">email</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>
