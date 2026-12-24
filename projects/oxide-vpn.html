@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oxide: a WireGuard VPN platform in Rust · mcgale.dev</title>
+  <meta name="description" content="A WireGuard VPN platform in Rust with a control plane, multihop, post-quantum keys, stealth transports and traffic-analysis defense, tested live in Linux network namespaces.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261223">
+  <script src="../main.js"></script>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
+    <nav class="site-nav">
+      <a href="../index.html#projects">projects</a>
+      <a href="../services/index.html">services</a>
+      <a href="../index.html#contact">contact</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="../index.html">projects</a> / Oxide VPN</p>
+
+  <div class="project-head">
+    <p class="kicker">Rust · networking · security · 2025 to 2026</p>
+    <h1>Oxide VPN</h1>
+    <p class="subtitle">
+      A VPN platform in Rust, with the architecture of a commercial service
+      such as Mullvad. The data plane speaks standard WireGuard through
+      boringtun. Above it are a control plane, server selection, multihop,
+      post-quantum keys, transports that resist blocking, and a defense
+      against traffic analysis. Nine live tests run the real daemons in Linux
+      network namespaces on each commit.
+    </p>
+
+    <dl class="meta-block">
+      <div><dt>Status</dt><dd>Linux client and server complete and tested live · not deployed as a public service · no external security audit</dd></div>
+      <div><dt>Size</dt><dd>About 18,500 lines of Rust in 21 crates · 186 unit and loopback tests · 9 live tests in CI</dd></div>
+      <div><dt>Data plane</dt><dd>boringtun (Noise_IKpsk2, ChaCha20-Poly1305) · TUN, routes and nftables through netlink</dd></div>
+      <div><dt>Control plane</dt><dd>axum HTTP API · SQLite or Postgres · Prometheus metrics</dd></div>
+      <div><dt>Clients</dt><dd>CLI · privileged agent with a Unix-socket API · terminal UIs for users and operators (ratatui)</dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/chrismcgale/Oxide_Vpn">github.com/chrismcgale/Oxide_Vpn</a></dd></div>
+    </dl>
+  </div>
+
+  <article class="article prose">
+
+    <figure class="fig">
+      <img src="../assets/img/oxide-bench.png" alt="Horizontal bar chart of TCP throughput through the tunnel: plain WireGuard 1.57 Gbit/s, obfs 1.21 Gbit/s, QUIC mimicry 1.09 Gbit/s, DAITA 1.8 Mbit/s" loading="lazy">
+      <figcaption><span class="fig-no">FIG 1</span>One TCP stream through the tunnel for each transport, release build, between two network namespaces on one laptop (Intel Core Ultra 9 285H), 5&nbsp;s per transport. The same veth link without the VPN carries 90&nbsp;Gbit/s, so the tunnel sets the limit. DAITA sends fixed-size cells at a fixed rate by design, so its rate is about 2.3&nbsp;Mbit/s at most.</figcaption>
+    </figure>
+
+    <h2>Architecture</h2>
+    <p>
+      The tunnel engine (<code>wg-core</code>) wraps boringtun and has no
+      operating-system code. It accepts peer changes at runtime and finds the
+      peer for each datagram from the WireGuard receiver index, so a server
+      does not try every peer. Separate crates own the TUN device, routes,
+      NAT, DNS and the kill switch for each operating system. The Linux
+      backend is complete. The macOS and Windows backends compile but are
+      not complete.
+    </p>
+    <p>
+      The control plane issues anonymous account numbers with no email or
+      other personal data. It registers devices, allocates tunnel addresses
+      and picks a server by load and location. Servers poll it for their peer
+      list and send heartbeats with load and traffic counters. Several
+      control-plane nodes can share one Postgres database: unique indexes and
+      insert retries replace a process lock, and a test with 10 concurrent
+      registrations gets 10 different addresses.
+    </p>
+
+    <h2>Privacy features</h2>
+    <p>
+      <strong>Multihop.</strong> An entry server relays the encrypted
+      WireGuard packets to an exit server. The entry sees the client address
+      but not the traffic, and the exit sees the traffic but not the client
+      address.
+    </p>
+    <p>
+      <strong>Post-quantum keys.</strong> An ML-KEM exchange gives the
+      WireGuard preshared key, so an attacker must break X25519 and ML-KEM.
+      The client can change this key on a live tunnel at a set interval,
+      without a new connection.
+    </p>
+    <p>
+      <strong>Stealth transports.</strong> An obfuscation layer hides the
+      WireGuard packet format from deep packet inspection. Two further
+      transports make the flow look like HTTPS over TCP or HTTP/3 over QUIC.
+      If a connection to the QUIC server does not authenticate, the server
+      forwards it to a real web server, so a probe sees an ordinary website.
+    </p>
+    <p>
+      <strong>DAITA.</strong> A defense against traffic analysis, after the
+      Mullvad feature of the same name. Each endpoint sends fixed-size cells
+      at a constant or adaptive rate and fills idle time with cover cells, so
+      an observer sees no bursts or gaps.
+    </p>
+    <p>
+      <strong>Verifiable no-logs.</strong> A seccomp filter makes the server
+      process unable to create or write files. A signed build manifest and a
+      hash-chained log of deployed builds let a client check which binary a
+      server runs.
+    </p>
+
+    <h2>Live tests</h2>
+    <p>
+      Each live test starts the real server and client in separate Linux
+      network namespaces, with real TUN devices, routes and nftables rules.
+      CI runs all nine as root.
+    </p>
+    <table class="spec">
+      <tr><th>Test</th><th>Result checked</th></tr>
+      <tr><td>Basic tunnel</td><td>Handshake; IPv4 and IPv6 through the tunnel</td></tr>
+      <tr><td>Exit address</td><td>The destination sees the server address, not the client address (NAT)</td></tr>
+      <tr><td>Full tunnel</td><td>All traffic uses the tunnel; the kill switch blocks traffic outside it</td></tr>
+      <tr><td>Split tunnel</td><td>Excluded networks go around the tunnel</td></tr>
+      <tr><td>Reconnect</td><td>The supervisor finds a dead link and connects again with backoff</td></tr>
+      <tr><td>New identity</td><td>A new device key and a different exit server</td></tr>
+      <tr><td>IPv6 underlay</td><td>WireGuard runs over an IPv6 endpoint</td></tr>
+      <tr><td>Key rotation</td><td>The post-quantum key changes on a live tunnel and traffic continues</td></tr>
+      <tr><td>Interoperability</td><td>Oxide connects to Linux kernel WireGuard as client and as server</td></tr>
+    </table>
+    <p>
+      The live tests found six faults that the unit tests did not find. A
+      kill-switch send error stopped the whole data plane. Empty database
+      columns read as empty strings, which broke connections to servers
+      without post-quantum keys. Tasks that survived a reconnect held the TUN
+      device open. Netlink errors lost their error codes. During key
+      rotation the client changed its key before the server, which stopped
+      traffic for about 5&nbsp;s. With DAITA on, the tunnel MTU was 32 bytes too
+      large for a cell, so every full-size packet was dropped and a TCP
+      download received 0 bytes. The fix for each fault has a test.
+    </p>
+
+    <h2>Limits</h2>
+    <p>
+      The project ran in test environments only. One self-hosted server
+      gives less anonymity than a commercial service, because only one person
+      uses its address. DAITA throughput is low. The code has no external
+      security audit.
+    </p>
+
+    <h2>Development</h2>
+    <p>
+      I wrote this project with Claude Code as a programming assistant. The
+      commits that it helped with name it as co-author.
+    </p>
+  </article>
+
+  <nav class="project-nav">
+    <a href="state-estimation.html">← Estimator consistency</a>
+    <a href="../index.html">All projects →</a>
+  </nav>
+
+  <footer class="site-footer">
+    <span>© 2026 Chris McGale</span>
+    <span class="links">
+      <a href="https://github.com/chrismcgale">github</a>
+      <a href="mailto:chrismcgale@gmail.com">email</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>

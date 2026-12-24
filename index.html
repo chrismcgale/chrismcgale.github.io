@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chris McGale · robotics, state estimation, embedded hardware</title>
-  <meta name="description" content="Projects by Chris McGale: a through-wall FMCW radar on an FPGA, a published AR-guided submarine, custom circuit boards, cooperative perception, and nonlinear control and state estimation on real hardware.">
+  <meta name="description" content="Projects by Chris McGale: a through-wall FMCW radar on an FPGA, a published AR-guided submarine, custom circuit boards, cooperative perception, and nonlinear control and state estimation on real hardware, and a WireGuard VPN platform in Rust.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@
   <section class="section" id="projects">
     <div class="section-head">
       <h2>Projects</h2>
-      <p>Hardware I designed and built, and the estimation and control work that runs on it.</p>
+      <p>Hardware I designed and built, the estimation and control work that runs on it, and a VPN platform in Rust.</p>
     </div>
     <div class="card-grid">
       <a class="card card--wide" href="projects/fmcw-radar.html">
@@ -105,6 +105,14 @@
           <span class="card-meta">Estimation on SE(3) · C++ · 2026</span>
           <h3>Why estimators are over-confident: model errors in real robot data</h3>
           <p>A batch smoother, an EKF and Gauss-Newton on SE(3), run on robot datasets with motion-capture ground truth. Each was over-confident, and the residuals showed why: a 65&nbsp;ms timing offset, a 4.55° crab angle and an offset laser mount. Marginalization brings the SE(3) sliding window close to the batch.</p>
+        </div>
+      </a>
+      <a class="card card--wide" href="projects/oxide-vpn.html">
+        <img class="card-thumb" src="assets/img/thumb/oxide-vpn.jpg" alt="Bar chart of TCP throughput through the tunnel for four transports, from 1.57 Gbit/s for plain WireGuard to 1.8 Mbit/s for DAITA" width="800" height="500" loading="lazy">
+        <div class="card-body">
+          <span class="card-meta">Rust · networking · security · 2025 to 2026</span>
+          <h3>Oxide: a WireGuard VPN platform in Rust</h3>
+          <p>A VPN with the architecture of a commercial service: a boringtun data plane, a control plane on SQLite or Postgres, multihop, post-quantum keys, transports that look like HTTPS or HTTP/3, and a defense against traffic analysis. Nine live tests run the real daemons in Linux network namespaces, and one connects to kernel WireGuard. Plain WireGuard carries 1.57&nbsp;Gbit/s on one TCP stream.</p>
         </div>
       </a>
     </div>
