@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why estimators are over-confident: model errors found in real robot data · mcgale.dev</title>
+  <meta name="description" content="Why estimators are over-confident on real robot data: a 65 ms timing offset, a crab angle and an offset laser mount found from the residuals, and SE(3) sliding-window estimation with marginalization. C++ and Eigen.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261223">
+  <script src="../main.js"></script>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
+    <nav class="site-nav">
+      <a href="../index.html#projects">projects</a>
+      <a href="../services/index.html">services</a>
+      <a href="../index.html#contact">contact</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="../index.html">projects</a> / Estimator consistency</p>
+
+  <div class="project-head">
+    <p class="kicker">Estimation on SE(3) · C++ · 2026</p>
+    <h1>Why estimators are over-confident: model errors found in real robot data</h1>
+    <p class="subtitle">
+      Three estimators on three recorded robot datasets with motion-capture
+      ground truth: a batch smoother for a 1-D robot, an EKF for a 2-D robot
+      with landmarks, and Gauss-Newton pose estimation on SE(3) with a stereo
+      camera and an IMU. Each estimator was over-confident against the ground
+      truth. In each case I found the cause in the data: a 65&nbsp;ms timing
+      offset in the reference, a 4.55° crab angle and an offset laser mount,
+      and stereo noise that is correlated in time. For the SE(3) sliding
+      window I also analysed observability and added marginalization, which
+      brings it close to the batch accuracy. The estimators are in C++ with
+      Eigen.
+    </p>
+    <dl class="meta-block">
+      <div><dt>Data</dt><dd>UTIAS datasets · motion-capture ground truth</dd></div>
+      <div><dt>1-D robot</dt><dd>Batch smoother · laser range and odometry</dd></div>
+      <div><dt>2-D robot</dt><dd>EKF and IEKF · landmark range and bearing</dd></div>
+      <div><dt>3-D rig</dt><dd>Batch and sliding-window Gauss-Newton on SE(3) · stereo and IMU</dd></div>
+      <div><dt>Common check</dt><dd>RMSE against ground truth · share of errors inside ±3σ · NEES</dd></div>
+    </dl>
+  </div>
+
+  <article class="article prose">
+
+    <h2>1-D robot: a timing offset in the ground truth</h2>
+    <p>
+      <strong>Problem.</strong> A robot drives along a line towards a
+      cylinder. It has a speed reading from odometry and a laser range to the
+      cylinder. The estimator gives the position at every step of a run of
+      about 1270&nbsp;s (T&nbsp;=&nbsp;0.1&nbsp;s). Ground truth comes from a
+      motion-capture system.
+    </p>
+    <p><strong>Outline.</strong></p>
+    <ul>
+      <li>Check if the noise is zero-mean and Gaussian, and find its variances.</li>
+      <li>Write the batch cost as a sum of motion errors and range errors.</li>
+      <li>Solve it as one linear least-squares problem. The system is block tridiagonal, so the solve is fast.</li>
+      <li>Keep only every δ-th range reading, for δ of 1, 10, 100 and 1000. Compare the estimate with the truth and with its own uncertainty.</li>
+    </ul>
+    <table class="spec">
+      <tr><th>δ</th><th>RMSE</th><th>Inside ±3σ</th><th>Mean NEES (ideal 1)</th></tr>
+      <tr><td>1</td><td>20.8&nbsp;mm</td><td>61.8%</td><td>9.5</td></tr>
+      <tr><td>10</td><td>28.1&nbsp;mm</td><td>75.7%</td><td>5.3</td></tr>
+      <tr><td>100</td><td>50.4&nbsp;mm</td><td>85.7%</td><td>4.2</td></tr>
+      <tr><td>1000</td><td>79.2&nbsp;mm</td><td>97.3%</td><td>1.8</td></tr>
+    </table>
+    <p>
+      <strong>Finding.</strong> More range readings give a lower RMSE, but the
+      estimate looks over-confident. At δ&nbsp;=&nbsp;1 only 61.8% of the
+      errors are inside ±3σ. The cause is not the estimator. The range
+      readings lag the ground truth by about 65&nbsp;ms. The error changes sign
+      with the direction of travel, and it is proportional to speed, so it
+      is a timing offset and not a range bias. With the ground truth shifted
+      by 67&nbsp;ms, the range error falls from 19.2 to 6.6&nbsp;mm. The
+      δ&nbsp;=&nbsp;1 estimate then has a mean NEES of 1.04. A small speed
+      bias of 0.45&nbsp;mm/s also explains the 0.6&nbsp;m of drift in the
+      dead-reckoning path.
+    </p>
+    <figure class="fig">
+      <img src="../assets/img/estimation-a1-timeshift.png" alt="Two line plots. Left: the standard deviation of the range error against a time shift of the ground truth, with a minimum near 67 milliseconds. Right: the same for the speed error, with a minimum near 150 milliseconds." loading="lazy">
+      <figcaption><span class="fig-no">FIG 1</span>the spread of the error against a time shift applied to the ground truth. The minimum in range is at 67&nbsp;ms (circle).</figcaption>
+    </figure>
+
+    <h2>2-D robot: crab angle and laser mount, found from the residuals</h2>
+    <p>
+      <strong>Problem.</strong> A wheeled robot drives in a room with
+      cylindrical landmarks at known places. It has speed and turn rate from
+      odometry, and a laser that gives range and bearing to each landmark in
+      view. There are 12,609 steps (1260.8&nbsp;s). The estimator gives
+      the 2-D pose online.
+    </p>
+    <p><strong>Outline.</strong></p>
+    <ul>
+      <li>Build the motion and observation models and their Jacobians.</li>
+      <li>Run an extended Kalman filter, then an iterated one (IEKF).</li>
+      <li>Use a true start and a poor start of (1, 1, 0.1).</li>
+      <li>Use only landmarks inside a maximum range of 5, 3 and 1&nbsp;m.</li>
+      <li>Compare the filter with the Cramér-Rao bound, evaluated at the true state.</li>
+      <li>Test the model against the data and correct it where it is wrong.</li>
+    </ul>
+    <p>
+      <strong>Finding.</strong> The nominal model is accurate but
+      over-confident. At a 5&nbsp;m range limit the RMSE is 3.91&nbsp;cm in x
+      and 5.00&nbsp;cm in y, but only 44% and 26% of the errors are inside
+      ±3σ, and the NEES is 512 where 2 is expected. The IEKF and a poor start
+      change little at 5&nbsp;m and 3&nbsp;m. Two model errors explain the gap.
+    </p>
+    <ul>
+      <li><strong>Crab angle.</strong> The wheels drive 4.55° off the ground-truth heading. The cross-track residual grows with speed and points at one fixed angle. Adding it cuts the RMSE to 2.12 and 2.10&nbsp;cm.</li>
+      <li><strong>Laser mount.</strong> The laser sits 0.207&nbsp;m forward and 1.5&nbsp;cm to the right, not 0.219&nbsp;m forward on the axis. Adding it gives 1.92 and 1.79&nbsp;cm, and a NEES of 48.</li>
+    </ul>
+    <p>
+      A third change, a sideways velocity noise, lowers the NEES to 32 but
+      its inclusion is still undecided. With only landmarks inside 1&nbsp;m,
+      the corrected model gives a NEES of 10.6, against 29.6 for the nominal
+      model.
+    </p>
+    <figure class="fig">
+      <img src="../assets/img/estimation-a2-before-after.png" alt="Six error plots against time with plus and minus three sigma bounds. Left column: the nominal model, with errors often outside the bounds. Right column: the corrected model, with errors inside the bounds." loading="lazy">
+      <figcaption><span class="fig-no">FIG 2</span>Error and ±3σ bound for x, y and heading at a 5&nbsp;m range limit. Left: the nominal model (RMSE 3.91&nbsp;cm in x, 44% inside). Right: with crab angle, laser mount and sideways noise, thinned to every tenth scan (1.91&nbsp;cm, 98% inside).</figcaption>
+    </figure>
+
+    <h2>SE(3) sliding window: observability and marginalization</h2>
+    <p>
+      <strong>Problem.</strong> A rig with a stereo camera and an IMU moves
+      past a field of landmarks at known places. The estimator gives its
+      3-D position and orientation for 500 steps (k&nbsp;=&nbsp;1215 to
+      1714). The sample period varies from 0.046 to 0.735&nbsp;s. Ground
+      truth is from motion capture.
+    </p>
+    <p><strong>Outline.</strong></p>
+    <ul>
+      <li>Measure the IMU and stereo noise from the data and compare it with the nominal values.</li>
+      <li>Write the cost from motion errors and stereo errors on SE(3).</li>
+      <li>Solve it with Gauss-Newton: perturb each pose on the Lie group, linearize, solve and update.</li>
+      <li>Run it as one batch over all 500 steps, then as a sliding window of 50 and of 10 steps.</li>
+      <li>Find out why some windows fail, and what to do when they do.</li>
+    </ul>
+    <table class="spec">
+      <tr><th>Method</th><th>Position RMSE (x, y, z)</th><th>Inside ±3σ</th><th>Solve time</th></tr>
+      <tr><td>Batch</td><td>1.10, 1.45, 0.79&nbsp;cm</td><td>96.5%</td><td>0.11&nbsp;s</td></tr>
+      <tr><td>Window of 50</td><td>1.63, 3.08, 1.14&nbsp;cm</td><td>91.9%</td><td>0.65&nbsp;s</td></tr>
+      <tr><td>Window of 10</td><td>1.92, 2.32, 1.12&nbsp;cm</td><td>98.4%</td><td>0.12&nbsp;s</td></tr>
+    </table>
+    <p>
+      <strong>Findings.</strong> The batch has the lowest error in all six
+      components, but it needs all the data first. The windows run online
+      with a delay of 3.9&nbsp;s (50 steps) or 0.8&nbsp;s (10 steps), and
+      their RMSE is 1.3 to 2.3 times the batch RMSE. The window errors rise
+      where fewer than 3 landmarks are in view. The batch error does not,
+      because the motion terms tie those poses to poses before and after
+      them that do see landmarks.
+    </p>
+    <p>
+      A window with every pose free has no prior, so only its landmarks fix
+      the absolute pose. With fewer than 3 landmarks the system is singular:
+      19 of 500 windows fail at a length of 50, and 91 at a length of 10. For
+      those steps the estimator solves the window again with the
+      motion-model prediction as a prior. Two other options are in the
+      appendices. Holding the first pose fixed always solves, but its
+      covariance is too small (54% to 65% inside ±3σ). Marginalizing the
+      dropped pose into a prior keeps its uncertainty, and gives 97% to 98%
+      inside ±3σ with an RMSE close to the batch.
+    </p>
+    <p>
+      The stereo errors are not white: their lag-1 autocorrelation is 0.72
+      to 0.94, and the measurement model ignores it. This is a likely cause
+      of the NEES: its median is 13.8 for the batch, where 5.3 is ideal. For
+      relative poses the batch NEES is lower (7.2 to 9.3), which fits a slow
+      error that is common to many steps.
+    </p>
+    <figure class="fig">
+      <img src="../assets/img/estimation-a3-error-visibility.png" alt="Three stacked plots against time. Top two: position and rotation error magnitudes on log axes for the batch and two sliding windows. Bottom: the number of visible landmarks. Red bands mark steps with fewer than three landmarks. The window errors rise above the batch error mostly inside the red bands." loading="lazy">
+      <figcaption><span class="fig-no">FIG 3</span>position and rotation error of the batch and the two windows, and the number of landmarks in view. Red bands: fewer than 3 landmarks in view. The window errors rise mostly inside the red bands.</figcaption>
+    </figure>
+
+    <h2>What the three have in common</h2>
+    <p>
+      In each case the estimator was correct under its model, and the
+      gap was in the model. On the 1-D robot it was a timing offset in the reference. On
+      the 2-D robot it was a crab angle and a laser mount. On the 3-D rig it was stereo noise that is not
+      white, and windows with too few landmarks to fix the pose. In each case I
+      compared the error with the filter's own bound, and looked for the
+      cause where they disagreed.
+    </p>
+  </article>
+
+  <nav class="project-nav">
+    <a href="air-quality-node.html">← Air-quality monitor</a>
+    <a href="../index.html">All projects →</a>
+  </nav>
+
+  <footer class="site-footer">
+    <span>© 2026 Chris McGale</span>
+    <span class="links">
+      <a href="https://github.com/chrismcgale">github</a>
+      <a href="mailto:chrismcgale@gmail.com">email</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>

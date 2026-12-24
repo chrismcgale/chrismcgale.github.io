@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Submersivity: submarine → AI → AR pipeline · mcgale.dev</title>
+  <title>Submersivity: garbage survey with a small submarine · mcgale.dev</title>
   <meta name="description" content="An ESP-DIVE-based submarine with YOLOv8 debris detection, COLMAP + ArUco basin localization, and a live XR HUD on Vuzix Smart Swim goggles. Published at IEEE ICMA.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261223">
   <script src="../main.js"></script>
 </head>
 <body>
@@ -25,36 +25,19 @@
     </nav>
   </header>
 
-  <p class="crumb"><a href="../index.html">index</a> / 01</p>
+  <p class="crumb"><a href="../index.html">projects</a> / Submersivity</p>
 
   <div class="project-head">
-    <span class="card-index">01 / FLAGSHIP · PUBLISHED · IEEE ICMA</span>
+    <p class="kicker">Published at IEEE ICMA · Steve Mann's lab · 2026</p>
     <h1>Submersivity</h1>
     <p class="subtitle">
-      A system that runs from vehicle hardware to augmented reality. A
-      battery-powered submersible surveys Peter Street Basin, a fine-tuned
-      <strong>YOLOv8s</strong> model detects garbage in its camera feed,
-      detections are localized in a <strong>COLMAP</strong> photogrammetry
-      model of the basin registered with <strong>ArUco</strong> markers, and
-      the diver doing the cleanup sees distance, direction, and class cues in
-      <strong>Vuzix Smart Swim XR</strong> goggles in real time.
+      A small battery-powered submersible surveys Peter Street Basin in
+      Toronto. A fine-tuned YOLOv8s model detects garbage in its camera video.
+      COLMAP photogrammetry and ArUco markers place each detection in a 3-D
+      model of the basin. A diver doing the cleanup sees the distance,
+      direction and class of the nearest item in Vuzix Smart Swim XR goggles.
+      This was a team project in Steve Mann's lab, published at IEEE ICMA.
     </p>
-
-    <div class="motif" aria-hidden="true">
-      <svg viewBox="0 0 960 90" preserveAspectRatio="none" fill="none">
-        <line x1="0" y1="18" x2="960" y2="18" stroke="var(--line-strong)" stroke-width="1"/>
-        <path d="M40 18 C 160 20, 240 55, 360 62 S 620 80, 760 60 S 900 35, 950 40" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="6 4"/>
-        <circle cx="360" cy="62" r="7" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="1.4"/>
-        <path d="M360 62 L400 40 M360 62 L410 66 M360 62 L390 82" stroke="var(--ink-soft)" stroke-width="0.9"/>
-        <g fill="var(--ink-soft)">
-          <circle cx="600" cy="66" r="1.7"/><circle cx="620" cy="74" r="1.7"/><circle cx="642" cy="64" r="1.7"/>
-          <circle cx="660" cy="76" r="1.7"/><circle cx="682" cy="68" r="1.7"/><circle cx="640" cy="82" r="1.7"/>
-          <circle cx="700" cy="78" r="1.7"/><circle cx="716" cy="66" r="1.7"/><circle cx="672" cy="84" r="1.7"/>
-        </g>
-        <rect x="880" y="30" width="20" height="13" fill="none" stroke="var(--amber)" stroke-width="1.2"/>
-        <path d="M880 36.5 h20 M890 30 v13" stroke="var(--amber)" stroke-width="0.8"/>
-      </svg>
-    </div>
 
     <dl class="meta-block">
       <div><dt>Status</dt><dd>Published · IEEE ICMA</dd></div>
@@ -68,7 +51,7 @@
 
   <article class="article prose">
 
-    <h2><span class="sec-no">1.</span>Overview</h2>
+    <h2>Overview</h2>
     <p>
       Submersivity covers the full pipeline: a submarine we built and piloted,
       object detection on its camera feed, localization of detections within
@@ -93,11 +76,11 @@
       <figcaption><span class="fig-no">FIG 2</span>Floating and submerged litter in Peter Street Basin on a survey day (March 2026). The white bird is a swan swimming among the debris.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">2.</span>The vehicle</h2>
+    <h2>The vehicle</h2>
     <p>
       The submersible is based on the open-source <strong>ESP-DIVE</strong>
       platform: battery-powered and multi-motor, with a 3D-printed hull
-      (printed on the <a href="voron-24.html">Voron 2.4</a>). A
+      (printed on my Voron 2.4). A
       <strong>XIAO ESP32-S3 Sense</strong> camera board captures underwater
       imagery and transmits frames to the surface for inference.
     </p>
@@ -112,7 +95,7 @@
       <figcaption><span class="fig-no">FIG 4</span>The ESP-DIVE 1.0 board mid-assembly: motor driver on, servo headers and charge/boost pads populated by hand.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">3.</span>Detection</h2>
+    <h2>Detection</h2>
     <p>
       Debris detection uses a <strong>YOLOv8s</strong> model fine-tuned on a
       combined terrestrial and underwater dataset of <strong>12,177
@@ -127,7 +110,7 @@
       <figcaption><span class="fig-no">FIG 5</span>Live detection in basin conditions: submerged food packaging flagged from the sub's camera feed.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">4.</span>Basin-scale localization</h2>
+    <h2>Basin-scale localization</h2>
     <p>
       To guide recovery, each detection needs a position in the basin. The
       basin was reconstructed with <strong>COLMAP</strong> structure-from-motion
@@ -152,7 +135,7 @@
       <figcaption><span class="fig-no">FIG 8</span>Survey output: camera path and 130 garbage detections registered in basin coordinates.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">5.</span>The XR layer</h2>
+    <h2>The XR layer</h2>
     <p>
       The results are displayed to the diver rather than on a laptop.
       <strong>Vuzix Smart Swim</strong> goggles show live detections, a reduced
@@ -178,7 +161,7 @@
       <figcaption><span class="fig-no">FIG 11</span>Fitting the goggles in the lab.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">6.</span>Publication</h2>
+    <h2>Publication</h2>
     <div class="pub-note">
       <strong>Submersivity: XR-Guided Garbage Detection with an RC Submarine
       for Peter Street Basin Cleanup</strong><br>
@@ -186,13 +169,13 @@
       Steve Mann · University of Toronto.<br>
       IEEE International Conference on Mechatronics and Automation (ICMA).
       <a href="../assets/docs/submersivity-icma.pdf">PDF ↗</a>
-      <em>(DOI link TODO once indexed.)</em>
     </div>
 
   </article>
 
   <nav class="project-nav">
-    <a href="rinnegan.html">02 · Rinnegan →</a>
+    <a href="fmcw-radar.html">← Doppelgan radar</a>
+    <a href="openscribe.html">OpenScribe →</a>
   </nav>
 
   <footer class="site-footer">

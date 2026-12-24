@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2.4 GHz FMCW radar on an ECP5 FPGA · mcgale.dev</title>
-  <meta name="description" content="A 2.4 GHz FMCW radar whose range FFT, MTI and CFAR chain runs on a Lattice ECP5-85F, built with the open-source yosys / nextpnr flow and verified bit-exact against a Python reference model. The RF board is built and has detected a person walking behind a wall at 6 to 8 m.">
+  <title>Doppelgan: a through-wall FMCW radar, from RF board to FPGA · mcgale.dev</title>
+  <meta name="description" content="Doppelgan, a 2.4 GHz FMCW radar with a custom RF board and patch antennas, and range FFT, Doppler FFT, CFAR, maximum-likelihood range and angle of arrival in SystemVerilog on a Lattice ECP5. Detects a person behind an apartment wall at 6 to 8 m.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261223">
   <script src="../main.js"></script>
 </head>
 <body>
@@ -25,46 +25,41 @@
     </nav>
   </header>
 
-  <p class="crumb"><a href="../index.html">index</a> / 13</p>
+  <p class="crumb"><a href="../index.html">projects</a> / Doppelgan radar</p>
 
   <div class="project-head">
-    <span class="card-index">13 / FPGA · RF · BRING-UP</span>
-    <h1>2.4&nbsp;GHz FMCW radar on an ECP5 FPGA</h1>
+    <p class="kicker">RF board · antennas · FPGA signal processing · 2026</p>
+    <h1>Doppelgan: a through-wall FMCW radar, from RF board to FPGA</h1>
     <p class="subtitle">
-      A frequency-modulated continuous-wave radar whose real-time signal
-      processing (range FFT, corner turn, Doppler FFT, clutter filtering and
-      CFAR detection) runs in SystemVerilog on a Lattice ECP5-85F, built with
-      the open-source yosys / nextpnr toolchain. It is my ECE1521 (Detection
-      and Estimation) course project, focused on detecting people and drones.
-      The RF front-end board is built and receiving, and the radar has
-      detected a person walking behind an apartment wall at 6 to 8&nbsp;m.
-      Calibrated measurements are in progress for the course paper.
+      A 2.4 GHz FMCW radar that I designed from the antennas up. It has a
+      custom RF board with an ADF4158 PLL and two receive chains, and 2×2
+      patch antennas simulated in openEMS. The real-time signal chain runs in
+      SystemVerilog on a Lattice ECP5-85F: range and Doppler FFTs, clutter
+      filter, CFAR detection, maximum-likelihood range estimation and angle of
+      arrival. It is bit-exact against a Python reference model on 8,982 of
+      8,982 frames. The radar detects a person walking behind an apartment
+      wall at 6 to 8&nbsp;m, and a person in the open at about 57&nbsp;m. The
+      FPGA range estimator reaches 1.06 times the Cramér-Rao bound in
+      simulation.
     </p>
-    <div class="motif" aria-hidden="true">
-      <!-- sawtooth chirp, then a range-bin spectrum with one detected peak -->
-      <svg viewBox="0 0 960 100" preserveAspectRatio="none" fill="none">
-        <line x1="0" y1="88" x2="960" y2="88" stroke="var(--line-strong)" stroke-width="1"/>
-        <path d="M30 80 L 130 24 L 130 80 L 230 24 L 230 80 L 330 24 L 330 80 L 430 24" stroke="var(--amber)" stroke-width="1.4"/>
-        <path d="M30 80 L 150 24 M150 80 L 250 24 M250 80 L 350 24" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="4 3"/>
-        <path d="M500 86 L 540 84 L 580 85 L 620 82 L 650 78 L 670 30 L 690 76 L 720 83 L 760 84 L 800 85 L 840 84 L 880 86 L 920 85" stroke="var(--ink-soft)" stroke-width="1.2"/>
-        <line x1="500" y1="60" x2="920" y2="60" stroke="var(--amber)" stroke-width="1" stroke-dasharray="3 3"/>
-        <circle cx="670" cy="30" r="4" fill="var(--amber)"/>
-      </svg>
-    </div>
     <dl class="meta-block">
-      <div><dt>Status</dt><dd>RF board built · two receive chains working · first through-wall detections · calibrated measurements in progress</dd></div>
+      <div><dt>Status</dt><dd>Built and measured · two receive chains · detection, range and angle on the FPGA</dd></div>
       <div><dt>FPGA</dt><dd>Lattice ECP5-85F evaluation board · sv2v → yosys → nextpnr-ecp5</dd></div>
-      <div><dt>Timing</dt><dd>60&nbsp;MHz target · 62.37&nbsp;MHz at first full-chain closure, 75.0&nbsp;MHz on the current build</dd></div>
-      <div><dt>Resources</dt><dd>13.3k LUT4 (15%) · 44 DP16KD (21%) · 61 MULT18 (39%) · 4.2k FF (full chain)</dd></div>
-      <div><dt>Verification</dt><dd>cocotb + Verilator per RTL block · bit-exact vs Python reference model · 915 host-software tests</dd></div>
+      <div><dt>Timing</dt><dd>60&nbsp;MHz target · 62.37&nbsp;MHz at first full-chain closure · 63.37&nbsp;MHz with the range estimator and angle (2026-12-02 build)</dd></div>
+      <div><dt>Resources</dt><dd>55% LUT4 · 150 of 208 DP16KD · 151 of 156 MULT18 · 22% FF (2026-12-02 build, with range ML)</dd></div>
+      <div><dt>Verification</dt><dd>cocotb + Verilator per RTL block · 42 cocotb testbenches · bit-exact vs Python reference model: 8982 of 8982 frames</dd></div>
       <div><dt>RF</dt><dd>2.45&nbsp;GHz · ADF4158 PLL + CVCO55CC VCO · 2×2 patch arrays</dd></div>
-      <div><dt>Course</dt><dd>ECE1521, Fall 2026 · presentation 16 December, paper 23 December</dd></div>
     </dl>
   </div>
 
   <article class="article prose">
 
-    <h2><span class="sec-no">1.</span>Signal chain</h2>
+    <figure class="fig">
+      <img src="../assets/img/radar-front.jpg" alt="The radar: a green antenna panel with two patch arrays at the front, the RF board and the black FPGA evaluation board behind it on white printed rails, with coaxial cables from the panel to the RF board" loading="lazy">
+      <figcaption><span class="fig-no">FIG 1</span>Doppelgan. The antenna panel is at the front. The RF board and the FPGA evaluation board are behind it on printed rails. Coaxial cables connect the panel to the RF board.</figcaption>
+    </figure>
+
+    <h2>Signal chain</h2>
     <p>
       The ADC samples the beat signal from the RF board over SPI. On the FPGA,
       each chirp is windowed and transformed by a 1024-point range FFT (a
@@ -95,10 +90,10 @@
     </p>
     <figure class="fig">
       <img src="../assets/img/radar-rd-map-sim.png" alt="Two simulated range-Doppler maps. Left, raw: a strong stationary return at 3 m and zero velocity dominates, with a weaker moving target near 5 m at 1 m/s. Right, after MTI: the stationary return is removed and only the moving target remains" loading="lazy">
-      <figcaption><span class="fig-no">FIG 1</span>Simulated output of the reference model: a target moving at 1&nbsp;m/s at 5&nbsp;m next to static wall clutter at 3&nbsp;m, 40&nbsp;dB stronger. Left: raw range-Doppler map. Right: after single-delay MTI, which removes the zero-velocity clutter. This is simulation, not measured data.</figcaption>
+      <figcaption><span class="fig-no">FIG 2</span>Simulated output of the reference model: a target moving at 1&nbsp;m/s at 5&nbsp;m next to static wall clutter at 3&nbsp;m, 40&nbsp;dB stronger. Left: raw range-Doppler map. Right: after single-delay MTI, which removes the zero-velocity clutter. This is simulation, not measured data.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">2.</span>Verification and synthesis</h2>
+    <h2>Verification and synthesis</h2>
     <p>
       Every block has a cocotb testbench run under Verilator. The complete
       chain is compared bit-for-bit against an independent Python reference
@@ -116,7 +111,7 @@
       nextpnr-ecp5, Project Trellis and openFPGALoader.
     </p>
 
-    <h2><span class="sec-no">3.</span>RF front end</h2>
+    <h2>RF front end</h2>
     <p>
       The front-end board generates the chirp with an ADF4158 fractional-N PLL
       driving a CVCO55CC VCO, and carries the transmit chain and two receive
@@ -129,7 +124,7 @@
     </p>
     <figure class="fig">
       <img src="../assets/img/radar-rf-revb.png" alt="KiCad 3D render of the RF front-end board, revision B: a dark green rectangular board with a 2x20 header along the top edge and surface-mount RF and baseband components across the board" loading="lazy">
-      <figcaption><span class="fig-no">FIG 2</span>RF front-end board, revision B (KiCad render), with the 2×20 header to the FPGA board along the top edge.</figcaption>
+      <figcaption><span class="fig-no">FIG 3</span>RF front-end board, revision B (KiCad render), with the 2×20 header to the FPGA board along the top edge.</figcaption>
     </figure>
     <p>
       The transmit and receive antennas are 2×2 microstrip patch arrays,
@@ -140,17 +135,10 @@
     </p>
     <figure class="fig">
       <img src="../assets/img/radar-patch-panel.png" alt="Layout drawing of the antenna panel: two 2x2 patch arrays, one on each side, each fed by a corporate microstrip network, with dimensions in millimetres" loading="lazy">
-      <figcaption><span class="fig-no">FIG 3</span>Antenna panel layout: transmit and receive 2×2 patch arrays with their microstrip feed networks, dimensions in millimetres.</figcaption>
-    </figure>
-    <figure class="fig fig--todo">
-      <div class="fig-frame">
-        <span class="todo-stamp">ASSET PENDING</span>
-        <span class="todo-desc">Bench photo: RF board on the ECP5 evaluation board, with the antenna panel</span>
-      </div>
-      <figcaption><span class="fig-no">FIG 4</span>The assembled radar.</figcaption>
+      <figcaption><span class="fig-no">FIG 4</span>Antenna panel layout: transmit and receive 2×2 patch arrays with their microstrip feed networks, dimensions in millimetres.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">4.</span>Bring-up</h2>
+    <h2>Bring-up</h2>
     <p>
       In the first walk tests the echo was at least 51&nbsp;dB below the link
       budget, and the received signal fell by 20 to 25&nbsp;dB within seconds
@@ -184,7 +172,7 @@
         also enters through the antenna.</li>
     </ul>
 
-    <h2><span class="sec-no">5.</span>First measurements</h2>
+    <h2>First measurements</h2>
     <p>
       In the first walk with the repaired receiver, a person walked eight legs
       away from and toward the radar, 6 to 8&nbsp;m away behind a solid
@@ -233,7 +221,7 @@
       later bin.
     </p>
 
-    <h2><span class="sec-no">6.</span>Angle of arrival</h2>
+    <h2>Angle of arrival</h2>
     <p>
       The second receive chain sits on a patch 61&nbsp;mm (λ/2) from the
       first. A dual-channel mode of the raw-sample stream sends both chains
@@ -247,23 +235,86 @@
       the same cell cannot be separated.
     </p>
 
-    <h2><span class="sec-no">7.</span>Status and next steps</h2>
+    <h2>Detection and estimation results</h2>
     <p>
-      The remaining measurements for the course paper, in order: an
-      empty-room recording for the measured false-alarm rate, the corner
-      reflector at 5 to 20&nbsp;m for range error against the Cramér-Rao
-      bound and the range zero, walker present / absent pairs for a measured
-      ROC curve, walker tracks against tape marks, the wall's attenuation
-      measured with the reflector, and the angle calibration. The analysis
-      code for each (CFAR false-alarm Monte Carlo, estimators against the
-      Cramér-Rao bound, a Kalman tracker, multi-target methods) already runs
-      on the reference model and takes recordings directly.
+      This section tests whether textbook detection and estimation theory
+      holds in a real fixed-point detector. A separate floating-point model of the chain lets
+      each stage be compared with theory. Each result below is marked as
+      simulation or as a measurement.
+    </p>
+    <h3>Detection</h3>
+    <p>
+      For one range-Doppler cell with unknown signal and noise power, the
+      generalized likelihood ratio test is the cell-averaging CFAR detector.
+      The Rao and Wald tests give the same detector. The fixed-point chain
+      does not meet its design false-alarm rate. A design rate of 1 in 10,000
+      gave 3.0 in 10,000 (simulation, 1.8 million noise cells). The window,
+      the clutter filter and the magnitude approximation cause it. A threshold
+      raised by 0.8&nbsp;dB corrects it.
+    </p>
+    <figure class="fig">
+      <img src="../assets/img/radar-cfar-false-alarms.png" alt="Line plot of the fraction of noise cells above a threshold, for the theory's independent-cell assumption and for the real chain. At the design threshold the chain gives 3.0 in 10,000 instead of 1 in 10,000. A raised threshold of 3.34 restores 1 in 10,000." loading="lazy">
+      <figcaption><span class="fig-no">FIG 6</span>Simulation: false alarms against CFAR threshold, for the ideal theory and for the chain with window, clutter filter and cheap magnitude.</figcaption>
+    </figure>
+    <p>
+      Other detection results:
+    </p>
+    <ul>
+      <li>With a second target in the training cells, cell-averaging CFAR finds the target in 3% of windows and ordered-statistic CFAR in 100% (simulation, 20,000 windows).</li>
+      <li>The full chain reaches a detection probability of 0.5 at 12.8&nbsp;dB and 0.9 at 21.7&nbsp;dB per cell, at a false-alarm rate of 10<sup>-4</sup> (simulation, Swerling I).</li>
+      <li>The clutter filter cut the largest cell of a measured frame from 20,299 to 196 codes, about 40&nbsp;dB.</li>
+      <li>A Hann window raised the walker-to-floor margin of that frame from 28.9 to 44.8&nbsp;dB (one measured frame).</li>
+      <li>On the FPGA in a live walk, a radial walker was in 85% to 88% of frames and a lateral walker in 9%.</li>
+    </ul>
+    <h3>Range</h3>
+    <p>
+      The radiating sweep is 27.6&nbsp;MHz, so a range bin is 5.62&nbsp;m. The
+      Cramér-Rao bound at 0&nbsp;dB per sample is 9.7&nbsp;cm, or 1/58 of a
+      bin. The maximum-likelihood estimator reaches it in simulation
+      (4000 trials) down to a threshold of about -12&nbsp;dB. The
+      interpolation that the CFAR uses has 1.8 times the bound. The FFT peak
+      alone is off by 1.6&nbsp;m. A fixed-point version of the maximum-likelihood
+      estimator is now in the FPGA. It reaches 1.06 times the bound in simulation
+      and its threshold is about -10&nbsp;dB. On the board it matched the
+      reference on 35 of 35 frames of real recordings played back with RF off.
+      It has not yet run live with RF.
+    </p>
+    <figure class="fig">
+      <img src="../assets/img/radar-ml-range-crb.png" alt="Log plot of RMS range error against signal-to-noise ratio per sample for the FFT peak, an interpolator, the floating-point maximum-likelihood estimator, the FPGA version of it, and the Cramér-Rao bound. Both maximum-likelihood curves follow the bound above their thresholds." loading="lazy">
+      <figcaption><span class="fig-no">FIG 7</span>Simulation: RMS range error against SNR per sample, one chirp, 4000 trials per point. The FPGA estimator is bit-exact.</figcaption>
+    </figure>
+    <h3>Angle</h3>
+    <p>
+      The Cramér-Rao bound for two receivers is 0.58° at 30&nbsp;dB, for one
+      frame. A measured test with a rocking reflector (423 frames) gave
+      21.3° RMS, against 3.4° for the bound. The error did not fall with
+      higher SNR, so thermal noise is not what limits it. After
+      calibration with a reflector at 12 stops and 2 mountings up to 15&nbsp;m,
+      the bearing error is 8.9° RMS with one stop left out in turn. The tape
+      marks are only good to 2° or 3°. The angle is computed on the FPGA.
+      A maximum-likelihood phase estimate gave no gain over the board's own
+      patch, so it is not used.
+    </p>
+    <figure class="fig">
+      <img src="../assets/img/radar-angle-vs-crb.png" alt="Scatter plot of bearing error per frame against SNR, with the RMS per 3 dB band in blue and the Cramér-Rao bound as a dashed line. The measured error stays near 20 degrees at every SNR, above the bound." loading="lazy">
+      <figcaption><span class="fig-no">FIG 8</span>Measured: bearing error per frame against SNR for a reflector at 12 stops. The dashed line is the bound.</figcaption>
+    </figure>
+
+    <h2>Limits</h2>
+    <p>
+      The range zero is +0.3&nbsp;m and has not been measured to a finer
+      level. The through-wall results are from one apartment, and the open
+      field results are from one site, with no tape mark at 57&nbsp;m. The
+      false-alarm rate and the range error against the bound are from
+      simulation and from the FPGA with synthetic input. Measured
+      versions of both are still to come. The 48% leave-one-out classifier
+      result uses data from before the receiver repair.
     </p>
   </article>
 
   <nav class="project-nav">
-    <a href="pursuit-evasion.html">← 12 · Pursuit-evasion</a>
-    <a href="carpark.html">14 · Car parking →</a>
+    <a href="../index.html">← All projects</a>
+    <a href="submersivity.html">Submersivity →</a>
   </nav>
 
   <footer class="site-footer">

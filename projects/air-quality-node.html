@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261223">
   <script src="../main.js"></script>
 </head>
 <body>
@@ -25,10 +25,10 @@
     </nav>
   </header>
 
-  <p class="crumb"><a href="../index.html">index</a> / 11</p>
+  <p class="crumb"><a href="../index.html">projects</a> / Air-quality monitor</p>
 
   <div class="project-head">
-    <span class="card-index">11 / HARDWARE · CFD · FAB-READY</span>
+    <p class="kicker">Board design · CFD-checked enclosure · 2026</p>
     <h1>AQI node</h1>
     <p class="subtitle">
       An indoor air-quality monitor measuring photoacoustic CO₂ (rather than a
@@ -38,27 +38,11 @@
       screen.
     </p>
 
-    <div class="motif" aria-hidden="true">
-      <!-- intake → puck → exhaust, with the splitter fin -->
-      <svg viewBox="0 0 960 100" preserveAspectRatio="none" fill="none">
-        <line x1="0" y1="80" x2="960" y2="80" stroke="var(--line-strong)" stroke-width="1"/>
-        <path d="M40 40 C 160 40, 240 60, 380 60" stroke="var(--ink-soft)" stroke-width="1.1" stroke-dasharray="4 3"/>
-        <path d="M40 56 C 160 56, 240 66, 380 66" stroke="var(--ink-soft)" stroke-width="1.1" stroke-dasharray="4 3"/>
-        <ellipse cx="480" cy="30" rx="90" ry="12" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
-        <path d="M390 30 L 390 72 M570 30 L 570 72" stroke="var(--ink)" stroke-width="1.3"/>
-        <path d="M390 72 C 420 84, 540 84, 570 72" stroke="var(--ink)" stroke-width="1.3"/>
-        <ellipse cx="480" cy="30" rx="70" ry="8" fill="none" stroke="var(--amber)" stroke-width="1.5"/>
-        <line x1="584" y1="48" x2="584" y2="78" stroke="var(--amber)" stroke-width="2"/>
-        <path d="M600 60 C 700 50, 780 30, 920 18" stroke="var(--amber)" stroke-width="1.2"/>
-        <path d="M600 68 C 700 60, 790 44, 920 34" stroke="var(--amber)" stroke-width="1" stroke-dasharray="4 3"/>
-      </svg>
-    </div>
-
     <dl class="meta-block">
       <div><dt>Status</dt><dd>Board routed · DRC/SPICE gates green · JLCPCB package generated · enclosure CFD-validated · not yet ordered</dd></div>
       <div><dt>Sensors</dt><dd>Sensirion SEN55 (PM1–10, VOC, NOx, RH/T) · SCD41 (true CO₂) · SHT45 (reference RH/T)</dd></div>
       <div><dt>MCU</dt><dd>ESP32-S3-MINI-1 · WiFi · InfluxDB / Home Assistant</dd></div>
-      <div><dt>Power</dt><dd>USB-C 5&nbsp;V · polyfuse · 3.3&nbsp;V buck (not an LDO: see §3) · TVS + I²C ESD</dd></div>
+      <div><dt>Power</dt><dd>USB-C 5&nbsp;V · polyfuse · 3.3&nbsp;V buck · TVS + I²C ESD</dd></div>
       <div><dt>Board</dt><dd>4-layer · schematic-as-code (SKiDL) · SPICE on extracted parasitics</dd></div>
       <div><dt>Enclosure</dt><dd>OpenSCAD-parametric puck · printed on my Voron · OpenFOAM-checked vents</dd></div>
     </dl>
@@ -71,7 +55,7 @@
       <figcaption><span class="fig-no">FIG 1</span>The enclosure with its lid removed. The SEN55 (green, Sensirion's STEP model) sits in its bay, surrounded by the WS2812 LED ring that shines through the translucent bottom face.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">1.</span>Sensors</h2>
+    <h2>Sensors</h2>
     <p>
       CO₂ is the most useful single indicator for a home or office. It tracks
       occupancy and ventilation, and concentrations above about
@@ -86,7 +70,7 @@
       heated airflow.
     </p>
 
-    <h2><span class="sec-no">2.</span>Enclosure airflow</h2>
+    <h2>Enclosure airflow</h2>
     <p>
       Unlike a sealed enclosure, an air-quality sensor has to exchange air
       freely while avoiding two errors. First, exhaust from the particulate
@@ -139,7 +123,7 @@
       in its locked position.
     </p>
 
-    <h2><span class="sec-no">3.</span>The board</h2>
+    <h2>The board</h2>
     <p>
       The board reuses an earlier platform of mine: ESP32-S3-MINI-1, KiCad to
       JLCPCB assembly, and firmware with an offline ring buffer that uploads
@@ -181,8 +165,8 @@
   </article>
 
   <nav class="project-nav">
-    <a href="rook-flight-controller.html">← 10 · Rook</a>
-    <a href="pursuit-evasion.html">12 · Pursuit-evasion →</a>
+    <a href="rook-flight-controller.html">← Rook flight controller</a>
+    <a href="state-estimation.html">Estimator consistency →</a>
   </nav>
 
   <footer class="site-footer">

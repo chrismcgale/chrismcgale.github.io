@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261223">
   <script src="../main.js"></script>
 </head>
 <body>
@@ -25,38 +25,19 @@
     </nav>
   </header>
 
-  <p class="crumb"><a href="../index.html">index</a> / 09</p>
+  <p class="crumb"><a href="../index.html">projects</a> / OpenScribe</p>
 
   <div class="project-head">
-    <span class="card-index">09 / HARDWARE + SELF-HOSTED STACK · REV A IN USE</span>
+    <p class="kicker">Custom board · firmware · self-hosted server · 2026</p>
     <h1>OpenScribe</h1>
     <p class="subtitle">
-      A credit-card-sized voice recorder of my own design, with a self-hosted
-      server that turns its recordings into searchable transcripts. It is an
-      open alternative to subscription AI recorders: the device records to
-      local flash and uploads over WiFi to a gateway I host, and transcription
-      runs on a speech-to-text model of my choice, local or cloud. No part of
-      the system depends on a single vendor.
+      A credit-card-sized voice recorder that I designed, with a server at
+      home that turns its recordings into searchable transcripts. The device
+      records to flash, encrypts the audio and uploads it over WiFi to a
+      gateway on a Raspberry Pi 5. A GPU worker transcribes the audio and
+      labels the speakers. The speech-to-text model can be changed, so the
+      system does not depend on one vendor or a subscription.
     </p>
-
-    <div class="motif" aria-hidden="true">
-      <!-- waveform → card → transcript lines -->
-      <svg viewBox="0 0 960 100" preserveAspectRatio="none" fill="none">
-        <line x1="0" y1="50" x2="960" y2="50" stroke="var(--line-strong)" stroke-width="1"/>
-        <path d="M40 50 L 60 38 L 72 62 L 86 28 L 100 72 L 114 40 L 128 58 L 142 46 L 156 54 L 170 50" stroke="var(--amber)" stroke-width="1.4"/>
-        <rect x="230" y="22" width="120" height="56" rx="8" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="1.4"/>
-        <circle cx="246" cy="36" r="3" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
-        <circle cx="334" cy="36" r="3" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
-        <circle cx="246" cy="64" r="3" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
-        <circle cx="334" cy="64" r="3" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
-        <path d="M370 50 C 450 20, 520 80, 600 50" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="4 3"/>
-        <rect x="620" y="26" width="48" height="48" fill="none" stroke="var(--line-strong)" stroke-width="1"/>
-        <line x1="700" y1="32" x2="900" y2="32" stroke="var(--ink-soft)" stroke-width="1.2"/>
-        <line x1="700" y1="46" x2="860" y2="46" stroke="var(--ink-soft)" stroke-width="1.2"/>
-        <line x1="700" y1="60" x2="880" y2="60" stroke="var(--amber)" stroke-width="1.2"/>
-        <line x1="700" y1="74" x2="820" y2="74" stroke="var(--ink-soft)" stroke-width="1.2"/>
-      </svg>
-    </div>
 
     <dl class="meta-block">
       <div><dt>Status</dt><dd>Rev A running on battery · record → encrypt → upload → transcribe working end to end since November 2026</dd></div>
@@ -75,7 +56,7 @@
       <figcaption><span class="fig-no">FIG 1</span>Rev A, KiCad 3D render. ESP32-S3 module and antenna at the top; the four MEMS mic footprints (the ring-shaped pads) sit near the corners so the shell can port each one to the outside.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">1.</span>Motivation</h2>
+    <h2>Motivation</h2>
     <p>
       Commercial AI note-taking recorders are inexpensive to buy, but
       transcription requires a monthly subscription and the vendor's cloud
@@ -94,7 +75,7 @@
       Groq, or OpenAI can be used interchangeably.
     </p>
 
-    <h2><span class="sec-no">2.</span>The device</h2>
+    <h2>The device</h2>
     <p>
       The firmware pipeline is capture → encode → store → sync → sleep. PDM
       microphones feed an Opus encoder, and chunks are written to a
@@ -140,7 +121,7 @@
       <figcaption><span class="fig-no">FIG 4</span>Fit-check assembly in OpenSCAD: board, cell, wiring and M2 closure pedestals in the 6.8&nbsp;mm-thick shell. This model is used for stack-height checks until a full MCAD model exists.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">3.</span>The server</h2>
+    <h2>The server</h2>
     <p>
       An upload goes through ingest, reassembly, speech-to-text and speaker
       diarization, followed by extraction of key phrases, tasks and a
@@ -179,7 +160,7 @@
       diarized in 360&nbsp;s with four speakers found.
     </p>
 
-    <h2><span class="sec-no">4.</span>Rev A bring-up</h2>
+    <h2>Rev A bring-up</h2>
     <p>
       On bench USB power with no battery connected, the rev A boards brown
       out. The cause is the charger's input-current-limit pins, which are
@@ -216,18 +197,15 @@
       it), with a buck-boost regulator, additional bulk capacitance, a
       USB-UART bridge, and bench test points.
     </p>
-    <figure class="fig fig--todo">
-      <div class="fig-frame">
-        <span class="todo-stamp">ASSET PENDING</span>
-        <span class="todo-desc">Photo: assembled rev A board with its cell, and the printed shell</span>
-      </div>
-      <figcaption><span class="fig-no">FIG 5</span>Rev A hardware.</figcaption>
+    <figure class="fig">
+      <img src="../assets/img/openscribe-shell.jpg" alt="A white 3D-printed recorder shell with a raised circular logo, four slotted grilles and a USB-C port at the bottom edge, held in a black frame" loading="lazy">
+      <figcaption><span class="fig-no">FIG 5</span>Rev A in its printed shell, with the USB-C port at the bottom edge.</figcaption>
     </figure>
   </article>
 
   <nav class="project-nav">
-    <a href="multirotor-uav.html">← 08 · Multirotor UAV</a>
-    <a href="rook-flight-controller.html">10 · Rook →</a>
+    <a href="submersivity.html">← Submersivity</a>
+    <a href="carpark.html">Car parking →</a>
   </nav>
 
   <footer class="site-footer">

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261223">
   <script src="../main.js"></script>
 </head>
 <body>
@@ -18,7 +18,7 @@
   <header class="site-header">
     <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
     <nav class="site-nav">
-      <a href="../index.html#projects">projects</a>
+      <a href="../index.html">projects</a>
       <a href="index.html">services</a>
       <a href="#contact">contact</a>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
@@ -86,9 +86,9 @@
     <p>
       Schematic capture, layout, assembly through JLCPCB, and bring-up on the
       bench. Recent boards include an STM32H743 flight controller
-      (<a href="../projects/rook-flight-controller.html">Rook</a>, 4-layer), an
-      nRF52832 BLE impact sensor
-      (<a href="../projects/kickbox-coach.html">kickbox pod</a>), and an ESP32-S3
+      (<a href="../projects/rook-flight-controller.html">Rook</a>, 4-layer), a
+      2.4&nbsp;GHz radar front end
+      (<a href="../projects/fmcw-radar.html">Doppelgan</a>), and an ESP32-S3
       voice recorder (<a href="../projects/openscribe.html">OpenScribe</a>).
       I can also review an existing design before it goes to fabrication.
     </p>
@@ -205,7 +205,7 @@
       </div>
     </a>
     <a class="card" href="../projects/air-quality-node.html">
-      <span class="card-index">11 / HARDWARE · CFD</span>
+      <span class="card-index">AIR-QUALITY MONITOR</span>
       <h3>AQI node</h3>
       <p>
         ESP32-S3 air-quality monitor with photoacoustic CO₂, particulate, VOC
@@ -218,33 +218,33 @@
       </div>
     </a>
     <a class="card" href="../projects/openscribe.html">
-      <span class="card-index">09 / HARDWARE + SELF-HOSTED</span>
+      <span class="card-index">VOICE RECORDER + SERVER</span>
       <h3>OpenScribe</h3>
       <p>
         Card-sized ESP32-S3 voice recorder that syncs to a self-hosted
         transcription and search pipeline.
       </p>
       <div class="card-tags">
-        <span class="tag tag--status">REV A BRING-UP</span>
+        <span class="tag tag--status">REV A IN USE</span>
         <span class="tag">ESP32-S3</span>
         <span class="tag">Whisper</span>
       </div>
     </a>
-    <a class="card" href="../projects/kickbox-coach.html">
-      <span class="card-index">05 / HARDWARE</span>
-      <h3>Kickbox strike pod</h3>
+    <a class="card" href="../projects/fmcw-radar.html">
+      <span class="card-index">RADAR · RF + FPGA</span>
+      <h3>Doppelgan radar</h3>
       <p>
-        Wearable nRF52832 BLE sensor capturing ±200&nbsp;g impact transients,
-        with a force and count dashboard.
+        2.4&nbsp;GHz FMCW radar: custom RF board and patch antennas, with
+        the signal processing on an ECP5 FPGA. Detects a person behind a wall.
       </p>
       <div class="card-tags">
-        <span class="tag tag--status">PCB DESIGNED</span>
-        <span class="tag">nRF52832</span>
-        <span class="tag">BLE</span>
+        <span class="tag tag--status">MEASURED</span>
+        <span class="tag">ADF4158</span>
+        <span class="tag">ECP5</span>
       </div>
     </a>
     <a class="card" href="../projects/rook-flight-controller.html">
-      <span class="card-index">10 / HARDWARE</span>
+      <span class="card-index">FLIGHT CONTROLLER</span>
       <h3>Rook flight controller</h3>
       <p>
         4-layer STM32H743 board, pin-compatible with an existing Betaflight
@@ -257,7 +257,7 @@
       </div>
     </a>
     <a class="card" href="../projects/submersivity.html">
-      <span class="card-index">01 / PUBLISHED · IEEE ICMA</span>
+      <span class="card-index">SUBMARINE · IEEE ICMA PAPER</span>
       <h3>Submersivity</h3>
       <p>
         ESP32-S3 submersible with topside YOLOv8 detection and an AR guidance

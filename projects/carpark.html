@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Parking a nonholonomic car: Brockett's theorem on hardware · mcgale.dev</title>
+  <title>Parking a car where smooth feedback cannot: Brockett's theorem on hardware · mcgale.dev</title>
   <meta name="description" content="A 1/18-scale car parked by feedback under an overhead camera, testing Brockett's theorem: a smooth static law never moves from a sideways start, while time-varying and hybrid laws park within 2 cm and 3 degrees. Simulation, MuJoCo and real-car results.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261223">
   <script src="../main.js"></script>
 </head>
 <body>
@@ -25,39 +25,28 @@
     </nav>
   </header>
 
-  <p class="crumb"><a href="../index.html">index</a> / 14</p>
+  <p class="crumb"><a href="../index.html">projects</a> / Car parking</p>
 
   <div class="project-head">
-    <span class="card-index">14 / CONTROL · HARDWARE · VISION</span>
-    <h1>Parking a nonholonomic car: Brockett's theorem on hardware</h1>
+    <p class="kicker">Nonlinear control on hardware · 2026</p>
+    <h1>Parking a car where smooth feedback cannot: Brockett's theorem on hardware</h1>
     <p class="subtitle">
-      Brockett's theorem says no continuous static feedback law can make a
-      parked pose of a car asymptotically stable. This project tests how much
-      that matters on a real 1/18-scale car with a steering lock, a speed dead
-      zone and actuator lag. Each control law runs unchanged in simulation and
-      on the car, which is driven through its own radio transmitter and
-      tracked by an overhead camera. It is my ECE1647 (Nonlinear Control)
-      course project.
+      Brockett's theorem says that no smooth static feedback law can park a
+      car-like robot. I built a rig to test what this means on a real
+      1/18-scale car. An ESP32-C3 drives the car through its own radio
+      transmitter, and an overhead camera tracks it with 0.1 to 0.5&nbsp;mm of
+      noise. From a sideways start the smooth law never moved the car (0 of 6
+      runs), and a hybrid law parked it 6 of 6 times with a median error of
+      6&nbsp;mm. The car also moves sideways by Lie-bracket manoeuvres, with a
+      step that grows close to the cube of the amplitude as the theory
+      predicts. With a planner it parks among model cars.
     </p>
-    <div class="motif" aria-hidden="true">
-      <!-- a car reversing into a slot with a cusp, between two parked boxes -->
-      <svg viewBox="0 0 960 100" preserveAspectRatio="none" fill="none">
-        <line x1="0" y1="88" x2="960" y2="88" stroke="var(--line-strong)" stroke-width="1"/>
-        <rect x="300" y="56" width="110" height="28" stroke="var(--ink-soft)" stroke-width="1"/>
-        <rect x="560" y="56" width="110" height="28" stroke="var(--ink-soft)" stroke-width="1"/>
-        <path d="M120 24 C 300 20, 470 18, 560 30" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="4 3"/>
-        <path d="M560 30 C 520 40, 470 66, 430 70" stroke="var(--amber)" stroke-width="1.4"/>
-        <rect x="430" y="58" width="110" height="24" stroke="var(--amber)" stroke-width="1.4"/>
-        <circle cx="560" cy="30" r="3.5" fill="var(--amber)"/>
-      </svg>
-    </div>
     <dl class="meta-block">
-      <div><dt>Status</dt><dd>Simulation and real-car experiments complete · report due December 2026</dd></div>
+      <div><dt>Status</dt><dd>Complete · kinematic simulation, MuJoCo and real-car experiments</dd></div>
       <div><dt>Car</dt><dd>Traxxas TRX-4M, 1/18 · 21° steering lock · 0.40&nbsp;m minimum turning radius</dd></div>
       <div><dt>Sensing</dt><dd>Overhead OAK-D Lite at 30 frames/s · AprilTags · pose noise 0.1 to 0.5&nbsp;mm standing</dd></div>
       <div><dt>Actuation</dt><dd>ESP32-C3 in place of the transmitter's potentiometers · PI speed loop on the laptop</dd></div>
       <div><dt>Simulation</dt><dd>Kinematic bicycle with switchable actuator effects · MuJoCo rigid-body model</dd></div>
-      <div><dt>Headline</dt><dd>Sideways start: static law 0 of 6 parked, hybrid law 6 of 6 (median 6&nbsp;mm)</dd></div>
     </dl>
   </div>
 
@@ -68,7 +57,7 @@
       <figcaption><span class="fig-no">FIG 1</span>The car parking through a field of model cars, seen by the overhead camera, with the planner's first path drawn in blue. It ended 6.9&nbsp;mm and 1.2° from the goal, passing 13&nbsp;mm from the nearest obstacle.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">1.</span>Problem</h2>
+    <h2>Problem</h2>
     <p>
       A car cannot move sideways directly, so a parked pose is not reachable
       by any smooth, time-invariant feedback of the state (Brockett's
@@ -97,7 +86,7 @@
       rigid-body car calibrated to the real one, checks the kinematic model.
     </p>
 
-    <h2><span class="sec-no">2.</span>The rig</h2>
+    <h2>The rig</h2>
     <p>
       The car is driven through its own transmitter. An ESP32-C3 takes the
       place of the throttle and steering potentiometers: each wiper is lifted
@@ -130,7 +119,7 @@
       themselves are unchanged.
     </p>
 
-    <h2><span class="sec-no">3.</span>Brockett's theorem on the car</h2>
+    <h2>Brockett's theorem on the car</h2>
     <p>
       The sideways start (S2: goal 124&nbsp;mm to the side, same heading) is
       the case the theorem is about. Runs ending within 2&nbsp;cm and 3° of
@@ -171,7 +160,7 @@
       tolerance (3.6 and 4.9&nbsp;mm); C2R does not (25&nbsp;mm).
     </p>
 
-    <h2><span class="sec-no">4.</span>Lie brackets on the floor</h2>
+    <h2>Lie brackets on the floor</h2>
     <p>
       The car moves sideways through the Lie bracket of its drive and steer
       inputs: a periodic sequence of forward-left, forward-right, back-left
@@ -202,7 +191,7 @@
       <figcaption><span class="fig-no">FIG 7</span>A parallel park between two model cars followed by bracket manoeuvres sideways into the slot, with the planner's first path in blue.</figcaption>
     </figure>
 
-    <h2><span class="sec-no">5.</span>Obstacle scenes</h2>
+    <h2>Obstacle scenes</h2>
     <p>
       Obstacles (model cars, a tube, boxes) are captured by the camera
       against an empty-floor image, and only plan and track (C2R with a
@@ -224,10 +213,9 @@
       <figcaption><span class="fig-no">FIG 8</span>Four obstacle scenes from the overhead camera, each at its start, one third, two thirds and end: a parallel park (S5L), a bay (S6U), a corridor turn (S7K) and a drive through model cars (S8X).</figcaption>
     </figure>
 
-    <h2><span class="sec-no">6.</span>Status</h2>
+    <h2>Radar side test</h2>
     <p>
-      The simulation study, the MuJoCo model and the real-car experiments are
-      complete, and the report is being written. A side experiment recorded the
+      A side experiment recorded the
       car with my <a href="fmcw-radar.html">FMCW radar</a> using the camera as
       ground truth: the radar's received power in the car's speed band was 5 to
       18&nbsp;dB higher while the car drove than while it stood still, but the
@@ -237,8 +225,8 @@
   </article>
 
   <nav class="project-nav">
-    <a href="fmcw-radar.html">← 13 · FMCW radar</a>
-    <a href="../index.html">index →</a>
+    <a href="openscribe.html">← OpenScribe</a>
+    <a href="rinnegan.html">Rinnegan →</a>
   </nav>
 
   <footer class="site-footer">
