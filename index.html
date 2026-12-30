@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chris McGale · robotics, state estimation, embedded hardware</title>
-  <meta name="description" content="Projects by Chris McGale: a through-wall FMCW radar on an FPGA, a published AR-guided submarine, custom circuit boards, cooperative perception, and nonlinear control and state estimation on real hardware, and a WireGuard VPN platform in Rust.">
+  <title>Chris McGale · robotics, GPU computing, embedded hardware</title>
+  <meta name="description" content="Projects by Chris McGale: CUDA libraries for LiDAR, MRI and vision, a WireGuard VPN in Rust, quadrotor control, a through-wall radar, circuit boards and robots.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223">
-  <script src="main.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261230">
+  <script src="main.js?v=20261230"></script>
 </head>
-<body>
+<body class="home">
 <div class="page">
 
   <header class="site-header">
@@ -26,21 +26,94 @@
   </header>
 
   <section class="hero">
-    <h1>Chris McGale</h1>
-    <p class="role">robotics · state estimation · embedded hardware</p>
+    <div class="hero-title">
+      <h1>Chris McGale</h1>
+      <p class="role">robotics · state estimation · GPU computing · embedded hardware</p>
+    </div>
     <p class="bio">
-      I build robots and the hardware they run on: RF and digital circuit
-      boards, FPGA signal processing, firmware, perception and state
-      estimation. I am a Master of Engineering student at the University of
-      Toronto. Each project page says what was measured on hardware and what
-      was only simulated.
+      Master of Engineering student at the University of Toronto. I build
+      robots, the hardware they run on and the software under them. Each
+      project page says what was measured and what was only simulated.
     </p>
   </section>
 
   <section class="section" id="projects">
     <div class="section-head">
-      <h2>Projects</h2>
-      <p>Hardware I designed and built, the estimation and control work that runs on it, and a VPN platform in Rust.</p>
+      <h2>Software</h2>
+      <p>Public code in CUDA, C++, Rust, Python and JavaScript.</p>
+    </div>
+    <div class="featured">
+      <a class="card" href="projects/voxelrake.html">
+        <img class="card-thumb" src="assets/img/thumb/voxelrake.jpg?v=20261230" alt="LiDAR voxels with boxes around cars and people (Boreas, CC BY 4.0)" width="800" height="500">
+        <div class="card-body">
+          <h3>voxelRake</h3>
+          <span class="card-meta">CUDA · LiDAR</span>
+          <p>Objects, odometry and maps from LiDAR scans. 1.4&nbsp;ms to boxes in a tight loop on a laptop GPU.</p>
+        </div>
+      </a>
+      <a class="card" href="projects/oxide-vpn.html">
+        <img class="card-thumb" src="assets/img/thumb/oxide-vpn.jpg?v=20261230" alt="The terminal interface of the VPN client" width="800" height="500">
+        <div class="card-body">
+          <h3>oxideVpn</h3>
+          <span class="card-meta">Rust · networking</span>
+          <p>A WireGuard VPN platform: control plane, multihop, post-quantum keys. No security audit.</p>
+        </div>
+      </a>
+      <a class="card" href="projects/klens.html">
+        <img class="card-thumb" src="assets/img/thumb/klens.jpg?v=20261230" alt="MRI slices of a brain and a heart (CG-SENSE data, CC BY 4.0)" width="800" height="500">
+        <div class="card-body">
+          <h3>kLens</h3>
+          <span class="card-meta">CUDA · MRI</span>
+          <p>A 3D head scan reconstructed in 7.9&nbsp;s. The fastest other library measured needs 19.1&nbsp;s.</p>
+        </div>
+      </a>
+      <a class="card" href="projects/parallax.html">
+        <img class="card-thumb" src="assets/img/thumb/parallax.jpg?v=20261230" alt="A rendered street with feature tracks, a point map and the path" width="800" height="500">
+        <div class="card-body">
+          <h3>parallax</h3>
+          <span class="card-meta">CUDA · stereo vision</span>
+          <p>Stereo visual odometry, 12 to 15&nbsp;ms for a median frame. Rendered images only.</p>
+        </div>
+      </a>
+      <a class="card" href="projects/acroengine.html">
+        <img class="card-thumb" src="assets/img/thumb/acroengine.jpg?v=20261230" alt="Figure-eight flight paths of three controllers" width="800" height="500">
+        <div class="card-body">
+          <h3>AcroEngine</h3>
+          <span class="card-meta">GPU simulator · control</span>
+          <p>PD, LQR and MPC fly a Liftoff race track at up to 15&nbsp;m/s from game telemetry.</p>
+        </div>
+      </a>
+      <a class="card" href="projects/dogfight.html">
+        <img class="card-thumb" src="assets/img/thumb/dogfight.jpg?v=20261230" alt="Paths of two defenders and two attackers" width="800" height="500">
+        <div class="card-body">
+          <h3>dogfight</h3>
+          <span class="card-meta">Simulation · RL</span>
+          <p>A 2v2 drone game. A repair of the scripted law helped more than the learned policy.</p>
+        </div>
+      </a>
+      <a class="card" href="projects/pluck.html">
+        <img class="card-thumb" src="assets/img/thumb/pluck.jpg?v=20261230" alt="The tuner page with its graphs" width="800" height="500">
+        <div class="card-body">
+          <h3>Pluck</h3>
+          <span class="card-meta">JavaScript · DSP</span>
+          <p>A browser guitar tuner that models string stiffness. No library.</p>
+        </div>
+      </a>
+      <a class="card" href="#hardware">
+        <img class="card-thumb" src="assets/img/thumb/fmcw-radar.jpg?v=20261230" alt="The radar antenna panel and boards" width="800" height="500">
+        <div class="card-body">
+          <h3>Hardware</h3>
+          <span class="card-meta">Radar · robots · boards</span>
+          <p>A through-wall radar, an AR-guided submarine, circuit boards and control on real hardware.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="hardware">
+    <div class="section-head">
+      <h2>Hardware and control</h2>
+      <p>Hardware that I designed and built, and the estimation and control work that runs on it.</p>
     </div>
     <div class="card-grid">
       <a class="card card--wide" href="projects/fmcw-radar.html">
@@ -105,14 +178,6 @@
           <span class="card-meta">Estimation on SE(3) · C++ · 2026</span>
           <h3>Why estimators are over-confident: model errors in real robot data</h3>
           <p>A batch smoother, an EKF and Gauss-Newton on SE(3), run on robot datasets with motion-capture ground truth. Each was over-confident, and the residuals showed why: a 65&nbsp;ms timing offset, a 4.55° crab angle and an offset laser mount. Marginalization brings the SE(3) sliding window close to the batch.</p>
-        </div>
-      </a>
-      <a class="card card--wide" href="projects/oxide-vpn.html">
-        <img class="card-thumb" src="assets/img/thumb/oxide-vpn.jpg" alt="Bar chart of TCP throughput through the tunnel for four transports, from 1.57 Gbit/s for plain WireGuard to 1.8 Mbit/s for DAITA" width="800" height="500" loading="lazy">
-        <div class="card-body">
-          <span class="card-meta">Rust · networking · security · 2025 to 2026</span>
-          <h3>Oxide: a WireGuard VPN platform in Rust</h3>
-          <p>A VPN with the architecture of a commercial service: a boringtun data plane, a control plane on SQLite or Postgres, multihop, post-quantum keys, transports that look like HTTPS or HTTP/3, and a defense against traffic analysis. Nine live tests run the real daemons in Linux network namespaces, and one connects to kernel WireGuard. Plain WireGuard carries 1.57&nbsp;Gbit/s on one TCP stream.</p>
         </div>
       </a>
     </div>

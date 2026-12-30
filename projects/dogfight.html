@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dogfight: behaviour trees against learned policies · mcgale.dev</title>
+  <meta name="description" content="A simulated 2v2 drone game in 3D that compares hand-written behaviour trees with learned policies, with a Python research stack and a C++ runtime.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <script src="../main.js?v=20261230"></script>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
+    <nav class="site-nav">
+      <a href="../index.html#projects">projects</a>
+      <a href="../services/index.html">services</a>
+      <a href="../index.html#contact">contact</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="../index.html">projects</a> / dogfight</p>
+
+  <div class="project-head">
+    <p class="kicker">Simulation · behaviour trees · reinforcement learning</p>
+    <h1>dogfight: behaviour trees against learned policies</h1>
+    <p class="subtitle">
+      A 2v2 drone game in 3D, with a Python research stack and a C++ runtime. All results are from simulation.
+    </p>
+
+    <dl class="meta-block">
+      <div><dt>Status</dt><dd>Simulation only · no flight tests</dd></div>
+      <div><dt>Stack</dt><dd>Python · MuJoCo · C++ · BehaviorTree.CPP · ONNX Runtime</dd></div>
+      <div><dt>Licence</dt><dd>MIT</dd></div>
+      <div><dt>Code</dt><dd><a data-repo="dogfight" href="https://github.com/chrismcgale/dogfight">dogfight on GitHub</a></dd></div>
+    </dl>
+  </div>
+
+  <article class="article prose">
+
+    <figure class="fig">
+      <a href="../assets/img/dogfight-episode.gif"><img src="../assets/img/dogfight-episode.gif" alt="One episode from above and from the side: two defenders stop two attackers before they reach the asset" loading="eager" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 1</span>One simulated <code>assault</code> episode, scripted defenders against scripted attackers, seed 30000, one third speed. It is an example, not a result.</figcaption>
+    </figure>
+    <h2>Question and answer</h2>
+    <p>
+      When is a hand-written behaviour tree sufficient, and when does a learned policy add something? In <code>assault</code> and <code>escort</code>, the learned policies that ship do not help. The defenders got better when I repaired the fallback of the scripted law.
+    </p>
+    <div class="table-scroll"><table class="spec">
+      <tr><th>Defender win rate</th><th>assault</th><th>escort</th></tr>
+      <tr><td>Scripted law, old fallback</td><td>0.765</td><td>0.491</td></tr>
+      <tr><td>Scripted law, new fallback</td><td>0.801</td><td>0.591</td></tr>
+      <tr><td>New fallback + gate with shipped policy</td><td>0.800</td><td>0.532</td></tr>
+      <tr><td>New fallback + gate with behaviour clone</td><td>not run</td><td>0.781</td></tr>
+    </table></div>
+    <p>
+      Each value is the mean of 8 blocks of 200 episodes, with scripted attackers and a perfect link. I found the behaviour clone after the fact, and the repository does not ship it.
+    </p>
+    <figure class="fig">
+      <a href="../assets/img/dogfight-headline.svg"><img src="../assets/img/dogfight-headline.svg" alt="Win rates with 95 percent intervals and paired differences" loading="lazy" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 2</span>(a, b) Win rates with 95% intervals. (c, d) Paired differences. A large dot is the mean and each small dot is one block.</figcaption>
+    </figure>
+    <h2>Link delay</h2>
+    <p>
+      At 60&nbsp;ms of delay, the <code>assault</code> win rate falls from 0.801 to 0.271. A safety filter brings it back to 0.454. The link is a model, not a measurement.
+    </p>
+    <figure class="fig">
+      <a href="../assets/img/dogfight-latency.svg"><img src="../assets/img/dogfight-latency.svg" alt="Defender win rate and paired differences against state delay from 0 to 120 ms" loading="lazy" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 3</span>Only the defenders see a delayed state. A band goes from the smallest to the largest block.</figcaption>
+    </figure>
+    <h2>C++ runtime</h2>
+    <p>
+      The same control loop runs in Python for research and in C++ with BehaviorTree.CPP and ONNX Runtime.
+    </p>
+    <figure class="fig">
+      <a href="../assets/img/dogfight-runtimes.svg"><img src="../assets/img/dogfight-runtimes.svg" alt="Diagram of the Python and C++ control loops and the parity check" loading="lazy" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 4</span>Diagram. The parity check shows that the two runtimes agree. It cannot show that they are correct.</figcaption>
+    </figure>
+    <h2>Limits</h2>
+    <ul>
+      <li>All results are from simulation. The agents are point masses with drag, and nothing has flown.</li>
+      <li>The attackers are scripted, with one tactic. The two sides were not trained together.</li>
+      <li>There is no correction for multiple comparisons.</li>
+    </ul>
+  </article>
+
+  <nav class="project-nav">
+    <a href="acroengine.html">← AcroEngine</a>
+    <a href="pluck.html">pluck →</a>
+  </nav>
+
+  <footer class="site-footer">
+    <span>© 2026 Chris McGale</span>
+    <span class="links">
+      <a href="https://github.com/chrismcgale">github</a>
+      <a href="mailto:chrismcgale@gmail.com">email</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>

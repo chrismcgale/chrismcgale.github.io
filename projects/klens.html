@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kLens: MRI reconstruction and beamforming in CUDA · mcgale.dev</title>
+  <meta name="description" content="Fast iterative MRI reconstruction and beamforming on the GPU, in CUDA and C++, measured against VkFFT, cuFFT and cuFINUFFT.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <script src="../main.js?v=20261230"></script>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
+    <nav class="site-nav">
+      <a href="../index.html#projects">projects</a>
+      <a href="../services/index.html">services</a>
+      <a href="../index.html#contact">contact</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="../index.html">projects</a> / kLens</p>
+
+  <div class="project-head">
+    <p class="kicker">CUDA · C++ · MRI · beamforming</p>
+    <h1>kLens: MRI reconstruction on the GPU</h1>
+    <p class="subtitle">
+      kLens makes a 3D image from 40 million samples of a real head scan in 7.9&nbsp;s on a laptop GPU. The fastest other library that I measured needs 19.1&nbsp;s for the same image quality.
+    </p>
+
+    <dl class="meta-block">
+      <div><dt>Status</dt><dd>Runs on public scan data</dd></div>
+      <div><dt>Tested with</dt><dd>one RTX 5070 Laptop GPU</dd></div>
+      <div><dt>Licence</dt><dd>Apache 2.0</dd></div>
+      <div><dt>Code</dt><dd><a data-repo="klens" href="https://github.com/chrismcgale/kLens">kLens on GitHub</a></dd></div>
+    </dl>
+  </div>
+
+  <article class="article prose">
+
+    <figure class="fig">
+      <a href="../assets/img/klens-scans.png"><img src="../assets/img/klens-scans.png" alt="Reconstructions of a brain slice, a heart slice and a phantom" loading="eager" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 1</span>Measured 2D scans, reconstructed by kLens with 10 conjugate gradient (CG) steps. (a), (b): ISMRM Reproducible Research Study Group, <a href="https://zenodo.org/records/3975887">CG-SENSE challenge data</a>. (c): Schuenke and Kolbitsch, <a href="https://zenodo.org/records/18749100">2D multi-echo TSE spiral data</a>. Both are CC BY 4.0.</figcaption>
+    </figure>
+    <h2>Iterative MRI reconstruction</h2>
+    <p>
+      An iterative reconstruction applies one large operator many times for each receive coil. An FFT on a grid of twice the size in each axis computes it. kLens never stores that grid. It uses two FFTs of length N for each FFT of length 2N, one axis at a time, and one CUDA kernel does the middle steps in shared memory.
+    </p>
+    <div class="table-scroll"><table class="spec">
+      <tr><th>Method</th><th>One operator [ms]</th><th>30 CG steps [s]</th><th>Peak memory [MiB]</th></tr>
+      <tr><td>kLens</td><td>155</td><td>7.9</td><td>4234</td></tr>
+      <tr><td>VkFFT convolution</td><td>408</td><td>19.1</td><td>4582</td></tr>
+      <tr><td>cuFFT convolution</td><td>737</td><td>24.1</td><td>4582</td></tr>
+      <tr><td>cuFINUFFT, type 2 then type 1</td><td>1625</td><td>50.7</td><td>4264</td></tr>
+    </table></div>
+    <p>
+      Head scan with a 3D spiral: 40.3 million samples, 48 coils compressed to 12, 256³ voxels. RTX 5070 Laptop GPU with 8&nbsp;GB, single precision, mean of two runs. Each method has its fastest setting at an image difference of about 0.3% from a more accurate reference. VkFFT needed a one-line correction. The head data are from the DeliCS project (Zenodo 7697373 and 7734431, BSD 1-Clause).
+    </p>
+    <p>
+      kLens is not faster for all problems. For small 2D scans, the fastest baseline was faster. cuFINUFFT is faster for a single type 1 transform of many samples.
+    </p>
+    <h2>Reconstruction during a scan</h2>
+    <p>
+      kLens keeps a sliding window of samples as two running sums. It was 1.3 to 1.6 times faster than the fastest baseline in four cases. The target was 2 times, so it missed the target. The samples came from a file or a simulation, not from a scanner in operation.
+    </p>
+    <h2>Direct sum and beamforming</h2>
+    <p>
+      MRI reconstruction and the beamformer of an antenna array need the same sum of complex exponentials. One CUDA kernel does both.
+    </p>
+    <figure class="fig">
+      <a href="../assets/img/klens-diagram.svg"><img src="../assets/img/klens-diagram.svg" alt="Block diagram: the MRI inputs and the array inputs go into the same kernel" loading="lazy" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 2</span>Diagram. The two uses of the direct sum.</figcaption>
+    </figure>
+    <figure class="fig">
+      <a href="../assets/img/klens-steer.webp"><img src="../assets/img/klens-steer.webp" alt="The beam pattern of a 16 by 16 array while the steering direction moves" loading="lazy" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 3</span>Beam pattern of a simulated 16&nbsp;×&nbsp;16 array from the GPU kernel. The animation speed has no physical meaning.</figcaption>
+    </figure>
+    <figure class="fig">
+      <a href="../assets/img/klens-mri.webp"><img src="../assets/img/klens-mri.webp" alt="An image of a test object improves as radial spokes are added" loading="lazy" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 4</span>Simulated MRI data without noise. The image improves as radial spokes are added.</figcaption>
+    </figure>
+    <figure class="fig">
+      <a href="../assets/img/klens-kernel-steps.svg"><img src="../assets/img/klens-kernel-steps.svg" alt="Throughput of the CPU baseline and four GPU kernel versions" loading="lazy" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 5</span>5.4&nbsp;×&nbsp;10⁸ terms, median of 30 runs. The CPU baseline took 88.6&nbsp;ms on 4 threads and the last GPU version 2.3&nbsp;ms, without copies. The machine had other work.</figcaption>
+    </figure>
+    <h2>Limits</h2>
+    <ul>
+      <li>Tested on one GPU only. Single precision.</li>
+      <li>The reconstruction does not correct for field inhomogeneity.</li>
+      <li>The tabletop MRI and the acoustic camera in the repository are plans. Nothing is built.</li>
+    </ul>
+  </article>
+
+  <nav class="project-nav">
+    <a href="oxide-vpn.html">← oxideVpn</a>
+    <a href="parallax.html">parallax →</a>
+  </nav>
+
+  <footer class="site-footer">
+    <span>© 2026 Chris McGale</span>
+    <span class="links">
+      <a href="https://github.com/chrismcgale">github</a>
+      <a href="mailto:chrismcgale@gmail.com">email</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>

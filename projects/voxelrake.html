@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>voxelRake: LiDAR objects, odometry and maps in CUDA · mcgale.dev</title>
+  <meta name="description" content="A CUDA and C++20 library that finds objects in LiDAR scans, follows the motion of the sensor and builds a map.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261230">
+  <script src="../main.js?v=20261230"></script>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">mcgale<span class="tld">.dev</span></a>
+    <nav class="site-nav">
+      <a href="../index.html#projects">projects</a>
+      <a href="../services/index.html">services</a>
+      <a href="../index.html#contact">contact</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[dark]</button>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="../index.html">projects</a> / voxelRake</p>
+
+  <div class="project-head">
+    <p class="kicker">CUDA · C++20 · LiDAR</p>
+    <h1>voxelRake: LiDAR objects, odometry and maps on the GPU</h1>
+    <p class="subtitle">
+      A CUDA and C++20 library that finds the objects in each LiDAR scan, follows the motion of the sensor and builds a map. A scan of approximately 220,000 points becomes a list of object boxes in 1.4&nbsp;ms in a tight loop on a laptop GPU.
+    </p>
+
+    <dl class="meta-block">
+      <div><dt>Status</dt><dd>Runs on recorded scans · not yet on a robot</dd></div>
+      <div><dt>Tested with</dt><dd>CUDA 13.5 · GCC 16.2 · one RTX 5070 Laptop GPU</dd></div>
+      <div><dt>Licence</dt><dd>Apache 2.0</dd></div>
+      <div><dt>Code</dt><dd><a data-repo="voxelrake" href="https://github.com/chrismcgale/voxelRake">voxelRake on GitHub</a></dd></div>
+    </dl>
+  </div>
+
+  <article class="article prose">
+
+    <figure class="fig">
+      <a href="../assets/img/voxelrake-objects.webp"><img src="../assets/img/voxelrake-objects.webp" alt="A street of cubes turns pale, the cars, people and poles get colours, and a black box appears around each one" loading="eager" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 1</span>One scan of a street in Toronto from the Boreas dataset, as voxels of 0.4&nbsp;m. Each coloured group is one cluster, and the black lines are its box. The detector does not know the type of an object.</figcaption>
+    </figure>
+    <h2>Functions</h2>
+    <ul>
+      <li><strong>Object detector.</strong> Voxel filter, ground model, clusters and one upright box for each cluster.</li>
+      <li><strong>Odometry.</strong> Deskew, normals and voxelized GICP against a map of Gaussian voxels.</li>
+      <li><strong>Mapper.</strong> Keyframes, place search, loop registration and a pose graph. It joins drives that have no start position.</li>
+      <li><strong>Interfaces.</strong> C++20, Python and ROS 2. All CUDA kernels are in the repository, from the prefix scan to the registration.</li>
+    </ul>
+    <p>
+      The detector and the odometry give the same bits on each run, on the CPU and on the GPU. In the frame loop they allocate no memory.
+    </p>
+    <figure class="fig">
+      <a href="../assets/img/voxelrake-pipeline.svg"><img src="../assets/img/voxelrake-pipeline.svg" alt="Block diagram of the odometry branch and the object detector branch" loading="lazy" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 2</span>Diagram. The two branches are the classes <code>Odometry</code> and <code>ObjectDetector</code>. You can use each one alone.</figcaption>
+    </figure>
+    <h2>Object detector</h2>
+    <p>
+      Laptop with an RTX 5070 Laptop GPU and a Core Ultra 9 285H, AC power, CPU turbo boost off. One scan of 215,337 points. A CPU library with many threads would be faster than this CPU baseline.
+    </p>
+    <div class="table-scroll"><table class="spec">
+      <tr><th>Full detector, wall time [ms]</th><th>Tight loop p50</th><th>10 Hz p50</th><th>10 Hz p99</th></tr>
+      <tr><td>GPU, with transfers</td><td>1.4</td><td>2.0</td><td>6.3</td></tr>
+      <tr><td>CPU, 1 thread</td><td>100</td><td>100</td><td>108</td></tr>
+    </table></div>
+    <p>
+      On 86 labelled scans of one dry day, the detector found 85% of 2,918 labelled objects: 92% of the cars, 92% of the cyclists and 77% of the pedestrians. Poles, trees and walls have no label, so the number of false objects is not known. People who walk together become one object.
+    </p>
+    <figure class="fig">
+      <a href="../assets/img/voxelrake-detector.svg"><img src="../assets/img/voxelrake-detector.svg" alt="Time of each stage on the GPU and on one CPU thread, and the labelled objects that were found, merged or split" loading="lazy" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 3</span>(a) Median time of each stage for one scan. (b) Labelled objects that were found, merged or split.</figcaption>
+    </figure>
+    <h2>Odometry</h2>
+    <p>
+      On 70 scans (94&nbsp;m), the mean position error over 50&nbsp;m is 0.19% and the error at the end is 0.20&nbsp;m. Without deskew, the error at the end is 2.75&nbsp;m. The odometry with transfers takes 1.4&nbsp;ms at the median. On the same input, the registration differs from small_gicp by 6&nbsp;mm at the median.
+    </p>
+    <figure class="fig">
+      <a href="../assets/img/voxelrake-map.webp"><img src="../assets/img/voxelrake-map.webp" alt="A map of cubes grows along a street while an orange line shows the path of the sensor" loading="lazy" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 4</span>The odometry follows 70 consecutive scans without GNSS or an inertial sensor. New cubes are yellow.</figcaption>
+    </figure>
+    <h2>Loops between drives</h2>
+    <p>
+      Three drives of 2,000 scans each on one road, in sun, snow and rain. The mapper gets no start position. The table gives the median distance between two drives at the same place. The limits of the mapper were set on the sun and snow drives.
+    </p>
+    <div class="table-scroll"><table class="spec">
+      <tr><th>Drives</th><th>Loops used</th><th>Wrong loops</th><th>Before [m]</th><th>After [m]</th></tr>
+      <tr><td>Sun and snow</td><td>116</td><td>0</td><td>2.44</td><td>0.12</td></tr>
+      <tr><td>Sun and rain</td><td>475</td><td>0</td><td>1.69</td><td>0.04</td></tr>
+      <tr><td>Snow and rain</td><td>292</td><td>0</td><td>2.65</td><td>0.08</td></tr>
+    </table></div>
+    <figure class="fig">
+      <a href="../assets/img/voxelrake-loops.png"><img src="../assets/img/voxelrake-loops.png" alt="Walls, trees and cars from above in three colours, before and after the loops" loading="lazy" style="background:#fff"></a>
+      <figcaption><span class="fig-no">FIG 5</span>One street from three drives, 1.6&nbsp;km after the start. Before: the odometry of each drive. After: the map of the mapper. The blue points over the road are falling snow.</figcaption>
+    </figure>
+    <h2>Limits</h2>
+    <ul>
+      <li>The error against the GNSS reference stays at 18 to 19&nbsp;m after 1.8&nbsp;km. A loop between drives with a similar drift cannot show it.</li>
+      <li>No real drive here returns to its own path. That test is synthetic only.</li>
+      <li>There are no labels for rain and snow.</li>
+      <li>CI compiles the kernels but has no GPU. The GPU tests ran on one laptop.</li>
+    </ul>
+    <h2>Data and credits</h2>
+    <p>
+      Scans and poses: K. Burnett et al., <a href="https://registry.opendata.aws/boreas/">Boreas: A Multi-Season Autonomous Driving Dataset</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The images show changed scans: cut to a part of the scene, filtered to voxels, coloured and drawn from a new view. The repository gives the papers that the kernels follow.
+    </p>
+  </article>
+
+  <nav class="project-nav">
+    <a href="state-estimation.html">← Estimator consistency</a>
+    <a href="oxide-vpn.html">oxideVpn →</a>
+  </nav>
+
+  <footer class="site-footer">
+    <span>© 2026 Chris McGale</span>
+    <span class="links">
+      <a href="https://github.com/chrismcgale">github</a>
+      <a href="mailto:chrismcgale@gmail.com">email</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>
